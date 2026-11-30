@@ -1428,12 +1428,12 @@ export default function DashboardPage() {
     analyticsProvider === "cloudflare"
       ? "Traffic: Cloudflare"
       : analyticsProvider === "ga4"
-        ? "Traffic: Google Analytics 4"
+        ? "Traffic: GA4 Live"
         : "Traffic: Site Tracker";
 
   const gscBadge =
     liveDashboard?.sources.searchConsole.status === "connected"
-      ? "GSC: Connected"
+      ? "GSC: Live"
       : liveDashboard?.sources.searchConsole.status === "error"
         ? "GSC: Auth / Quota Error"
         : "GSC: Not Connected";
@@ -1925,33 +1925,34 @@ export default function DashboardPage() {
                 Real-time website performance &amp; activity
                 {updatedTimeText ? ` · Updated ${updatedTimeText}` : ""}
               </p>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                {RANGE_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.key}
-                    type="button"
-                    onClick={() => setTimeRange(opt.key)}
-                    className={`rounded-[6px] border px-2.5 py-1 text-[10.5px] font-bold transition ${
-                      timeRange === opt.key
-                        ? "border-[#2563eb] bg-[#2563eb] text-white"
-                        : "border-[#dce3ec] bg-white text-[#334666] hover:bg-[#f4f7fb]"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={handleManualRefresh}
-                  disabled={isRefreshing}
-                  className="inline-flex items-center gap-1 rounded-[6px] border border-[#dce3ec] bg-white px-2.5 py-1 text-[10.5px] font-bold text-[#13213d] transition hover:bg-[#f4f7fb] disabled:opacity-60"
-                >
-                  <RefreshCw className={`h-3 w-3 ${isRefreshing ? "animate-spin" : ""}`} />
-                  Refresh
-                </button>
-              </div>
             </div>
-            <ServiceRenewalChips />
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1.5 rounded-[9px] border border-slate-200 bg-white px-2.5 py-1 shadow-xs">
+                <CalendarDays className="h-3.5 w-3.5 text-slate-500" />
+                <select
+                  aria-label="Dashboard time range"
+                  value={timeRange}
+                  onChange={(e) => setTimeRange(e.target.value as DashboardRangeKey)}
+                  className="cursor-pointer bg-transparent text-[11.5px] font-semibold text-slate-800 outline-none"
+                >
+                  {RANGE_OPTIONS.map((opt) => (
+                    <option key={opt.key} value={opt.key}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <button
+                type="button"
+                onClick={handleManualRefresh}
+                disabled={isRefreshing}
+                className="inline-flex h-[32px] items-center gap-1.5 rounded-[9px] border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:opacity-60"
+              >
+                <RefreshCw className={`h-3 w-3 ${isRefreshing ? "animate-spin" : ""}`} />
+                {isRefreshing ? "Loading..." : "Refresh"}
+              </button>
+              <ServiceRenewalChips />
+            </div>
           </div>
 
           {/* =================================================
