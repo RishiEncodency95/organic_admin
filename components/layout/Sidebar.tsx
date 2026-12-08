@@ -1,6 +1,7 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import { useAppSelector } from '@/store/hooks';
 import { apiClient } from '@/components/infrastructure/lib/client';
 import Link from "next/link";
@@ -69,6 +70,44 @@ function SidebarContent({
   // Dropdown groups the admin opened/closed by hand; otherwise a group is open while one of its pages is
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
 
+  // Liquid glass under the mouse: moved by hand (no re-render per mouse move)
+  const navRef = useRef<HTMLElement>(null);
+  const glassRef = useRef<HTMLDivElement>(null);
+  const glassOn = useRef<HTMLElement | null>(null);
+  const glassTo = (e: ReactPointerEvent) => {
+    const nav = navRef.current;
+    const glass = glassRef.current;
+    if (!nav || !glass || e.pointerType === "touch") return;
+    const item = (e.target as HTMLElement).closest<HTMLElement>("[data-glass]");
+    if (!item || !nav.contains(item)) return;
+    if (item === glassOn.current) return;
+    const n = nav.getBoundingClientRect();
+    const r = item.getBoundingClientRect();
+    const appearing = !glassOn.current;
+    glassOn.current = item;
+    // From nothing it appears where the mouse is; from one item to the next it flows
+    if (appearing) glass.style.transition = "none";
+    glass.style.transform = `translate3d(${r.left - n.left + nav.scrollLeft}px, ${r.top - n.top + nav.scrollTop}px, 0)`;
+    glass.style.width = `${r.width}px`;
+    glass.style.height = `${r.height}px`;
+    if (appearing) {
+      void glass.offsetWidth;
+      glass.style.transition = "";
+    }
+    glass.style.opacity = "1";
+  };
+  const glassLight = (e: ReactPointerEvent) => {
+    const glass = glassRef.current;
+    if (!glass || !glassOn.current) return;
+    const g = glass.getBoundingClientRect();
+    glass.style.setProperty("--mx", `${e.clientX - g.left}px`);
+    glass.style.setProperty("--my", `${e.clientY - g.top}px`);
+  };
+  const glassAway = () => {
+    glassOn.current = null;
+    if (glassRef.current) glassRef.current.style.opacity = "0";
+  };
+
   const renderItem = (item: NavItem) => {
     if(item.href === '/competitor-analyzer' && !analyzerAccess)return null;
     const Icon = item.icon;
@@ -82,18 +121,20 @@ function SidebarContent({
             type="button"
             onClick={() => setOpenGroups((g) => ({ ...g, [item.label]: !open }))}
             aria-expanded={open}
-            className={`flex h-[31px] w-full items-center gap-[6px] rounded-[7px] px-[9px] text-left text-[12px] font-medium transition-all duration-150 ${
-              childActive ? "text-white" : "text-[#F2F5F7] hover:bg-white/[0.07] hover:text-white"
+            title={item.label}
+            data-glass
+            className={`relative flex h-[31px] w-full items-center gap-[7px] rounded-[7px] px-[9px] text-left text-[12px] font-medium transition-all duration-150 ${
+              childActive ? "bg-white/[0.06] text-white" : "text-[#e9f2e5] hover:text-white"
             }`}
           >
-            <span className="grid h-[21px] w-[21px] shrink-0 place-items-center">
+            <span className="grid h-[21px] w-[21px] shrink-0 place-items-center text-[#f2c65c]">
               <Icon className="h-[15px] w-[15px]" strokeWidth={1.8} />
             </span>
             <span className="min-w-0 flex-1 truncate">{item.label}</span>
             <ChevronDown className={`h-[13px] w-[13px] shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
           </button>
           {open && (
-            <div className="ml-[19px] mt-[1px] space-y-[1px] border-l border-white/15 pl-[6px]">
+            <div className="ml-[19px] mt-[1px] space-y-[1px] border-l border-[#F2B632]/30 pl-[6px]">
               {item.children.map(renderItem)}
             </div>
           )}
@@ -110,13 +151,14 @@ function SidebarContent({
     const content = (
       <>
         <span
-          className="
+          className={`
             grid
             h-[21px]
             w-[21px]
             shrink-0
             place-items-center
-          "
+            ${active ? "text-[#ffd95f]" : "text-[#f2c65c]"}
+          `}
         >
           <Icon
             className="h-[15px] w-[15px]"
@@ -139,7 +181,7 @@ function SidebarContent({
                 items-center
                 justify-center
                 rounded-[4px]
-                bg-[#8B2626]
+                bg-[#c0392b]
                 px-[5px]
                 text-[9px]
                 font-bold
@@ -161,12 +203,12 @@ function SidebarContent({
               items-center
               justify-center
               rounded-[6px]
-              bg-[linear-gradient(180deg,#3AAA63_0%,#25844C_100%)]
+              bg-[linear-gradient(180deg,#f8c230_0%,#e0901f_100%)]
               px-[7px]
               text-[8px]
               font-bold
               leading-none
-              text-white
+              text-[#0a2914]
               shadow-[0_2px_5px_rgba(0,0,0,0.22)]
             "
           >
@@ -190,7 +232,7 @@ function SidebarContent({
             h-[29px]
             cursor-not-allowed
             items-center
-            gap-[6px]
+            gap-[7px]
             rounded-[6px]
             px-[9px]
             text-[12px]
@@ -208,12 +250,15 @@ function SidebarContent({
         key={item.label}
         href={item.href}
         onClick={onNavigate}
+        title={item.label}
+        data-glass
+        aria-current={active ? "page" : undefined}
         className={`
           relative
           flex
           h-[31px]
           items-center
-          gap-[6px]
+          gap-[7px]
           overflow-hidden
           rounded-[7px]
           px-[9px]
@@ -224,27 +269,20 @@ function SidebarContent({
 
           ${active
             ? `
-                bg-[linear-gradient(90deg,#1e5e1a_0%,#2a6d21_48%,#66871c_68%,#cb620c_92%,#b85208_100%)]
+                nav-glass-active
+                font-semibold
                 text-white
-                shadow-[0_3px_10px_rgba(0,0,0,0.32)]
               `
             : `
-                text-[#F2F5F7]
-                hover:bg-white/[0.07]
+                text-[#e9f2e5]
                 hover:text-white
               `
           }
         `}
       >
         {active && (
-          <span
-            className="
-              pointer-events-none
-              absolute
-              inset-0
-              bg-[linear-gradient(180deg,rgba(255,255,255,0.10),transparent)]
-            "
-          />
+          // Gold marker on the current page
+          <span className="pointer-events-none absolute left-0 top-[5px] bottom-[5px] w-[3px] rounded-r-full bg-[#F2B632] shadow-[0_0_6px_rgba(242,182,50,0.7)]" />
         )}
 
         <span className="relative z-10 contents">
@@ -265,46 +303,31 @@ function SidebarContent({
         flex-col
         overflow-hidden
         border-r
-        border-[#183E59]
-        bg-[#071f3c]
+        border-[#1b4129]
+        bg-[#0a2914]
         text-white
         shadow-[4px_0_18px_rgba(0,0,0,0.20)]
       "
     >
-      {/* BACKGROUND IMAGE */}
-      <div
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          z-0
-          bg-cover
-          bg-bottom
-          bg-no-repeat
-        "
-        style={{
-          backgroundImage:
-            'url("/sidebar/sidebar-background.png")',
-          backgroundPosition: "center bottom",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-        }}
-      />
+      {/* BACKGROUND: the website footer's deep organic green */}
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,#0f3a1e_0%,#0b2d17_45%,#082512_100%)]" />
 
-      {/* LIGHT OVERLAY */}
+      {/* A soft sun-gold glow behind the logo, and a leafy green glow down the side */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[240px] bg-[radial-gradient(75%_55%_at_50%_0%,rgba(242,182,50,0.16),transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(70%_38%_at_0%_58%,rgba(52,118,60,0.38),transparent_72%)]" />
+
+      {/* The website footer's leaves, growing in from the sides of the menu */}
       <div
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          z-[1]
-          bg-[linear-gradient(
-            180deg,
-            rgba(3,22,47,0.06)_0%,
-            rgba(3,25,50,0.04)_55%,
-            rgba(2,20,40,0.02)_100%
-          )]
-        "
+        className="pointer-events-none absolute -left-[34px] bottom-[50px] z-0 h-[230px] w-[124px] rotate-[18deg] bg-contain bg-no-repeat opacity-[0.45]"
+        style={{ backgroundImage: 'url("/sidebar/sidebar-leaf.png")' }}
+      />
+      <div
+        className="pointer-events-none absolute -right-[28px] bottom-[118px] z-0 h-[200px] w-[108px] -scale-x-100 -rotate-[14deg] bg-contain bg-no-repeat opacity-[0.38]"
+        style={{ backgroundImage: 'url("/sidebar/sidebar-leaf.png")' }}
+      />
+      <div
+        className="pointer-events-none absolute -right-[36px] top-[34%] z-0 h-[160px] w-[86px] -scale-x-100 rotate-[24deg] bg-contain bg-no-repeat opacity-[0.28]"
+        style={{ backgroundImage: 'url("/sidebar/sidebar-leaf.png")' }}
       />
 
       {/* LOGO AREA */}
@@ -329,13 +352,15 @@ function SidebarContent({
             items-center
             justify-center
             rounded-[12px]
+            border
+            border-[#F2B632]/45
             bg-white
             px-2
             py-1
-            shadow-[0_2px_8px_rgba(0,0,0,0.18)]
+            shadow-[0_6px_18px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.9)]
             transition-all
             duration-200
-            hover:shadow-[0_4px_14px_rgba(0,0,0,0.25)]
+            hover:shadow-[0_6px_18px_rgba(0,0,0,0.30),0_0_14px_rgba(242,182,50,0.35)]
           "
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -354,10 +379,17 @@ function SidebarContent({
             "
           />
         </Link>
+
+        {/* Gold rule under the logo */}
+        <span className="pointer-events-none absolute inset-x-[18%] bottom-[4px] h-px bg-[linear-gradient(90deg,transparent,rgba(242,182,50,0.6),transparent)]" />
       </div>
 
       {/* NAVIGATION */}
       <nav
+        ref={navRef}
+        onPointerOver={glassTo}
+        onPointerMove={glassLight}
+        onPointerLeave={glassAway}
         className="
           relative
           z-10
@@ -372,6 +404,9 @@ function SidebarContent({
           [&::-webkit-scrollbar]:hidden
         "
       >
+        {/* Liquid glass: one frosted pill that flows to the item under the mouse (a springy glide), its light following the pointer */}
+        <div ref={glassRef} className="nav-liquid-glass" aria-hidden />
+
         {NAV_SECTIONS.map(
           (
             section,
@@ -382,7 +417,7 @@ function SidebarContent({
               className={`
                 mb-[7px]
                 ${index > 0
-                  ? "border-t border-[#668196]/40 pt-[7px]"
+                  ? "border-t border-white/[0.07] pt-[7px]"
                   : ""
                 }
               `}
@@ -403,10 +438,10 @@ function SidebarContent({
                     font-bold
                     uppercase
                     leading-[13px]
-                    tracking-[0.035em]
-                    text-[#facc15]
+                    tracking-[0.06em]
+                    text-[#F2B632]
                   "
-                  style={{ textShadow: "1px 1px 2px rgba(0,0,0,0.4)" }}
+                  style={{ textShadow: "0 1px 2px rgba(0,0,0,0.4)" }}
                 >
                   {section.title}
                 </h2>
@@ -415,7 +450,7 @@ function SidebarContent({
                   className="
                     h-px
                     flex-1
-                    bg-[#668196]/20
+                    bg-[linear-gradient(90deg,rgba(242,182,50,0.45),transparent)]
                   "
                 />
               </div>
@@ -450,14 +485,16 @@ function SidebarContent({
             items-center
             gap-[10px]
             overflow-hidden
-            rounded-[9px]
+            rounded-[10px]
             border
-            border-emerald-500/30
-            bg-[linear-gradient(90deg,#14532d_0%,#16a34a_55%,#15803d_100%)]
+            border-[#F2B632]/50
+            bg-[linear-gradient(135deg,rgba(27,65,41,0.85)_0%,rgba(17,48,29,0.85)_60%,rgba(10,41,20,0.85)_100%)]
             px-[13px]
             text-white
-            shadow-[0_4px_14px_rgba(0,0,0,0.24)]
+            shadow-[0_4px_14px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.18)]
+            backdrop-blur-[10px]
             transition
+            hover:border-[#F2B632]/80
             hover:brightness-110
           "
         >
@@ -466,21 +503,13 @@ function SidebarContent({
               pointer-events-none
               absolute
               inset-0
-              bg-[linear-gradient(180deg,rgba(255,255,255,0.12),transparent)]
+              bg-[radial-gradient(80%_120%_at_100%_0%,rgba(242,182,50,0.20),transparent_60%)]
             "
           />
 
-          <Headphones
-            className="
-              relative
-              z-10
-              h-[29px]
-              w-[29px]
-              shrink-0
-              text-white
-            "
-            strokeWidth={1.45}
-          />
+          <span className="relative z-10 grid h-[36px] w-[36px] shrink-0 place-items-center rounded-full bg-[linear-gradient(180deg,#f8c230,#e0901f)] text-[#0a2914] shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+            <Headphones className="h-[19px] w-[19px]" strokeWidth={1.8} />
+          </span>
 
           <span className="relative z-10 min-w-0">
             <span
@@ -502,7 +531,7 @@ function SidebarContent({
                 text-[9.5px]
                 font-semibold
                 leading-[13px]
-                text-white
+                text-[#f6d27a]
               "
             >
               Contact IT Support
@@ -520,7 +549,7 @@ export default function Sidebar({
   onNavigate?: () => void;
 }) {
   return (
-    <Suspense fallback={<aside className="flex h-screen w-[218px] shrink-0 flex-col border-r border-[#e8ecef] bg-white" />}>
+    <Suspense fallback={<aside className="flex h-screen w-[240px] shrink-0 flex-col border-r border-[#1b4129] bg-[#0a2914]" />}>
       <SidebarContent onNavigate={onNavigate} />
     </Suspense>
   );

@@ -243,3 +243,49 @@ div:where(.swal2-container) .swal-toast-popup {
   .control { display:flex; height:2.5rem; align-items:center; gap:.45rem; border:1px solid #dce3ea; border-radius:.5rem; background:white; padding:0 .75rem; font-size:.75rem; }
   .control select,.control input { min-width:0; background:transparent; outline:none; }
 }
+
+/* Sidebar liquid glass: a frosted pill that glides (with a little spring) to the item under the mouse; a soft light
+   inside follows the pointer. Painted under the items' text; the open page's green sits over it. */
+.nav-liquid-glass {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 9px;
+  background:
+    radial-gradient(90px 46px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.26), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(150, 220, 120, 0.10) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 8px rgba(150, 220, 120, 0.14),
+    0 6px 16px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(8px) saturate(170%);
+  backdrop-filter: blur(8px) saturate(170%);
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.45, 0.5, 1),
+    width 0.5s cubic-bezier(0.34, 1.45, 0.5, 1),
+    height 0.5s cubic-bezier(0.34, 1.45, 0.5, 1),
+    opacity 0.25s ease;
+  will-change: transform, width, height;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-liquid-glass { transition: opacity 0.2s ease; }
+}
+/* The open page in the sidebar as tinted liquid glass (the logo's leaf green): see-through colour, a bright top edge, a glossy upper half */
+.nav-glass-active {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 48%, transparent 52%),
+    linear-gradient(90deg, rgba(112, 190, 72, 0.50) 0%, rgba(72, 155, 60, 0.34) 60%, rgba(45, 120, 50, 0.22) 100%);
+  border: 1px solid rgba(185, 232, 150, 0.40);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 10px rgba(255, 255, 255, 0.08),
+    0 4px 14px rgba(0, 0, 0, 0.30);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(180%);
+}
