@@ -19,7 +19,7 @@ const TYPES = [
   { key: "complaint", label: "Complaint" },
 ] as const;
 
-const TOPICS = ["Stall Booking", "Registration", "Buyer–Seller Meet", "Sponsorship", "Response Delay", "Website Experience", "Other"] as const;
+const TOPICS = ["Stall Booking", "Visitor Registration", "Buyer–Seller Meet", "Sponsorship & Partnership", "MSME / PMS Support", "Event Information", "Callback Request", "Response Delay", "Website Experience", "Other"] as const;
 const PRIORITIES = ["High", "Medium", "Low"] as const;
 const SOURCES = ["Phone call", "Walk-in", "Email", "WhatsApp", "Website chat"] as const;
 

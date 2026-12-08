@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { ChevronDown, CircleAlert, CircleCheck, GripVertical, MoreVertical, X } from "lucide-react";
+import { ChevronDown, CircleAlert, CircleCheck, GripVertical, MoreVertical, X, type LucideIcon } from "lucide-react";
 import type { ManagerSection } from "@/lib/chatbotManagerApi";
 
 /*
@@ -12,12 +12,32 @@ import type { ManagerSection } from "@/lib/chatbotManagerApi";
  */
 
 export const selectClass =
-  "h-[36px] w-full cursor-pointer appearance-none rounded-[7px] border border-[#dfe3e8] bg-white pl-[14px] pr-[36px] text-[13.6px] text-[#0f172a] outline-none transition focus:border-[#15633a]";
+  "h-[34px] w-full cursor-pointer appearance-none rounded-[6px] border border-[#e2e8e4] bg-white pl-[10px] pr-[32px] text-[12.2px] font-medium text-[#1e293b] outline-none transition focus:border-[#166b40]/40 focus:ring-2 focus:ring-[#166b40]/10";
 export const inputClass =
-  "h-[38px] w-full rounded-[7px] border border-[#dfe3e8] bg-white px-[14px] text-[14.6px] text-[#0f172a] outline-none transition placeholder:text-[#94a3b8] focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15";
-export const labelClass = "mb-[7px] block text-[13.6px] text-[#334155]";
-export const cardClass = "rounded-[12px] border border-[#e3e8e4] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]";
-export const cardTitleClass = "text-[20.5px] font-bold leading-tight text-[#0f2a1c]";
+  "h-[34px] w-full rounded-[6px] border border-[#e2e8e4] bg-white px-[10px] text-[12.2px] font-medium text-[#1e293b] outline-none transition placeholder:text-[#94a3b8] focus:border-[#166b40]/40 focus:ring-2 focus:ring-[#166b40]/10";
+export const labelClass = "mb-[5px] block text-[12.2px] font-bold text-[#15633a]";
+// Cards and their titles as Chatbot Settings' panels (components/chatbot/chatbotTheme: panel, ringShadow, PanelHeader)
+export const cardClass = "rounded-[7px] border border-[#e2e8e4] bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)]";
+export const cardTitleClass = "text-[12.2px] font-bold uppercase tracking-wide leading-tight text-[#15633a]";
+
+/* A card's header bar, as Chatbot Settings' panels (components/chatbot/chatbotTheme PanelHeader): grey, with an icon
+   square, the title in capitals and its "· line". The bar is the card's first row, pulled out to its edges with
+   negative margins the size of that card's padding (given where it is used, e.g. "-mx-[16px] -mt-[8px]"). */
+export const cardHead =
+  "mb-[10px] flex min-h-[42px] flex-wrap items-center justify-between gap-[8px] rounded-t-[7px] border-b border-[#e2e8e4] bg-[#fafafa] px-[14px] py-[6px]";
+
+export function CardTitle({ icon: Icon, title, sub, children }: { icon: LucideIcon; title: ReactNode; sub?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="mr-auto flex min-w-0 items-center gap-[8px]">
+      <span className="grid h-[24px] w-[24px] shrink-0 place-items-center rounded-[5px] bg-[#15633a] text-white">
+        <Icon className="h-[13px] w-[13px]" />
+      </span>
+      <h2 className="shrink-0 text-[12.2px] font-bold uppercase tracking-wide text-[#15633a]">{title}</h2>
+      {sub && <span className="min-w-0 truncate text-[11.2px] font-medium text-[#68758d]">· {sub}</span>}
+      {children}
+    </div>
+  );
+}
 
 /** Native select styled like the design's dropdowns */
 export function Select<T extends string>({
@@ -55,12 +75,12 @@ export function Select<T extends string>({
   );
 }
 
-/** Same Organic Mitra logo as the website chatbot (copied from organic_frontend/public) */
+/** Same Bharat Organic Expo lotus as the website chatbot (frontend/public/images/logo-mark.png) */
 export const LOGO = "/organic-mitra-logo.png";
 
 export const BotAvatar = ({ size = 34 }: { size?: number }) => (
   <span
-    className="grid shrink-0 place-items-center rounded-full bg-white shadow-sm ring-2 ring-[#F2B40E]/60"
+    className="grid shrink-0 place-items-center rounded-full bg-white shadow-sm ring-1 ring-[#2f8a4c]/40"
     style={{ width: size, height: size }}
     aria-hidden="true"
   >
@@ -89,7 +109,7 @@ export function ToastBar({ toast, onDone }: { toast: Toast | null; onDone: () =>
   return createPortal(
     <div
       role={toast.tone === "error" ? "alert" : "status"}
-      className="fixed bottom-[24px] left-1/2 z-[300] flex max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-[12px] rounded-[10px] bg-[#0f2a1c] py-[10px] pl-[14px] pr-[10px] font-sans text-[13.5px] text-white shadow-lg"
+      className="fixed bottom-[24px] left-1/2 z-[300] flex max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-[12px] rounded-[10px] bg-[#15633a] py-[10px] pl-[14px] pr-[10px] font-sans text-[12.2px] text-white shadow-lg"
     >
       <Icon className={`h-[18px] w-[18px] shrink-0 ${toast.tone === "error" ? "text-[#f87171]" : "text-[#4ade80]"}`} />
       <span>{toast.text}</span>
@@ -145,25 +165,25 @@ export function ConfirmDialog({ confirm, onClose }: { confirm: ConfirmOptions | 
   };
   return createPortal(
     <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 font-sans">
-      <div aria-hidden="true" className="absolute inset-0 bg-[#0b1f14]/55 backdrop-blur-[2px]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#0f3220]/55 backdrop-blur-[2px]" />
       <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" className="relative w-[420px] max-w-full rounded-[14px] bg-white px-[18px] pb-[12px] pt-[12px] text-[#0f172a] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)]">
         <div className="flex items-start justify-between gap-[12px]">
-          <h2 id="confirm-title" className="text-[17px] font-bold leading-tight text-[#0f2a1c]">
+          <h2 id="confirm-title" className="text-[13.2px] font-bold leading-tight text-[#15633a]">
             {confirm.title}
           </h2>
           <button type="button" onClick={onClose} aria-label="Close" className="-mr-[6px] -mt-[4px] grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full transition hover:bg-slate-100">
             <X className="h-[19px] w-[19px]" />
           </button>
         </div>
-        <div className="mt-[5px] text-[13.5px] text-[#475569]">{confirm.body}</div>
+        <div className="mt-[5px] text-[12.2px] text-[#475569]">{confirm.body}</div>
         <div className="mt-[12px] flex justify-end gap-[10px]">
           {!confirm.hideCancel && (
-            <button type="button" onClick={onClose} className="h-[28px] rounded-[8px] border border-[#cbd5e1] bg-white px-[18px] text-[13.5px] font-semibold transition hover:bg-slate-50">
+            <button type="button" onClick={onClose} className="h-[28px] rounded-[8px] border border-[#cbd5e1] bg-white px-[18px] text-[12.2px] font-semibold transition hover:bg-slate-50">
               Cancel
             </button>
           )}
           {confirm.secondary && (
-            <button type="button" onClick={done(confirm.secondary.run)} className="h-[28px] rounded-[8px] border border-[#f3a5a5] bg-white px-[16px] text-[13.5px] font-semibold text-[#dc2626] transition hover:bg-[#fdf2f2]">
+            <button type="button" onClick={done(confirm.secondary.run)} className="h-[28px] rounded-[8px] border border-[#f3a5a5] bg-white px-[16px] text-[12.2px] font-semibold text-[#dc2626] transition hover:bg-[#fdf2f2]">
               {confirm.secondary.label}
             </button>
           )}
@@ -171,7 +191,7 @@ export function ConfirmDialog({ confirm, onClose }: { confirm: ConfirmOptions | 
             ref={okRef}
             type="button"
             onClick={done(confirm.run)}
-            className={`h-[28px] rounded-[8px] px-[18px] text-[13.5px] font-semibold text-white shadow-sm transition ${confirm.danger ? "bg-[#dc2626] hover:bg-[#b91c1c]" : "bg-[#15633a] hover:bg-[#124f2f]"}`}
+            className={`h-[28px] rounded-[8px] px-[18px] text-[12.2px] font-semibold text-white shadow-sm transition ${confirm.danger ? "bg-[#dc2626] hover:bg-[#b91c1c]" : "bg-[#15633a] hover:bg-[#0f3220]"}`}
           >
             {confirm.confirmLabel}
           </button>
@@ -258,7 +278,7 @@ export function RowMenu({ label, items }: { label: string; items: MenuItem[] }) 
               aria-label={label}
               onKeyDown={arrows}
               style={pos}
-              className="fixed z-[160] w-[180px] overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white py-[4px] font-sans text-[13.5px] shadow-lg"
+              className="fixed z-[160] w-[180px] overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white py-[4px] font-sans text-[12.2px] shadow-lg"
             >
               {items.map((item) => (
                 <button
@@ -271,7 +291,7 @@ export function RowMenu({ label, items }: { label: string; items: MenuItem[] }) 
                     item.onSelect();
                   }}
                   className={`block w-full px-[12px] py-[7px] text-left outline-none transition disabled:cursor-not-allowed disabled:opacity-40 ${
-                    item.danger ? "text-[#dc2626] hover:bg-[#fdf2f2] focus-visible:bg-[#fdf2f2]" : "text-[#0f172a] hover:bg-[#f1f7ee] focus-visible:bg-[#f1f7ee]"
+                    item.danger ? "text-[#dc2626] hover:bg-[#fdf2f2] focus-visible:bg-[#fdf2f2]" : "text-[#0f172a] hover:bg-[#f3f9f4] focus-visible:bg-[#f3f9f4]"
                   }`}
                 >
                   {item.label}

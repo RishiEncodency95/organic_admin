@@ -28,10 +28,12 @@ export type EnquiryRef = { id: number; name: string; topic: string; detail: stri
 /** Usual team for each inbox topic, when the record has no team yet */
 const TOPIC_TEAM: Record<string, (typeof TEAMS)[number]> = {
   "Stall Booking": "Sales Team",
+  "Sponsorship & Partnership": "Sales Team",
+  "MSME / PMS Support": "Sales Team",
   "Callback Request": "Sales Team",
-  Sponsorship: "Sales Team",
-  Partnership: "Sales Team",
-  Registration: "Registration Team",
+  "Quotation Request": "Sales Team",
+  "Visitor Registration": "Registration Team",
+  "Event Information": "Registration Team",
   "Buyer–Seller Meet": "Buyer Team",
 };
 const teamOf = (e: EnquiryRef | null): (typeof TEAMS)[number] =>

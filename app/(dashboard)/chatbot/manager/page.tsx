@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
+  Bot,
   ChevronDown,
   CloudUpload,
   Eye,
@@ -15,6 +16,7 @@ import {
   Paperclip,
   Pencil,
   Plus,
+  Save,
   Send,
   Settings,
   Trash2,
@@ -22,7 +24,8 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { DESIGN_WIDTH, useFitWidth } from "@/components/chatbot/useFitWidth";
+import { navyBtn, outlineBtn } from "@/components/chatbot/chatbotTheme";
+import { CardTitle, cardHead } from "./managerUi";
 import { chatbotManagerApi, type ManagerData, type ManagerVersion } from "@/lib/chatbotManagerApi";
 import {
   BotAvatar,
@@ -54,9 +57,10 @@ import PreviewChatModal from "./PreviewChatModal";
  * lib/chatbotManagerApi); "Publish Changes" makes the draft live on the website chatbot.
  * The sample data below is only the starting point for a section that was never saved.
  *
- * Laid out at the design's width with the design's pixel sizes, then zoomed to the
- * available width (see useFitWidth). The dashboard layout's AdminContentScale remaps many
- * text-[Npx] classes with !important, so this page sticks to sizes outside that list.
+ * Styled like Chatbot Settings (components/chatbot/chatbotTheme: header, panels, buttons), at the
+ * page's own width (no zoom). The dashboard layout's AdminContentScale remaps many text-[Npx]
+ * classes with !important, and the popups render in document.body where it doesn't apply, so
+ * this page sticks to sizes outside that list: 12.2px text, 11.2px small text, 15.2px popup titles.
  */
 
 // ─── Sample data ─────────────────────────────────────────────────────────────
@@ -77,7 +81,7 @@ type MenuButton = {
   target: string;
 };
 
-/** Where Open Form / Talk to Team buttons send the visitor: on the website, Quotation and Callback open the chat's forms, Visitor Registration links to its page, Talk to Team shows the sales options */
+/** Where Open Form / Talk to Team buttons send the visitor: on the website Organic Mitra asks for a mobile number so the team can call back */
 const FORM_TARGETS = ["Quotation Request", "Callback Request", "Visitor Registration"];
 const TEAM_TARGETS = ["Sales Team", "Registration Team", "Buyer Team", "Team Lead", "Admin"];
 
@@ -87,7 +91,7 @@ function problemWith(b: MenuButton) {
   if (!b.reply.trim()) return "Add the reply message.";
   if (b.action === "Show Options" && !b.options.some((o) => o.trim())) return "Add at least one next option, or change the action.";
   if (b.action === "Show Options" && b.options.some((o) => !o.trim())) return "Fill in or remove the empty option.";
-  if (b.action === "Open Link" && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(b.target.trim())) return "Enter a valid link, e.g. bharatorganicexpo.com/visit.";
+  if (b.action === "Open Link" && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(b.target.trim())) return "Enter a valid link, e.g. bharatorganicexpo.com/registration/book-a-stand.";
   if ((b.action === "Open Form" || b.action === "Talk to Team") && !b.target) return `Choose a ${b.action === "Open Form" ? "form" : "team"}.`;
   return "";
 }
@@ -181,21 +185,21 @@ function Toggle({ on, onChange, label }: { on: boolean; onChange: () => void; la
       <span className={`relative h-[21px] w-[36px] rounded-full transition ${on ? "bg-[#16a34a]" : "bg-[#cbd5e1]"}`}>
         <span className={`absolute top-[2.5px] h-[16px] w-[16px] rounded-full bg-white shadow transition-all ${on ? "left-[17.5px]" : "left-[2.5px]"}`} />
       </span>
-      <span className={`text-[13.6px] ${on ? "text-[#15803d]" : "text-[#64748b]"}`}>{on ? "Active" : "Inactive"}</span>
+      <span className={`text-[12.2px] ${on ? "text-[#15803d]" : "text-[#64748b]"}`}>{on ? "Active" : "Inactive"}</span>
     </button>
   );
 }
 
 /* Tighter fields for the "Edit Button" form */
-const editLabel = "mb-[2px] block text-[13.1px] text-[#334155]";
-const editInput = `${inputClass} !h-[32px] !text-[14.1px]`;
+const editLabel = "mb-[2px] block text-[12.2px] text-[#334155]";
+const editInput = `${inputClass} !h-[32px] !text-[12.2px]`;
 
 const Pill = ({ children, onClick, disabled }: { children: React.ReactNode; onClick?: () => void; disabled?: boolean }) => (
   <button
     type="button"
     onClick={onClick}
     disabled={disabled}
-    className="inline-flex h-[32px] items-center rounded-[8px] border border-[#2f8a4c] bg-white px-[12px] text-[13.6px] text-[#14532d] transition hover:bg-[#ebf6ee] disabled:opacity-60"
+    className="inline-flex h-[32px] items-center rounded-[7px] px-[12px] text-[12.2px] border border-[#2f8a4c]/40 bg-[#fff6ef] font-semibold text-[#b84a08] transition hover:bg-[#ffecdf] disabled:opacity-60"
   >
     {children}
   </button>
@@ -221,7 +225,6 @@ const versionDate = (iso: string) =>
 const toVersion = (v: ManagerVersion): Version => ({ minor: v.minor, date: versionDate(v.date), by: v.by, note: v.note });
 
 function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: () => void }) {
-  const { ref, zoom } = useFitWidth();
   const [tab, setTab] = useState(TABS[0].label);
   const [initialButtons] = useState<MenuButton[]>(() => {
     const saved = initial.draft.buttons as MenuButton[] | undefined;
@@ -418,7 +421,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
   };
 
   const markDraft = () => setPublished((p) => ({ ...p, pending: true }));
-  const panelClass = (name: string) => `[grid-area:1/1] ${tab === name ? "" : "invisible pointer-events-none"}`;
+  const panelClass = (name: string) => (tab === name ? "" : "hidden");
   const panelProps = (name: string) => ({ "aria-hidden": tab !== name, inert: tab !== name });
 
   const activeButtons = buttons.filter((b) => b.active);
@@ -434,7 +437,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
     previewListRef.current?.scrollTo({ top: previewListRef.current.scrollHeight, behavior: "smooth" });
   }, [preview]);
 
-  const welcomeText = lang === "hi" ? "नमो गंगे नमस्कार! 🙏\nमैं आपकी क्या मदद कर सकता हूँ?" : "Namo Gange Namaskar! 🙏\nHow can I help you today?";
+  const welcomeText = lang === "hi" ? "नमस्ते 🙏\nमैं ऑर्गेनिक मित्र हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?" : "Namaste 🙏\nI’m Organic Mitra, Bharat Organic Expo’s assistant. How can I help you today?";
   const menuPills = () => activeButtons.map((b) => ({ label: label(b), run: () => pressPreview(b) }));
   const backToMenu = () => ({
     label: lang === "hi" ? "↩ मुख्य मेनू" : "↩ Main menu",
@@ -496,49 +499,55 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
 
   return (
     <ManagerStoreContext.Provider value={store}>
-    <div ref={ref} className="w-full overflow-x-hidden bg-white">
-      <div style={{ zoom, width: DESIGN_WIDTH }} className="flex flex-col px-[16px] pb-[5px] pt-[5px] text-[#0f172a]">
-        {/* ── Header (the page name is already in the top bar) ── */}
-        <div className="flex items-center justify-between gap-x-3">
-          <div className="flex min-w-0 items-center gap-[14px]">
-            <p className="min-w-0 truncate text-[17.5px] font-medium text-[#334155]">
-              {tab === "AI Knowledge & Answers" ? "Control Organic Mitra’s knowledge and responses" : "Control buttons, answers and the visitor journey"}
-            </p>
+    <div className="min-h-[calc(100vh-100px)] w-full bg-white">
+      <div className="flex min-w-0 flex-col px-[18px] pb-[16px] pt-[14px] text-[#0f172a]">
+        {/* ── Header: title and subtitle over a navy rule, as in the Design House admin ── */}
+        <div className="mb-[12px] flex flex-wrap items-end justify-between gap-[10px] border-b-[2px] border-[#22804b] pb-[10px]">
+          <div className="flex min-w-0 items-center gap-[10px]">
+            <div className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[10px] bg-gradient-to-br from-[#15633a] to-[#166b40] text-white shadow-[0_6px_14px_-4px_rgba(21,99,58,0.45)] ring-2 ring-[#2f8a4c]/40">
+              <Bot className="h-[19px] w-[19px]" />
+            </div>
+            <div className="min-w-0">
+              <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#15633a]">Chatbot Manager</h1>
+              <p className="mt-0.5 min-w-0 truncate text-[12.2px] font-medium text-[#6c7587]">
+                {tab === "AI Knowledge & Answers" ? "Control Organic Mitra’s knowledge and responses" : "Control buttons, answers and the visitor journey"}
+              </p>
+            </div>
             <span
               title={initial.ai.configured ? `Replies come from OpenAI (${initial.ai.model}); the key is set in the backend .env` : "OPENAI_API_KEY is missing in the backend .env — the chatbot cannot reply"}
-              className={`inline-flex shrink-0 items-center gap-[7px] whitespace-nowrap rounded-[6px] border px-[11px] py-[4px] text-[13.4px] font-medium ${
+              className={`inline-flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[5px] border px-[9px] py-[3px] text-[11.2px] font-bold shadow-xs ${
                 initial.ai.configured ? "border-[#cfe9d6] bg-[#eefaf1] text-[#15803d]" : "border-[#f3c2c2] bg-[#fdf2f2] text-[#dc2626]"
               }`}
             >
-              <Eye className="h-[15px] w-[15px]" /> {initial.ai.configured ? `AI connected • ${initial.ai.model}` : "AI key missing"}
+              <Eye className="h-[13px] w-[13px]" /> {initial.ai.configured ? `AI connected • ${initial.ai.model}` : "AI key missing"}
             </span>
           </div>
-          <div className="flex shrink-0 items-center gap-[12px]">
+          <div className="flex flex-wrap items-center gap-[8px]">
             {published.pending && (
-              <span className="inline-flex h-[30px] items-center gap-[8px] whitespace-nowrap rounded-[6px] bg-[#fdf3e1] px-[12px] text-[13.4px] text-[#b45309]">
+              <span className="inline-flex h-[30px] items-center gap-[7px] whitespace-nowrap rounded-[6px] border border-[#fde68a] bg-[#fef3c7] px-[10px] text-[11.2px] font-bold text-[#b45309]">
                 <span className="h-[8px] w-[8px] rounded-full bg-[#f59e0b]" /> Draft changes
               </span>
             )}
             <button
               type="button"
               onClick={() => setPreviewOpen(true)}
-              className="h-[37px] whitespace-nowrap rounded-[7px] border border-[#d6dae0] bg-white px-[20px] text-[14.6px] font-medium text-[#0f172a] transition hover:border-[#15633a]"
+              className={outlineBtn}
             >
-              Preview
+              <Eye className="h-[13px] w-[13px]" /> Preview
             </button>
             <button
               type="button"
               onClick={saveAll}
-              className="h-[37px] whitespace-nowrap rounded-[7px] border border-[#d6dae0] bg-white px-[20px] text-[14.6px] font-medium text-[#0f172a] transition hover:border-[#15633a]"
+              className={outlineBtn}
             >
-              Save Draft
+              <Save className="h-[13px] w-[13px]" /> Save Draft
             </button>
             <button
               type="button"
               onClick={() => setPublishTab("publish")}
-              className="inline-flex h-[37px] items-center gap-[9px] whitespace-nowrap rounded-[7px] bg-[#15633a] px-[20px] text-[14.6px] font-medium text-white shadow-sm transition hover:bg-[#124f2f]"
+              className={navyBtn}
             >
-              <CloudUpload className="h-[18px] w-[18px]" /> Publish Changes
+              <CloudUpload className="h-[13px] w-[13px]" /> Publish Changes
             </button>
           </div>
         </div>
@@ -570,36 +579,32 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
         />
 
         {/* ── Tabs ── */}
-        <div className="mt-[6px] flex items-end gap-[8px] border-b border-[#e5e7eb]">
+        <div className="flex flex-wrap items-end gap-[4px] border-b border-[#e2e8e4]">
           {TABS.map(({ label: name, icon: Icon }) => (
             <button
               key={name}
               type="button"
               onClick={() => setTab(name)}
-              className={`-mb-px flex items-center gap-[12px] border-b-[3px] px-[18px] pb-[9px] pt-[2px] text-[15.6px] transition ${
-                tab === name ? "border-[#15633a] font-semibold text-[#15633a]" : "border-transparent text-[#475569] hover:text-[#15633a]"
+              className={`-mb-px flex items-center gap-[7px] border-b-[2px] px-[12px] pb-[8px] pt-[4px] text-[12.2px] font-semibold transition ${
+                tab === name ? "border-[#2f8a4c] text-[#15633a]" : "border-transparent text-[#68758d] hover:text-[#15633a]"
               }`}
             >
-              <Icon className="h-[20px] w-[20px]" /> {name}
+              <Icon className="h-[15px] w-[15px]" /> {name}
             </button>
           ))}
         </div>
 
-        {/* Tab panels share one grid cell: the hidden ones keep their space, so switching tabs
-            never changes the page height */}
-        <div className="mt-[8px] grid">
-          <div {...panelProps("Buttons & Flows")} className={`${panelClass("Buttons & Flows")} grid grid-cols-[822px_1fr] gap-[15px]`}>
+        {/* Tab panels: only the open one is shown (the others stay mounted, keeping their edits) */}
+        <div className="mt-[12px] grid">
+          <div {...panelProps("Buttons & Flows")} className={`${panelClass("Buttons & Flows")} grid grid-cols-1 gap-[14px] xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]`}>
             {/* ── Left: menu + editor ── */}
-            <div className="rounded-[12px] border border-[#e3e8e4] bg-white px-[16px] pb-[10px] pt-[8px] shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-[20.5px] font-bold leading-tight text-[#0f2a1c]">Welcome Menu</p>
-                  <p className="mt-[2px] text-[13.6px] text-[#64748b]">{activeButtons.length} active button{activeButtons.length === 1 ? "" : "s"}</p>
-                </div>
+            <div className="rounded-[7px] border border-[#e2e8e4] bg-white px-[16px] pb-[10px] pt-[8px] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)]">
+              <div className={`${cardHead} -mx-[16px] -mt-[8px]`}>
+                <CardTitle icon={Workflow} title="Welcome Menu" sub={`${activeButtons.length} active button${activeButtons.length === 1 ? "" : "s"}`} />
                 <button
                   type="button"
                   onClick={addButton}
-                  className="inline-flex h-[36px] items-center gap-[9px] rounded-[7px] border border-[#2f8a4c] bg-white px-[18px] text-[14.6px] font-medium text-[#14532d] transition hover:bg-[#f1f7ee]"
+                  className="inline-flex h-[32px] items-center gap-[9px] rounded-[7px] border border-[#8fc9a0] bg-white px-[18px] text-[12.2px] font-medium text-[#15633a] transition hover:bg-[#f3f9f4]"
                 >
                   <Plus className="h-[18px] w-[18px]" /> Add Button
                 </button>
@@ -607,7 +612,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
 
               {/* Buttons table */}
               <div className="mt-[10px] overflow-hidden rounded-[8px] border border-[#eef0f2]">
-                <div className="grid grid-cols-[37px_50px_180px_152px_145px_120px_1fr] items-center bg-[#f7f8fa] px-[8px] py-[6px] text-[13.6px] text-[#475569]">
+                <div className="grid h-[34px] grid-cols-[37px_50px_180px_152px_145px_120px_1fr] items-center bg-[#15633a] px-[8px] text-[11.2px] font-bold uppercase tracking-wide text-white">
                   <span />
                   <span>Order</span>
                   <span>Button Label</span>
@@ -621,7 +626,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                     key={b.id}
                     {...drag.row(b.id)}
                     onClick={() => select(b)}
-                    className={`${drag.rowClass(b.id)} grid h-[45px] cursor-pointer grid-cols-[37px_50px_180px_152px_145px_120px_1fr] items-center border-t border-[#eef0f2] px-[8px] text-[14.6px] transition ${
+                    className={`${drag.rowClass(b.id)} grid h-[45px] cursor-pointer grid-cols-[37px_50px_180px_152px_145px_120px_1fr] items-center border-t border-[#eef0f2] px-[8px] text-[12.2px] transition ${
                       selectedId === b.id ? "bg-[#ebf6ee]" : "hover:bg-[#f8faf9]"
                     }`}
                   >
@@ -654,7 +659,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                         }}
                         maxLength={30}
                         aria-label={`Next step for ${b.label}`}
-                        className="mr-[10px] h-[30px] min-w-0 rounded-[6px] border border-[#2f8a4c] px-[8px] text-[13.6px] outline-none"
+                        className="mr-[10px] h-[30px] min-w-0 rounded-[6px] border border-[#8fc9a0] px-[8px] text-[12.2px] outline-none"
                       />
                     ) : (
                       <button
@@ -664,7 +669,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                           setEditingStep(b.id);
                         }}
                         title="Click to rename this step"
-                        className="truncate pr-[10px] text-left text-[13.6px] text-[#0f172a] decoration-dotted underline-offset-4 hover:underline"
+                        className="truncate pr-[10px] text-left text-[12.2px] text-[#0f172a] decoration-dotted underline-offset-4 hover:underline"
                       >
                         {b.nextStep}
                       </button>
@@ -702,7 +707,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
 
               {/* Editor */}
               <div className="mt-[8px] rounded-[10px] border border-[#eef0f2] px-[14px] pb-[6px] pt-[7px]">
-                <p className="text-[16.5px] font-bold leading-tight text-[#0f2a1c]">Edit Button: {draft.label || "Untitled"}</p>
+                <p className="text-[13.2px] font-bold leading-tight text-[#15633a]">Edit Button: {draft.label || "Untitled"}</p>
                 <div className="mt-[5px] grid grid-cols-2 gap-x-[24px] gap-y-[5px]">
                   <label>
                     <span className={editLabel}>
@@ -718,7 +723,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                     <span className={editLabel}>
                       Action <span className="text-[#dc2626]">*</span>
                     </span>
-                    <ActionSelect value={draft.action} onChange={(action) => setDraft(withAction(draft, action))} className="[&_select]:h-[32px] [&_select]:text-[14.1px]" />
+                    <ActionSelect value={draft.action} onChange={(action) => setDraft(withAction(draft, action))} className="[&_select]:h-[32px] [&_select]:text-[12.2px]" />
                   </div>
                   <label className="row-span-1">
                     <span className={editLabel}>
@@ -730,12 +735,12 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                       rows={2}
                       maxLength={300}
                       aria-invalid={showErrors && !draft.reply.trim()}
-                      className={`h-[40px] w-full resize-y rounded-[7px] border ${showErrors && !draft.reply.trim() ? "border-[#dc2626]" : "border-[#dfe3e8]"} bg-white px-[12px] py-[4px] text-[14.1px] leading-snug text-[#0f172a] outline-none transition focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15`}
+                      className={`h-[40px] w-full resize-y rounded-[7px] border ${showErrors && !draft.reply.trim() ? "border-[#dc2626]" : "border-[#dfe3e8]"} bg-white px-[12px] py-[4px] text-[12.2px] leading-snug text-[#0f172a] outline-none transition focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15`}
                     />
                   </label>
                 </div>
 
-                <p className="mt-[5px] text-[13.6px] font-medium text-[#0f172a]">
+                <p className="mt-[5px] text-[12.2px] font-medium text-[#0f172a]">
                   {draft.action === "Open Link" ? "Link URL" : draft.action === "Open Form" ? "Form to Open" : draft.action === "Talk to Team" ? "Hand Over To" : "Next Options"}
                 </p>
                 <div className="mt-[3px] flex h-[30px] items-center gap-[16px]">
@@ -744,7 +749,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                       value={draft.target}
                       onChange={(e) => setDraft({ ...draft, target: e.target.value })}
                       maxLength={200}
-                      placeholder="e.g. bharatorganicexpo.com/visitor-registration"
+                      placeholder="e.g. bharatorganicexpo.com/registration/book-a-stand"
                       aria-label="Link URL"
                       aria-invalid={showErrors && !!problem && problem.includes("link")}
                       className={`${editInput} !h-[30px] ${showErrors && problem.includes("link") ? "!border-[#dc2626]" : ""}`}
@@ -755,7 +760,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                         value={draft.target}
                         onChange={(e) => setDraft({ ...draft, target: e.target.value })}
                         aria-label={draft.action === "Open Form" ? "Form to open" : "Team"}
-                        className={`${selectClass} !h-[30px] !text-[14.1px]`}
+                        className={`${selectClass} !h-[30px] !text-[12.2px]`}
                       >
                         {(draft.action === "Open Form" ? FORM_TARGETS : TEAM_TARGETS).map((o) => (
                           <option key={o} value={o}>
@@ -766,9 +771,9 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                       <ChevronDown className="pointer-events-none absolute right-[13px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 text-[#0f172a]" />
                     </label>
                   ) : draft.action === "Show Answer" ? (
-                    <span className="text-[13.6px] text-[#64748b]">No options — this button shows an answer.</span>
+                    <span className="text-[12.2px] text-[#64748b]">No options — this button shows an answer.</span>
                   ) : draft.options.length === 0 ? (
-                    <span className={`text-[13.6px] ${showErrors ? "text-[#dc2626]" : "text-[#64748b]"}`}>No options yet — add at least one for visitors to choose.</span>
+                    <span className={`text-[12.2px] ${showErrors ? "text-[#dc2626]" : "text-[#64748b]"}`}>No options yet — add at least one for visitors to choose.</span>
                   ) : (
                     draft.options.map((o, idx) => (
                       <span
@@ -780,7 +785,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                           onChange={(e) => setDraft({ ...draft, options: draft.options.map((x, j) => (j === idx ? e.target.value : x)) })}
                           maxLength={30}
                           aria-label={`Option ${idx + 1}`}
-                          className="h-full min-w-0 flex-1 rounded-l-[7px] bg-transparent px-[12px] text-[14.1px] text-[#0f172a] outline-none"
+                          className="h-full min-w-0 flex-1 rounded-l-[7px] bg-transparent px-[12px] text-[12.2px] text-[#0f172a] outline-none"
                         />
                         <button
                           type="button"
@@ -811,11 +816,11 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                       onClick={() => setDraft({ ...draft, options: [...draft.options, "New Option"] })}
                       disabled={draft.action !== "Show Options" || draft.options.length >= 4}
                       title={draft.action !== "Show Options" ? "Options are used with the “Show Options” action" : draft.options.length >= 4 ? "Up to 4 options" : undefined}
-                      className="inline-flex h-[31px] items-center gap-[8px] rounded-[7px] border border-[#2f8a4c] bg-white px-[14px] text-[13.6px] font-medium text-[#14532d] transition hover:bg-[#f1f7ee] disabled:opacity-50"
+                      className="inline-flex h-[31px] items-center gap-[8px] rounded-[7px] border border-[#8fc9a0] bg-white px-[14px] text-[12.2px] font-medium text-[#15633a] transition hover:bg-[#f3f9f4] disabled:opacity-50"
                     >
                       <Plus className="h-[16px] w-[16px]" /> Add Option
                     </button>
-                    <p className="mt-[4px] flex items-center gap-[10px] text-[12.6px] text-[#64748b]">
+                    <p className="mt-[4px] flex items-center gap-[10px] text-[11.2px] text-[#64748b]">
                       <Info className="h-[16px] w-[16px]" /> Button changes go live only after publishing.
                     </p>
                   </div>
@@ -825,21 +830,21 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                       onClick={() => setDeleteId(draft.id)}
                       disabled={buttons.length === 1}
                       title={buttons.length === 1 ? "The menu needs at least one button" : undefined}
-                      className="inline-flex h-[32px] items-center gap-[7px] rounded-[7px] border border-[#f3a5a5] bg-white px-[14px] text-[13.6px] font-medium text-[#dc2626] transition hover:bg-[#fdf2f2] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white"
+                      className="inline-flex h-[32px] items-center gap-[7px] rounded-[7px] border border-[#f3a5a5] bg-white px-[14px] text-[12.2px] font-medium text-[#dc2626] transition hover:bg-[#fdf2f2] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white"
                     >
                       <Trash2 className="h-[15px] w-[15px]" /> Delete
                     </button>
                     <button
                       type="button"
                       onClick={cancelDraft}
-                      className="h-[32px] rounded-[7px] border border-[#d6dae0] bg-white px-[20px] text-[13.6px] font-medium text-[#0f172a] transition hover:border-[#15633a]"
+                      className="h-[32px] rounded-[7px] border border-[#d6dae0] bg-white px-[20px] text-[12.2px] font-medium text-[#0f172a] transition hover:border-[#15633a]"
                     >
                       Cancel
                     </button>
                     <button
                       type="button"
                       onClick={saveDraft}
-                      className="h-[32px] rounded-[7px] bg-[#15633a] px-[26px] text-[13.6px] font-medium text-white shadow-sm transition hover:bg-[#124f2f] disabled:opacity-60"
+                      className="h-[32px] rounded-[7px] bg-[#15633a] px-[26px] text-[12.2px] font-medium text-white shadow-sm transition hover:bg-[#0f3220] disabled:opacity-60"
                     >
                       Save Button
                     </button>
@@ -851,12 +856,9 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
             {/* ── Right: visitor preview ──
                 h-0 + min-h-full: as tall as the row (set by the editor on the left), never taller —
                 a long conversation scrolls inside the chat instead of stretching the page */}
-            <div className="flex h-0 min-h-full flex-col rounded-[12px] border border-[#e3e8e4] bg-white px-[16px] pb-[10px] pt-[10px] shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-[20.5px] font-bold leading-tight text-[#0f2a1c]">Visitor Preview</p>
-                  <p className="mt-[2px] text-[13.6px] text-[#64748b]">Preview of draft changes</p>
-                </div>
+            <div className="flex h-0 min-h-full flex-col rounded-[7px] border border-[#e2e8e4] bg-white px-[16px] pb-[10px] pt-[10px] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)]">
+              <div className={`${cardHead} -mx-[16px] -mt-[10px]`}>
+                <CardTitle icon={Eye} title="Visitor Preview" sub="Preview of draft changes" />
                 <div className="flex overflow-hidden rounded-[7px] border border-[#dfe3e8]">
                   {(["en", "hi"] as const).map((l) => (
                     <button
@@ -867,8 +869,8 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                         setPreview(null);
                       }}
                       aria-pressed={lang === l}
-                      className={`h-[37px] px-[16px] text-[14.6px] transition ${
-                        lang === l ? "border border-[#2f8a4c] bg-[#ebf6ee] font-medium text-[#14532d]" : "text-[#334155] hover:bg-[#f8faf9]"
+                      className={`h-[32px] px-[16px] text-[12.2px] transition ${
+                        lang === l ? "border border-[#8fc9a0] bg-[#ebf6ee] font-medium text-[#15633a]" : "text-[#334155] hover:bg-[#f8faf9]"
                       }`}
                     >
                       {l === "en" ? "English" : "हिंदी"}
@@ -877,15 +879,15 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                 </div>
               </div>
 
-              <div className="mt-[10px] flex min-h-0 flex-1 flex-col overflow-hidden rounded-[14px] border border-[#e3e8e4] bg-[#f3f8f1]">
-                {/* Chat header */}
-                <div className="flex h-[66px] shrink-0 items-center gap-[12px] bg-gradient-to-br from-[#1f6b2a] to-[#14532d] px-[16px] text-white">
-                  <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-white shadow-md ring-[3px] ring-white/25">
-                    <Image src={LOGO} alt="Organic Mitra" width={64} height={64} className="h-[36px] w-[36px] object-contain" />
+              <div className="mt-[10px] flex min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] border border-[#e3eee6] bg-[#f3f9f4] shadow-[0_18px_50px_rgba(10,30,74,0.16)]">
+                {/* Chat header (as on the website: navy with a gold line) */}
+                <div className="flex h-[66px] shrink-0 items-center gap-[12px] bg-gradient-to-r from-[#124f2f] via-[#166b40] to-[#166b40] border-b-[3px] border-[#2f8a4c] px-[16px] text-white">
+                  <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-white p-[6px] ring-2 ring-[#2f8a4c]/70">
+                    <Image src={LOGO} alt="Organic Mitra" width={64} height={64} className="h-[32px] w-[36px] object-contain" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[19.5px] font-semibold leading-tight">Organic Mitra</p>
-                    <p className="mt-[2px] text-[14.1px] text-white/90">Bharat Organic Expo Assistant</p>
+                    <p className="text-[15.2px] font-semibold leading-tight">Organic Mitra</p>
+                    <p className="mt-[2px] text-[12.2px] text-white/90">Bharat Organic Expo Assistant</p>
                   </div>
                   <Minus className="h-[22px] w-[22px]" />
                   <button type="button" onClick={() => setPreview(null)} aria-label="Restart preview" title="Restart preview" className="ml-[16px] rounded-full transition hover:bg-white/10">
@@ -900,12 +902,12 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                   <div className="flex items-start gap-[12px]">
                     <BotAvatar />
                     <div>
-                      <div className="rounded-[10px] bg-white px-[13px] py-[8px] text-[14.6px] leading-snug text-[#0f172a] shadow-sm">
-                        {lang === "hi" ? "नमो गंगे नमस्कार! 🙏" : "Namo Gange Namaskar! 🙏"}
+                      <div className="rounded-[16px] rounded-tl-[6px] bg-white text-[#1f3a2c] shadow-[0_1px_3px_rgba(10,30,74,0.10)] px-[13px] py-[8px] text-[12.2px] leading-snug">
+                        {lang === "hi" ? "नमस्ते 🙏" : "Namaste 🙏"}
                         <br />
-                        {lang === "hi" ? "मैं आपकी क्या मदद कर सकता हूँ?" : "How can I help you today?"}
+                        {lang === "hi" ? "मैं ऑर्गेनिक मित्र हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?" : "I’m Organic Mitra, Bharat Organic Expo’s assistant. How can I help you today?"}
                       </div>
-                      <p className="mt-[4px] text-[12.1px] text-[#64748b]">11:30 AM</p>
+                      <p className="mt-[4px] text-[11.2px] text-[#64748b]">11:30 AM</p>
                     </div>
                   </div>
                   <div className="ml-[46px] mt-[4px] flex flex-wrap gap-[6px]">
@@ -917,8 +919,8 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                   </div>
 
                   <div className="mt-[8px] flex flex-col items-end">
-                    <span className="rounded-[10px] rounded-br-[3px] bg-[#15633a] px-[16px] py-[8px] text-[14.6px] text-white">{label(draft)}</span>
-                    <span className="mt-[4px] flex items-center gap-[6px] pr-[18px] text-[12.1px] text-[#64748b]">
+                    <span className="rounded-[16px] rounded-tr-[6px] bg-gradient-to-br from-[#166b40] to-[#15633a] text-white shadow-[0_2px_6px_rgba(21,99,58,0.25)] px-[16px] py-[8px] text-[12.2px]">{label(draft)}</span>
+                    <span className="mt-[4px] flex items-center gap-[6px] pr-[18px] text-[11.2px] text-[#64748b]">
                       11:31 AM
                       <svg viewBox="0 0 24 24" fill="none" stroke="#15633a" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="h-[15px] w-[15px]" aria-hidden="true">
                         <path d="M2 12.5l4.5 4.5L15 8.5M10 16l1 1 8.5-8.5" />
@@ -929,8 +931,8 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                   <div className="mt-[4px] flex items-start gap-[12px]">
                     <BotAvatar />
                     <div className="max-w-[290px]">
-                      <div className="rounded-[10px] bg-white px-[13px] py-[8px] text-[14.6px] leading-snug text-[#0f172a] shadow-sm">{t(draft.reply) || "…"}</div>
-                      <p className="mt-[4px] text-[12.1px] text-[#64748b]">11:31 AM</p>
+                      <div className="rounded-[16px] rounded-tl-[6px] bg-white text-[#1f3a2c] shadow-[0_1px_3px_rgba(10,30,74,0.10)] px-[13px] py-[8px] text-[12.2px] leading-snug">{t(draft.reply) || "…"}</div>
+                      <p className="mt-[4px] text-[11.2px] text-[#64748b]">11:31 AM</p>
                     </div>
                   </div>
                   {draft.options.length > 0 && (
@@ -959,15 +961,15 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                     preview.map((m, idx) =>
                       m.from === "user" ? (
                         <div key={idx} className="mt-[8px] flex flex-col items-end">
-                          <span className="max-w-[85%] rounded-[10px] rounded-br-[3px] bg-[#15633a] px-[16px] py-[8px] text-[14.6px] text-white">{m.text}</span>
-                          <span className="mt-[4px] pr-[18px] text-[12.1px] text-[#64748b]">{m.at}</span>
+                          <span className="max-w-[85%] rounded-[16px] rounded-tr-[6px] bg-gradient-to-br from-[#166b40] to-[#15633a] text-white shadow-[0_2px_6px_rgba(21,99,58,0.25)] px-[16px] py-[8px] text-[12.2px]">{m.text}</span>
+                          <span className="mt-[4px] pr-[18px] text-[11.2px] text-[#64748b]">{m.at}</span>
                         </div>
                       ) : (
                         <div key={idx} className="mt-[4px]">
                           <div className="flex items-start gap-[12px]">
                             <BotAvatar />
                             <div className="max-w-[290px]">
-                              <div className="whitespace-pre-line rounded-[10px] bg-white px-[13px] py-[8px] text-[14.6px] leading-snug text-[#0f172a] shadow-sm">
+                              <div className="whitespace-pre-line rounded-[16px] rounded-tl-[6px] bg-white text-[#1f3a2c] shadow-[0_1px_3px_rgba(10,30,74,0.10)] px-[13px] py-[8px] text-[12.2px] leading-snug">
                                 {m.text === "…" ? <span className="animate-pulse">{lang === "hi" ? "लिख रहा है…" : "Typing…"}</span> : m.text}
                               </div>
                               {m.link && (
@@ -975,13 +977,13 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                                   href={/^https?:\/\//.test(m.link) ? m.link : `https://${m.link}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="mt-[6px] inline-flex max-w-full items-center rounded-[7px] border border-[#2f8a4c] bg-white px-[10px] py-[4px] text-[13px] text-[#14532d] hover:bg-[#f1f7ee]"
+                                  className="mt-[6px] inline-flex max-w-full items-center rounded-[7px] px-[10px] py-[4px] text-[12.2px] border border-[#2f8a4c]/40 bg-[#fff6ef] font-semibold text-[#b84a08] transition hover:bg-[#ffecdf]"
                                 >
                                   <span className="truncate">{m.link}</span>
                                 </a>
                               )}
-                              {m.note && <p className="mt-[4px] text-[12.1px] italic text-[#64748b]">{m.note}</p>}
-                              <p className="mt-[4px] text-[12.1px] text-[#64748b]">{m.at}</p>
+                              {m.note && <p className="mt-[4px] text-[11.2px] italic text-[#64748b]">{m.note}</p>}
+                              <p className="mt-[4px] text-[11.2px] text-[#64748b]">{m.at}</p>
                             </div>
                           </div>
                           {m.pills && m.pills.length > 0 && (
@@ -1005,7 +1007,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                     e.preventDefault();
                     askPreview(previewInput);
                   }}
-                  className="flex shrink-0 items-center gap-[12px] border-t border-[#e3e8e4] bg-white px-[14px] py-[8px]"
+                  className="flex shrink-0 items-center gap-[12px] border-t border-[#e3eee6] bg-white px-[14px] py-[8px]"
                 >
                   <Paperclip className="h-[19px] w-[19px] text-[#64748b]" />
                   <input
@@ -1014,20 +1016,20 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                     maxLength={500}
                     placeholder={lang === "hi" ? "अपना सवाल लिखें..." : "Type your question..."}
                     aria-label="Preview question"
-                    className="h-[36px] min-w-0 flex-1 rounded-full border border-[#dfe3e8] px-[16px] text-[14.6px] text-[#0f172a] outline-none placeholder:text-[#94a3b8] focus:border-[#15633a]"
+                    className="h-[32px] min-w-0 flex-1 rounded-full border border-[#d6e8da] px-[16px] text-[12.2px] text-[#1f3a2c] shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_0_0_1px_rgba(27,31,35,0.15)] outline-none placeholder:text-[#8a97ad] focus:border-[#166b40]"
                   />
                   <button
                     type="submit"
                     disabled={!previewInput.trim() || previewBusy}
                     aria-label="Send"
-                    className="grid h-[36px] w-[36px] place-items-center rounded-full bg-[#15633a] text-white transition hover:bg-[#124f2f] disabled:bg-[#15633a]/50"
+                    className="grid h-[32px] w-[36px] place-items-center rounded-full bg-gradient-to-br from-[#2f8a4c] to-[#15633a] text-white transition hover:brightness-110 disabled:opacity-50"
                   >
                     <Send className="h-[18px] w-[18px]" />
                   </button>
                 </form>
               </div>
 
-              <div className="mt-[10px] flex items-center justify-between text-[13.4px]">
+              <div className="mt-[10px] flex items-center justify-between text-[12.2px]">
                 <div className="flex items-center gap-[12px]">
                   <span className="text-[#64748b]">Published version: v1.{published.version}</span>
                   <span className="h-[14px] w-px bg-[#cbd5e1]" />
@@ -1083,6 +1085,11 @@ export default function ChatbotManagerPage() {
       .get()
       .then((res) => {
         if (!alive) return;
+        // No settings in the answer (the backend was down or restarting): show Retry instead of breaking the page
+        if (!res?.draft) {
+          setError("Could not load the chatbot settings. Check that the backend is running, then retry.");
+          return;
+        }
         setData(res);
         setError("");
       })
@@ -1094,7 +1101,7 @@ export default function ChatbotManagerPage() {
 
   if (!data) {
     return (
-      <div className="flex min-h-[60vh] w-full flex-col items-center justify-center gap-[10px] bg-white text-[14px] text-[#475569]">
+      <div className="flex min-h-[60vh] w-full flex-col items-center justify-center gap-[10px] bg-white text-[12.2px] text-[#475569]">
         {error ? (
           <>
             <p className="text-[#dc2626]">{error}</p>

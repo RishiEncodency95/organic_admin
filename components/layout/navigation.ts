@@ -45,6 +45,27 @@ import {
   UsersRound,
   Video,
   type LucideIcon,
+  AudioLines,
+  BookOpen,
+  ClipboardList,
+  Coins,
+  Hash,
+  Headset,
+  IndianRupee,
+  KeyRound,
+  KeySquare,
+  MessageCircle,
+  Mic,
+  Network,
+  PhoneCall,
+  PhoneForwarded,
+  PhoneIncoming,
+  PhoneOutgoing,
+  PieChart,
+  Router,
+  ScrollText,
+  ShieldBan,
+  Workflow,
 } from "lucide-react";
 
 export interface NavItem {
@@ -76,12 +97,71 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     title: "AI Chatbot",
     items: [
+      // Same pages and order as the Design House admin. Inbox & Leads (team follow-up) is still at /chatbot/inbox,
+      // linked from Chatbot Overview and Reports.
       { label: "Chatbot Overview", href: "/chatbot/overview", icon: Bot, badge: "NEW" },
-      { label: "Inbox & Leads", href: "/chatbot/inbox", icon: Inbox },
-      { label: "Chatbot Manager", href: "/chatbot/manager", icon: UserCog },
-      { label: "Reports", href: "/chatbot/reports", icon: BarChart3 },
+      { label: "Chat Visitors", href: "/chatbot/visitors", icon: ShieldBan },
       { label: "Chat Conversations", href: "/chatbot/conversations", icon: MessagesSquare },
       { label: "Chatbot Leads", href: "/chatbot/leads", icon: UserCheck },
+      { label: "Chatbot Manager", href: "/chatbot/manager", icon: UserCog },
+      { label: "AI Training", href: "/chatbot/training", icon: BrainCircuit, badge: "NEW" },
+      { label: "Reports", href: "/chatbot/reports", icon: BarChart3 },
+      { label: "Chatbot Usage", href: "/chatbot/usage", icon: IndianRupee, badge: "NEW" },
+      { label: "Cost Analytics", href: "/chatbot/costs", icon: Coins, badge: "NEW" },
+      { label: "Chatbot Settings", href: "/chatbot/settings", icon: Settings2, badge: "NEW" },
+      // Who speaks for Organic Mitra (ElevenLabs, Cartesia, Sarvam), the voice of each, and hearing it 
+      { label: "Voice Studio", href: "/chatbot/voice", icon: AudioLines, badge: "NEW" },
+      { label: "Service Keys & Credits", href: "/chatbot/keys", icon: KeyRound, badge: "NEW" },
+      // Cartesia accounts lined up for her voice: one used up, the next speaks 
+      { label: "Cartesia Keys", href: "/chatbot/cartesia-keys", icon: KeySquare, badge: "NEW" },
+      { label: "Demo Bot", href: "/chatbot/demo", icon: Workflow, badge: "DEV" },
+      // Developers: two voices in the room — what the voice call keeps (the visitor) and leaves out 
+      { label: "Voice Separation", href: "/chatbot/voices", icon: UsersRound, badge: "DEV" },
+      // Developers: a WhatsApp alert when a chat goes off-topic (coding, the chatbot's system, flirting, abuse)
+      { label: "Off-topic Alerts", href: "/chatbot/alerts", icon: BellRing, badge: "DEV" },
+      // Developers: inspect and edit every WhatsApp message sent to visitors and admins (Opus + AiSensy)
+      { label: "WhatsApp Templates", href: "/chatbot/whatsapp-templates", icon: MessageCircle, badge: "DEV" },
+    ],
+  },
+  {
+    // Phone calls with the AI agents (Organic Mitra, Plivo): the same knowledge as the chatbot, plus each agent's own
+    // greeting, instructions, files and voice
+    title: "AI Calling",
+    items: [
+      { label: "Calling Overview", href: "/calling/overview", icon: PhoneCall, badge: "NEW" },
+      { label: "Voice Agents", href: "/calling/agents", icon: Headset, badge: "NEW" },
+      { label: "Knowledge Base", href: "/calling/knowledge", icon: BookOpen },
+      { label: "Telephony", href: "/calling/telephony", icon: Router },
+      { label: "Phone Numbers", href: "/calling/numbers", icon: Hash },
+      { label: "Inbound Calls", href: "/calling/inbound", icon: PhoneIncoming },
+      { label: "Outbound Calls", href: "/calling/outbound", icon: PhoneOutgoing },
+      // Bulk Calling, all of it : the overview, the lists, every call's result, the recordings, and how it works
+      {
+        label: "Bulk Calling",
+        icon: ListChecks,
+        badge: "NEW",
+        children: [
+          { label: "Overview", href: "/calling/bulk/overview", icon: PieChart },
+          { label: "Calling Lists", href: "/calling/campaigns", icon: ListChecks },
+          { label: "Call Results", href: "/calling/bulk/calls", icon: ClipboardList },
+          { label: "Recordings", href: "/calling/bulk/recordings", icon: Mic },
+          { label: "How it works", href: "/calling/bulk/flow", icon: Workflow },
+        ],
+      },
+      { label: "Call Details", href: "/calling/calls", icon: ScrollText },
+      // What was said on each call, as a chat, with its recording
+      { label: "Call Conversations", href: "/calling/conversations", icon: MessagesSquare, badge: "NEW" },
+      // Everyone Organic Mitra has talked with on the phone: forget one (she asks their name again) or delete their data
+      { label: "Caller History", href: "/calling/callers", icon: UsersRound, badge: "NEW" },
+      { label: "Call Recordings", href: "/calling/recordings", icon: Mic },
+      // People from phone calls who gave their name or need, or asked for a call back ("Call Leads" until 27 Nov 2026)
+      { label: "Phone Leads & Callbacks", href: "/calling/leads", icon: UserCheck },
+      { label: "API Keys", href: "/calling/api-keys", icon: KeyRound },
+      { label: "Calling Reports", href: "/calling/reports", icon: BarChart3 },
+      // Who calls are handed to, level by level (Tier 1 → … → Admin), and who is under whom
+      { label: "Transfer Team", href: "/calling/team", icon: PhoneForwarded, badge: "NEW" },
+      { label: "Team Structure", href: "/calling/structure", icon: Network, badge: "NEW" },
+      { label: "Calling Settings", href: "/calling/settings", icon: Settings2 },
     ],
   },
   {

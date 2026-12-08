@@ -54,6 +54,19 @@ export function avatarColor(seed?: string): string {
   return AVATAR_COLORS[h % AVATAR_COLORS.length];
 }
 
+/** Bharat Organic Expo topic of a visitor's question (Inbox & Leads, Reports) */
+export function questionTopic(question?: string): string {
+  const q = (question || "").toLowerCase();
+  if (!q) return "";
+  if (/stall|stand\b|booth|exhibitor|shell\s*scheme|bare\s*space|sq\.?\s*m|स्टॉल|स्टाल/.test(q)) return "Stall Booking";
+  if (/buyer|b2b|buyer.?seller|import|export|distributor|बायर|खरीदार/.test(q)) return "Buyer–Seller Meet";
+  if (/sponsor|partner|e-?promotion|banner|branding|स्पॉन्सर|पार्टनर/.test(q)) return "Sponsorship & Partnership";
+  if (/msme|udyam|pms|subsid|एमएसएमई|उद्यम|सब्सिडी/.test(q)) return "MSME / PMS Support";
+  if (/regist|visitor|pass\b|ticket|entry|health\s*camp|रजिस्ट्र|विज़िटर|विजिटर|एंट्री|पास/.test(q)) return "Visitor Registration";
+  if (/date|kab|venue|mandapam|pragati|hall|timing|kahan|conference|award|तारीख|कब|कहाँ|मंडपम/.test(q)) return "Event Information";
+  return "General Enquiry";
+}
+
 /** "https://bharatorganicexpo.com/registration/book-a-stand?x=1" → "/registration/book-a-stand" */
 export function pagePath(url?: string): string {
   if (!url) return "—";
@@ -78,8 +91,26 @@ export function toCsvDate(value?: string): string {
   return `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
-export function downloadCsv(filename: string, rows: (string | number)[][]) {
-  const csv = rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+/* A number Excel would turn into 9.127E+09 or cut the leading zero of (a mobile number, 10+ digits): kept as text with
+   ="…", which Excel and WPS show as it is (7 Dec 2026, the team: phone numbers came out as 9.127E+09) */
+const LONG_NUMBER = /^\+?[\d\s-]{8,}$/;
+const csvCell = (value: string | number | null | undefined) => {
+  const text = String(value ?? "");
+  const cell = LONG_NUMBER.test(text) && text.replace(/\D/g, "").length >= 8 ? `="${text}"` : text;
+  return `"${cell.replace(/"/g, '""')}"`;
+};
+const csvNow = () => toCsvDate(new Date().toISOString());
+
+/**
+ * A CSV of `rows` (the first is the column names), opened straight in Excel. With `title`, a heading comes above the
+ * table — "Bharat Organic Expo — Contact Us Messages", then when it was exported, the dates chosen (`period`) and how many
+ * rows — so whoever opens the file knows what it is (the team, 7 Dec 2026).
+ */
+export function downloadCsv(filename: string, rows: (string | number)[][], opts: { title?: string; period?: string } = {}) {
+  const heading = opts.title
+    ? [[opts.title], [[`Exported on ${csvNow()}`, opts.period ? `Dates: ${opts.period}` : "", `${Math.max(0, rows.length - 1)} records`].filter(Boolean).join(" · ")], []]
+    : [];
+  const csv = [...heading, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
   const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");

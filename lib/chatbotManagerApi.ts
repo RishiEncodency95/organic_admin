@@ -2,7 +2,7 @@ import { api } from "./api";
 
 /*
  * Chatbot Manager (admin) — draft / publish of the manager's sections, knowledge sources,
- * real AI test replies and the review queue. See organic_backend/src/modules/chatbot.
+ * real AI test replies and the review queue. See backend/src/modules/chatbot.
  */
 
 export type ManagerSection = "buttons" | "answers" | "forms" | "rules" | "settings";
@@ -97,6 +97,11 @@ export const chatbotManagerApi = {
   /** One real reply from the bot. `draft` = with unpublished changes, `live` = what the website uses */
   test: (body: { question: string; language?: string; mode: "draft" | "live"; history?: { role: "user" | "assistant"; content: string }[] }) =>
     api.post<{ text: string; found: boolean }>("/admin/chatbot/test", body, SLOW),
+
+  /** An answer to a question written by the AI from the draft knowledge, in English and Hindi (nothing is saved).
+      `id`: the answer being rewritten (left out of what the AI is given). `found`: the knowledge answered it */
+  draftAnswer: (body: { question: string; phrases?: string[]; id?: number }) =>
+    api.post<{ en: string; hi: string; found: boolean }>("/admin/chatbot/answers/draft", body, SLOW),
 
   review: () => api.get<ReviewQueueItem[]>("/admin/chatbot/review"),
   dismissReview: (key: string, undo = false) => api.post<null>("/admin/chatbot/review/dismiss", { key, undo }),

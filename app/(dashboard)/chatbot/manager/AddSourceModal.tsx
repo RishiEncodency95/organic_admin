@@ -58,9 +58,9 @@ type Props = {
 
 type ErrorKey = "name" | "url" | "file" | "question" | "answer" | "text";
 
-const label = "mb-[4px] block text-[13.5px] font-semibold text-[#0f172a]";
+const label = "mb-[4px] block text-[12.2px] font-semibold text-[#0f172a]";
 const input =
-  "h-[32px] w-full rounded-[7px] border bg-white px-[14px] text-[14px] text-[#0f172a] outline-none transition placeholder:text-[#94a3b8] focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15";
+  "h-[32px] w-full rounded-[7px] border bg-white px-[14px] text-[12.2px] text-[#0f172a] outline-none transition placeholder:text-[#94a3b8] focus:border-[#15633a] focus:ring-2 focus:ring-[#15633a]/15";
 const Req = () => <span className="text-[#dc2626]"> *</span>;
 const formatSize = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
 
@@ -71,7 +71,7 @@ function FieldSelect<T extends string>({ value, options, onChange, ariaLabel }: 
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
         aria-label={ariaLabel}
-        className="h-[32px] w-full cursor-pointer appearance-none rounded-[7px] border border-[#cbd5e1] bg-white pl-[14px] pr-[36px] text-[14px] text-[#0f172a] outline-none transition focus:border-[#15633a]"
+        className="h-[32px] w-full cursor-pointer appearance-none rounded-[7px] border border-[#cbd5e1] bg-white pl-[14px] pr-[36px] text-[12.2px] text-[#0f172a] outline-none transition focus:border-[#15633a]"
       >
         {options.map((o) => (
           <option key={o} value={o}>
@@ -89,11 +89,11 @@ function Expandable({ icon: Icon, title, children }: { icon: typeof Settings; ti
   const [open, setOpen] = useState(false);
   return (
     <div className="rounded-[7px] border border-[#e5e7eb]">
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex h-[32px] w-full items-center gap-[10px] px-[12px] text-[13.5px] text-[#0f172a]">
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex h-[32px] w-full items-center gap-[10px] px-[12px] text-[12.2px] text-[#0f172a]">
         <Icon className="h-[16px] w-[16px]" /> {title}
         <ChevronDown className={`ml-auto h-[16px] w-[16px] transition ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && <div className="border-t border-[#eef0f2] px-[12px] py-[6px] text-[13px] text-[#334155]">{children}</div>}
+      {open && <div className="border-t border-[#eef0f2] px-[12px] py-[6px] text-[12.2px] text-[#334155]">{children}</div>}
     </div>
   );
 }
@@ -114,13 +114,13 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
   const [dragging, setDragging] = useState(false);
   // Text / FAQ
   const [textMode, setTextMode] = useState<"faq" | "text">("faq");
-  const [question, setQuestion] = useState("When and where is Bharat Organic Expo 2027?");
+  const [question, setQuestion] = useState("What are your office hours?");
   const [answerLang, setAnswerLang] = useState<"en" | "hi">("en");
   const [answer, setAnswer] = useState({
-    en: "Bharat Organic Expo 2027 will be held from 19–21 February 2027 at Bharat Mandapam, New Delhi.",
-    hi: "भारत ऑर्गेनिक एक्सपो 2027, 19–21 फ़रवरी 2027 को भारत मंडपम, नई दिल्ली में होगा।",
+    en: "Our office is open Monday to Saturday, 9 AM to 7 PM (Sunday by appointment). The helpline +91 96549 00525 works 24×7.",
+    hi: "हमारा ऑफ़िस सोमवार से शनिवार, सुबह 9 से शाम 7 बजे तक खुला रहता है (रविवार अपॉइंटमेंट से)। हेल्पलाइन +91 96549 00525 24×7 चालू है।",
   });
-  const [phrases, setPhrases] = useState(["Expo kab hai?", "Where is the expo?"]);
+  const [phrases, setPhrases] = useState(["Office kab khulta hai?", "Timings?"]);
   const [newPhrase, setNewPhrase] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [reference, setReference] = useState("");
@@ -169,7 +169,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
         if (!/^https?:$/.test(parsed.protocol)) throw new Error();
         host = `${parsed.hostname}${parsed.pathname === "/" ? "" : parsed.pathname}`;
       } catch {
-        next.url = "Enter a full website address, e.g. https://bharatorganicexpo.com/";
+        next.url = "Enter a full website address, e.g. https://bharatorganicexpo.com/why-visit";
       }
     } else if (tab === "pdf") {
       if (!sourceName) next.name = "Please enter a source name.";
@@ -204,7 +204,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
 
   const fieldError = (key: ErrorKey) =>
     errors[key] && (
-      <p role="alert" className="mt-[3px] text-[12px] text-[#dc2626]">
+      <p role="alert" className="mt-[3px] text-[11.2px] text-[#dc2626]">
         {errors[key]}
       </p>
     );
@@ -238,14 +238,14 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
     </>
   );
   const infoBar = (text_: string) => (
-    <p className="mt-[9px] flex items-center gap-[12px] rounded-[7px] bg-[#f3f5f8] px-[12px] py-[6px] text-[13px] text-[#334155]">
+    <p className="mt-[9px] flex items-center gap-[12px] rounded-[7px] bg-[#f3f5f8] px-[12px] py-[6px] text-[12.2px] text-[#334155]">
       <Info className="h-[18px] w-[18px] shrink-0" /> {text_}
     </p>
   );
 
   return createPortal(
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 font-sans">
-      <div aria-hidden="true" className="absolute inset-0 bg-[#0b1f14]/55 backdrop-blur-[2px]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#0f3220]/55 backdrop-blur-[2px]" />
 
       <div
         role="dialog"
@@ -257,12 +257,12 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
           {/* Header */}
           <div className="flex items-start justify-between">
             <div>
-              <h2 id="add-source-title" className="text-[19px] font-bold leading-tight text-[#0f2a52]">
+              <h2 id="add-source-title" className="text-[15.2px] font-bold leading-tight text-[#14532d]">
                 Add Knowledge Source
               </h2>
               <div className="mt-[3px] flex items-center gap-[10px]">
-                <p className="text-[14px] text-[#475569]">{tab === "manual" ? "Write" : "Add"} information Organic Mitra can use to answer visitors.</p>
-                <span className="inline-flex items-center gap-[6px] rounded-[6px] bg-[#eef1f4] px-[9px] py-[3px] text-[12px] text-[#334155]">
+                <p className="text-[12.2px] text-[#475569]">{tab === "manual" ? "Write" : "Add"} information Organic Mitra can use to answer visitors.</p>
+                <span className="inline-flex items-center gap-[6px] rounded-[6px] bg-[#eef1f4] px-[9px] py-[3px] text-[11.2px] text-[#334155]">
                   <Eye className="h-[14px] w-[14px]" /> Design preview
                 </span>
               </div>
@@ -283,8 +283,8 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                   setErrors({});
                 }}
                 aria-pressed={tab === k}
-                className={`flex h-[34px] items-center justify-center gap-[10px] rounded-[7px] border text-[14px] transition ${
-                  tab === k ? "border-[#cfe9d6] border-b-[3px] border-b-[#15633a] bg-[#eaf6ee] font-medium text-[#14532d]" : "border-[#e5e7eb] bg-white text-[#0f172a] hover:border-[#15633a]"
+                className={`flex h-[34px] items-center justify-center gap-[10px] rounded-[7px] border text-[12.2px] transition ${
+                  tab === k ? "border-[#cfe9d6] border-b-[3px] border-b-[#15633a] bg-[#eaf6ee] font-medium text-[#15633a]" : "border-[#e5e7eb] bg-white text-[#0f172a] hover:border-[#15633a]"
                 }`}
               >
                 <Icon className={`h-[19px] w-[19px] ${tab === k ? "text-[#15633a]" : ""}`} /> {tabLabel}
@@ -302,13 +302,13 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
               </p>
               <input value={url} onChange={(e) => setUrl(e.target.value.trim())} inputMode="url" placeholder="https://" className={`${input} ${border("url")}`} />
               {fieldError("url") || (
-                <p className="mt-[3px] text-[12.5px] text-[#475569]">{includeLinked ? "This page and linked pages on the same site will be imported." : "Only this page will be imported."}</p>
+                <p className="mt-[3px] text-[11.2px] text-[#475569]">{includeLinked ? "This page and linked pages on the same site will be imported." : "Only this page will be imported."}</p>
               )}
               <div className="mt-[7px]">{topicOwner}</div>
               <div className="mt-[7px] w-[calc(50%-9px)]">
                 <p className={label}>Check for updates</p>
                 <FieldSelect value={frequency} options={FREQUENCIES} onChange={setFrequency} ariaLabel="Check for updates" />
-                <p className="mt-[3px] whitespace-nowrap text-[12.5px] text-[#475569]">New changes require review before publishing.</p>
+                <p className="mt-[3px] whitespace-nowrap text-[11.2px] text-[#475569]">New changes require review before publishing.</p>
               </div>
               <div className="mt-[9px]">
                 <Expandable icon={Settings} title="Advanced options">
@@ -325,7 +325,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
           {/* ── Document ── */}
           {tab === "pdf" && (
             <div className="mt-[9px]">
-              {sourceNameField("Source name", "e.g. Exhibitor Brochure 2027")}
+              {sourceNameField("Source name", "e.g. Exhibitor Brochure")}
               <p className={`${label} mt-[7px]`}>
                 Document
                 <Req />
@@ -346,13 +346,13 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                 }`}
               >
                 <CloudUpload className="h-[28px] w-[28px] text-[#334155]" strokeWidth={1.6} />
-                <p className="mt-[2px] text-[14px] text-[#0f172a]">
+                <p className="mt-[2px] text-[12.2px] text-[#0f172a]">
                   Drop a file here or{" "}
                   <button type="button" onClick={() => fileRef.current?.click()} className="font-medium text-[#15803d] hover:underline">
                     Browse Files
                   </button>
                 </p>
-                <p className="text-[12px] text-[#64748b]">PDF, DOCX or TXT • Up to 10 MB</p>
+                <p className="text-[11.2px] text-[#64748b]">PDF, DOCX or TXT • Up to 10 MB</p>
               </div>
               <input
                 ref={fileRef}
@@ -368,8 +368,8 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                 <div className="mt-[5px] flex items-center gap-[10px] rounded-[8px] border border-[#e5e7eb] px-[14px] py-[6px]">
                   <FileText className="h-[26px] w-[26px] text-[#334155]" strokeWidth={1.6} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14px] text-[#0f172a]">{file.name}</span>
-                    <span className="block text-[12.5px] text-[#475569]">{formatSize(file.size)} • Ready to import</span>
+                    <span className="block truncate text-[12.2px] text-[#0f172a]">{file.name}</span>
+                    <span className="block text-[11.2px] text-[#475569]">{formatSize(file.size)} • Ready to import</span>
                   </span>
                   <button type="button" onClick={() => setFile(null)} aria-label="Remove file" className="grid h-[28px] w-[28px] place-items-center rounded-full text-[#0f172a] hover:bg-slate-100">
                     <X className="h-[18px] w-[18px]" />
@@ -378,7 +378,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
               )}
               {fieldError("file")}
               <div className="mt-[7px]">{topicOwner}</div>
-              <p className="mt-[5px] text-[12.5px] text-[#475569]">To update this source later, upload a replacement file.</p>
+              <p className="mt-[5px] text-[11.2px] text-[#475569]">To update this source later, upload a replacement file.</p>
               <div className="mt-[7px]">
                 <Expandable icon={Settings} title="Advanced options">
                   Imported text is split into short passages so Organic Mitra can quote the right part.
@@ -406,8 +406,8 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                       setErrors({});
                     }}
                     aria-pressed={textMode === mode}
-                    className={`flex h-[32px] items-center justify-center gap-[10px] rounded-[7px] border text-[14px] transition ${
-                      textMode === mode ? "border-[#cfe9d6] border-b-[3px] border-b-[#15633a] bg-[#eaf6ee] font-medium text-[#14532d]" : "border-[#e5e7eb] bg-white text-[#0f172a] hover:border-[#15633a]"
+                    className={`flex h-[32px] items-center justify-center gap-[10px] rounded-[7px] border text-[12.2px] transition ${
+                      textMode === mode ? "border-[#cfe9d6] border-b-[3px] border-b-[#15633a] bg-[#eaf6ee] font-medium text-[#15633a]" : "border-[#e5e7eb] bg-white text-[#0f172a] hover:border-[#15633a]"
                     }`}
                   >
                     <Icon className="h-[18px] w-[18px]" /> {modeLabel}
@@ -438,7 +438,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                           type="button"
                           onClick={() => setAnswerLang(l)}
                           aria-pressed={answerLang === l}
-                          className={`h-[28px] w-[76px] rounded-[6px] text-[13.5px] transition ${answerLang === l ? "bg-[#15633a] font-medium text-white" : "text-[#0f172a]"}`}
+                          className={`h-[28px] w-[76px] rounded-[6px] text-[12.2px] transition ${answerLang === l ? "bg-[#15633a] font-medium text-white" : "text-[#0f172a]"}`}
                         >
                           {l === "en" ? "English" : "हिंदी"}
                         </button>
@@ -460,7 +460,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                   </p>
                   <div className="flex flex-wrap items-center gap-[8px]">
                     {phrases.map((p) => (
-                      <span key={p} className="inline-flex h-[28px] items-center gap-[12px] rounded-full border border-[#e5e7eb] bg-[#f3f5f8] pl-[14px] pr-[10px] text-[13.5px] text-[#0f172a]">
+                      <span key={p} className="inline-flex h-[28px] items-center gap-[12px] rounded-full border border-[#e5e7eb] bg-[#f3f5f8] pl-[14px] pr-[10px] text-[12.2px] text-[#0f172a]">
                         {p}
                         <button type="button" onClick={() => setPhrases((prev) => prev.filter((x) => x !== p))} aria-label={`Remove ${p}`} className="hover:text-[#dc2626]">
                           <X className="h-[14px] w-[14px]" />
@@ -479,19 +479,19 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                         }}
                         maxLength={80}
                         placeholder="Type, press Enter"
-                        className="h-[28px] w-[170px] rounded-full border border-[#2f8a4c] px-[12px] text-[13.5px] outline-none"
+                        className="h-[28px] w-[170px] rounded-full border border-[#8fc9a0] px-[12px] text-[12.2px] outline-none"
                       />
                     ) : (
                       <button
                         type="button"
                         onClick={() => setNewPhrase("")}
-                        className="inline-flex h-[28px] items-center gap-[8px] rounded-[7px] border border-dashed border-[#2f8a4c] px-[14px] text-[13.5px] font-medium text-[#14532d] transition hover:bg-[#f1f7ee]"
+                        className="inline-flex h-[28px] items-center gap-[8px] rounded-[7px] border border-dashed border-[#8fc9a0] px-[14px] text-[12.2px] font-medium text-[#15633a] transition hover:bg-[#f3f9f4]"
                       >
                         <Plus className="h-[16px] w-[16px]" /> Add
                       </button>
                     )}
                   </div>
-                  <p className="mt-[4px] text-[12.5px] text-[#475569]">Helps match different ways visitors ask this question.</p>
+                  <p className="mt-[4px] text-[11.2px] text-[#475569]">Helps match different ways visitors ask this question.</p>
                 </>
               ) : (
                 <>
@@ -527,7 +527,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                     rows={2}
                     maxLength={300}
                     placeholder="Source link or note for your team (not shown to visitors)"
-                    className={`${input} h-[44px] resize-y py-[5px] text-[13.5px]`}
+                    className={`${input} h-[44px] resize-y py-[5px] text-[12.2px]`}
                   />
                 </Expandable>
               </div>
@@ -537,10 +537,10 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
 
           {/* Actions */}
           <div className="mt-[9px] flex justify-end gap-[12px]">
-            <button type="button" onClick={onClose} className="h-[28px] rounded-[7px] border border-[#cbd5e1] bg-white px-[18px] text-[14px] font-medium text-[#0f172a] transition hover:bg-slate-50">
+            <button type="button" onClick={onClose} className="h-[28px] rounded-[7px] border border-[#cbd5e1] bg-white px-[18px] text-[12.2px] font-medium text-[#0f172a] transition hover:bg-slate-50">
               Cancel
             </button>
-            <button type="button" onClick={submit} className="h-[28px] rounded-[7px] bg-[#15633a] px-[20px] text-[14px] font-semibold text-white shadow-sm transition hover:bg-[#124f2f]">
+            <button type="button" onClick={submit} className="h-[28px] rounded-[7px] bg-[#15633a] px-[20px] text-[12.2px] font-semibold text-white shadow-sm transition hover:bg-[#0f3220]">
               {tab === "manual" ? "Save to Draft" : "Import to Draft"}
             </button>
           </div>

@@ -42,7 +42,7 @@ import { DESIGN_WIDTH, useFitWidth } from "@/components/chatbot/useFitWidth";
 import { chatbotApi, type ChatSummary, type ChatWorkflow, type WorkflowUpdate } from "@/lib/chatbotApi";
 import { staffApi } from "@/lib/staffApi";
 import { useAppSelector } from "@/store/hooks";
-import { visitorLabel } from "@/components/chatbot/chatbotUtils";
+import { questionTopic, visitorLabel } from "@/components/chatbot/chatbotUtils";
 import DateRangeCalendar, { isoDate } from "./DateRangeCalendar";
 import EnquiryDetailModal, { type Activity, type ComposeMode } from "./EnquiryDetailModal";
 import NewEnquiryModal, { type NewEnquiry } from "./NewEnquiryModal";
@@ -137,14 +137,8 @@ const initialsOf = (name: string) =>
 /** Topic of a chat from its quotation / callback request, else from the first question */
 const chatTopic = (c: ChatSummary) => {
   const request = c.requests?.[c.requests.length - 1];
-  if (request) return request.type === "sales-callback" ? "Callback Request" : "Stall Booking";
-  const q = (c.firstQuestion?.content || "").toLowerCase();
-  if (/sponsor/.test(q)) return "Sponsorship";
-  if (/partner/.test(q)) return "Partnership";
-  if (/stall|booth|space|exhibit|स्टॉल/.test(q)) return "Stall Booking";
-  if (/regist/.test(q)) return "Registration";
-  if (/buyer|seller/.test(q)) return "Buyer–Seller Meet";
-  return q ? "General Enquiry" : "Chatbot Visit";
+  if (request) return request.type === "sales-callback" ? "Callback Request" : "Quotation Request";
+  return questionTopic(c.firstQuestion?.content) || "Chatbot Visit";
 };
 
 const CHANNELS: Channel[] = ["Website chat", "WhatsApp", "Phone call", "Email", "Walk-in"];
@@ -215,7 +209,7 @@ const chatsToRows = (chats: ChatSummary[]): { rows: Row[]; activity: Record<numb
     const chatDetail = request
       ? request.type === "sales-callback"
         ? `Callback request${request.preferredTime ? `, ${request.preferredTime}` : ""}`
-        : `${request.stallSize ? `${request.stallSize} ` : ""}quotation request${request.company ? ` (${request.company})` : ""}`
+        : `Quotation request${request.company ? ` (${request.company})` : ""}`
       : c.firstQuestion?.content || (c.feedback ? `Rated the chat ${c.feedback === "yes" ? "helpful" : "not helpful"}` : "Browsed the chatbot menu");
     return {
       id: i + 1,
@@ -302,7 +296,7 @@ const CHANNEL_ICON: Record<Channel, LucideIcon> = {
 };
 
 const ACTION_CLASS: Record<Action, string> = {
-  View: "border-[#93b4f0] text-[#1d4ed8] hover:bg-[#f4f8fe]",
+  View: "border-[#9fd0ac] text-[#1d4ed8] hover:bg-[#f4f8fe]",
   Review: "border-[#f3a5a5] text-[#dc2626] hover:bg-[#fdf2f2]",
   Assign: "border-[#f5c27a] text-[#d97706] hover:bg-[#fffaf0]",
 };
@@ -395,7 +389,7 @@ const SUMMARY: { key: Exclude<Quick, "attention">; title: string; note: string; 
     title: "UNASSIGNED",
     note: "Awaiting team assignment",
     icon: UserRound,
-    iconClass: "border-[#c9daf5] text-[#2563eb]",
+    iconClass: "border-[#cde7d4] text-[#2563eb]",
     valueClass: "text-[#1d4ed8]",
     cardClass: "border-[#d5e2f6] bg-gradient-to-br from-[#f4f8fe] via-[#f8fbff] to-[#e4eefc]",
     ring: "ring-[#2563eb]",

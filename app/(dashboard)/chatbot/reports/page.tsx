@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  BarChart3,
   CalendarDays,
   Check,
   ChevronDown,
@@ -18,10 +19,11 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { DESIGN_WIDTH, useFitWidth } from "@/components/chatbot/useFitWidth";
 import { chatbotApi, type ChatStats, type ChatSummary } from "@/lib/chatbotApi";
 import { INBOX_TEAMS } from "../inbox/ReassignEnquiryModal";
 import { resolveRange, type RangeKey } from "@/components/chatbot/DateRangeFilter";
+import { questionTopic } from "@/components/chatbot/chatbotUtils";
+import { BADGE, KpiCard, PageHeader, PanelHeader, actionBtn, badge, mutedText, panel, primaryBtn, ringShadow, rowText, tbody, th, theadRow, tr, type KpiTone } from "@/components/chatbot/chatbotTheme";
 
 /*
  * Chatbot Reports — all live from /admin/chats: leads, quotations, WhatsApp follow-ups and
@@ -29,16 +31,15 @@ import { resolveRange, type RangeKey } from "@/components/chatbot/DateRangeFilte
  * (confirmed once paid); resolved / overdue, complaints and team figures from the Inbox & Leads
  * workflow (owner, team, status, follow-ups and replies saved on each record).
  *
- * Laid out at the design's width with the design's pixel sizes, then zoomed to the
- * available width (see useFitWidth). The dashboard layout's AdminContentScale remaps many
- * text-[Npx] classes with !important, so this page sticks to sizes outside that list.
+ * Styled like the Design House admin's Chatbot Overview (components/chatbot/chatbotTheme): gradient KPI cards,
+ * panels with a #fafafa header bar and navy table headers.
  */
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
 const DATE_RANGES = ["Today", "Last 7 Days", "Last 30 Days", "This Month", "All Time"] as const;
 const TEAMS = ["All Teams", ...INBOX_TEAMS] as const;
-const TOPICS = ["All Topics", "Stall Booking", "Sponsorship", "Partnership", "Other"] as const;
+const TOPICS = ["All Topics", "Stall Booking", "Visitor Registration", "Buyer–Seller Meet", "Sponsorship & Partnership", "MSME / PMS Support", "Event Information", "Other"] as const;
 const TABS = ["Enquiry Outcomes", "Team Performance", "Feedback & Complaints"] as const;
 const RANGE_KEY: Record<(typeof DATE_RANGES)[number], RangeKey> = {
   Today: "today",
@@ -50,13 +51,11 @@ const RANGE_KEY: Record<(typeof DATE_RANGES)[number], RangeKey> = {
 
 type Topic = Exclude<(typeof TOPICS)[number], "All Topics">;
 
-/** Topic of a chat from its quotation / callback requests, else from the first question */
+/** Topic of a chat from its first question (a callback / quotation request counts as Stall Booking) */
 const topicOf = (c: ChatSummary): Topic => {
+  const topic = questionTopic(c.firstQuestion?.content);
+  if ((TOPICS as readonly string[]).includes(topic)) return topic as Topic;
   if (c.requests?.length) return "Stall Booking";
-  const q = (c.firstQuestion?.content || "").toLowerCase();
-  if (/sponsor/.test(q)) return "Sponsorship";
-  if (/partner/.test(q)) return "Partnership";
-  if (/stall|booth|book|space|exhibit|स्टॉल/.test(q)) return "Stall Booking";
   return "Other";
 };
 
@@ -68,46 +67,18 @@ const ExclamationIcon = ({ className = "" }: { className?: string }) => (
 
 type SummaryKey = "leads" | "bookings" | "resolved" | "overdue";
 
-const SUMMARY: { key: SummaryKey; title: string; icon: LucideIcon | typeof ExclamationIcon; iconClass: string; valueClass: string; cardClass: string }[] = [
-  {
-    key: "leads",
-    title: "LEADS CAPTURED",
-    icon: Users,
-    iconClass: "border-[#d6ecdc] bg-white text-[#15633a]",
-    valueClass: "text-[#14532d]",
-    cardClass: "border-[#cfe9d6] bg-gradient-to-br from-[#f3fbf5] via-[#f7fcf8] to-[#e3f5e8]",
-  },
-  {
-    key: "bookings",
-    title: "BOOKINGS LINKED",
-    icon: CalendarDays,
-    iconClass: "border-[#d5e2f6] bg-white text-[#2563eb]",
-    valueClass: "text-[#1d4ed8]",
-    cardClass: "border-[#d5e2f6] bg-gradient-to-br from-[#f4f8fe] via-[#f8fbff] to-[#e4eefc]",
-  },
-  {
-    key: "resolved",
-    title: "RESOLVED REQUESTS",
-    icon: Check,
-    iconClass: "border-[#e3d9f7] bg-white text-white [&>svg]:rounded-full [&>svg]:bg-[#7c3aed] [&>svg]:p-[4px]",
-    valueClass: "text-[#6d28d9]",
-    cardClass: "border-[#e3d9f7] bg-gradient-to-br from-[#f8f5fe] via-[#fbf9ff] to-[#efe8fc]",
-  },
-  {
-    key: "overdue",
-    title: "OVERDUE REQUESTS",
-    icon: ExclamationIcon,
-    iconClass: "border-[#f5e3bf] bg-white text-white [&>svg]:rounded-full [&>svg]:bg-[#dc2626] [&>svg]:p-[4px]",
-    valueClass: "text-[#ea7a0c]",
-    cardClass: "border-[#f5e3bf] bg-gradient-to-br from-[#fffaf0] via-[#fffcf5] to-[#fdf0d2]",
-  },
+const SUMMARY: { key: SummaryKey; title: string; icon: LucideIcon; tone: KpiTone; footer: string }[] = [
+  { key: "leads", title: "Leads Captured", icon: Users, tone: "navy", footer: "View leads" },
+  { key: "bookings", title: "Bookings Linked", icon: CalendarDays, tone: "blue", footer: "View bookings" },
+  { key: "resolved", title: "Resolved Requests", icon: Check, tone: "green", footer: "View resolved" },
+  { key: "overdue", title: "Overdue Requests", icon: Clock3, tone: "orange", footer: "Follow up now" },
 ];
 
 type OutcomeRow = { topic: string; leads: number; contacted: number; quotations: number | null; bookings: number | null };
 
-/** Leads = verified chat leads, Contacted = WhatsApp follow-up sent, Quotations = stall quotation requests */
+/** Leads = chat leads with a mobile number, Contacted = WhatsApp follow-up sent, Quotations = quotation requests */
 const liveOutcomes = (chats: ChatSummary[]): OutcomeRow[] =>
-  (["Stall Booking", "Sponsorship", "Partnership", "Other"] as Topic[]).map((topic) => {
+  (TOPICS.filter((t) => t !== "All Topics") as Topic[]).map((topic) => {
     const leads = chats.filter((c) => c.lead?.phone && topicOf(c) === topic);
     const quotations = leads.reduce((n, c) => n + (c.requests || []).filter((r) => r.type === "stall-quotation").length, 0);
     return {
@@ -171,59 +142,52 @@ const ownerRows = (records: ChatSummary[], now: number) => {
 
 // ─── Small pieces ────────────────────────────────────────────────────────────
 
-const card = "rounded-[12px] border border-[#e3e8e4] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]";
-const cardTitle = "text-[17.6px] font-bold leading-tight text-[#0f2a1c]";
-const cardSub = "mt-[1px] text-[12.6px] text-[#64748b]";
-const greenLink = "inline-flex items-center gap-[8px] text-[13.1px] font-medium text-[#15633a] hover:underline";
+const selectClass =
+  "h-[30px] w-full cursor-pointer appearance-none rounded-[6px] border border-[#e2e8e4] bg-white pl-[28px] pr-[26px] text-[8.5px] font-semibold text-[#334155] shadow-sm outline-none transition hover:border-[#2f8a4c] focus:border-[#166b40]/50";
 
-const DemoChip = () => (
+const LiveChip = () => (
   <span
-    title="All figures are live: chats, Book a Stand registrations and the Inbox & Leads follow-up."
-    className="inline-flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[6px] border border-[#cfe9d6] bg-[#eefaf1] px-[10px] py-[3px] text-[12.4px] font-medium text-[#15803d]"
+    title="All figures are live: chats and the Inbox & Leads follow-up."
+    className="inline-flex shrink-0 items-center gap-[5px] whitespace-nowrap rounded-[4px] border border-[#cfe9d6] bg-[#ebf6ee] px-[8px] py-[2px] text-[7.5px] font-bold text-[#15633a] shadow-xs"
   >
-    Live data <Info className="h-[13px] w-[13px]" />
+    <span className="h-[6px] w-[6px] rounded-full bg-[#2f8a4c]" /> Live data <Info className="h-[11px] w-[11px]" />
   </span>
 );
 
 function FilterSelect<T extends string>({ icon: Icon, value, options, onChange, label }: { icon: LucideIcon; value: T; options: readonly T[]; onChange: (v: T) => void; label: string }) {
   return (
-    <label className="relative block w-[224px]">
-      <Icon className="pointer-events-none absolute left-[16px] top-1/2 h-[17px] w-[17px] -translate-y-1/2 text-[#334155]" />
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value as T)}
-        aria-label={label}
-        className="h-[33px] w-full cursor-pointer appearance-none rounded-[7px] border border-[#dfe3e8] bg-white pl-[50px] pr-[36px] text-[13.6px] text-[#0f172a] outline-none transition focus:border-[#15633a]"
-      >
+    <label className="relative block w-[150px]">
+      <Icon className="pointer-events-none absolute left-[9px] top-1/2 h-[13px] w-[13px] -translate-y-1/2 text-[#15633a]" />
+      <select value={value} onChange={(e) => onChange(e.target.value as T)} aria-label={label} className={selectClass}>
         {options.map((o) => (
           <option key={o} value={o}>
             {o}
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-[14px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 text-[#334155]" />
+      <ChevronDown className="pointer-events-none absolute right-[8px] top-1/2 h-[12px] w-[12px] -translate-y-1/2 text-[#64748b]" />
     </label>
   );
 }
 
 function MiniStat({ label, value, icon, iconClass, valueClass }: { label: string; value: number; icon: React.ReactNode; iconClass: string; valueClass: string }) {
   return (
-    <div className="flex items-center gap-[10px] rounded-[9px] border border-[#eef0f2] px-[9px] py-[4px]">
-      <span className={`grid h-[32px] w-[32px] shrink-0 place-items-center rounded-full ${iconClass}`}>{icon}</span>
-      <span>
-        <span className="block text-[12.1px] leading-tight text-[#475569]">{label}</span>
-        <span className={`block text-[18.5px] font-bold leading-none ${valueClass}`}>{value}</span>
+    <div className="flex items-center gap-[9px] rounded-[8px] border border-[#e2e8e4] bg-white px-[9px] py-[6px]" style={ringShadow}>
+      <span className={`grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full ${iconClass}`}>{icon}</span>
+      <span className="min-w-0">
+        <span className={`block truncate ${mutedText}`}>{label}</span>
+        <span className={`block text-[14px] font-semibold leading-none ${valueClass}`}>{value}</span>
       </span>
     </div>
   );
 }
 
 const dash = (n: number | null) => (n == null ? "-" : n);
+const td = `px-[12px] py-[8px] ${rowText}`;
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function ChatbotReportsPage() {
-  const { ref, zoom } = useFitWidth();
   const [range, setRange] = useState<(typeof DATE_RANGES)[number]>("Last 30 Days");
   const [team, setTeam] = useState<(typeof TEAMS)[number]>("All Teams");
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>("All Topics");
@@ -237,7 +201,7 @@ export default function ChatbotReportsPage() {
   useEffect(() => {
     let cancelled = false;
     const q = resolveRange({ key: RANGE_KEY[range] });
-    Promise.all([chatbotApi.list({ ...q, limit: 1000, source: "all" }), chatbotApi.stats(q)])
+    Promise.all([chatbotApi.list({ ...q, limit: 1000, source: "nophone" }), chatbotApi.stats(q)])
       .then(([list, st]) => {
         if (cancelled) return;
         setChats(list.chats.filter((c) => !c.workflow?.spam));
@@ -295,280 +259,276 @@ export default function ChatbotReportsPage() {
   const panelProps = (name: string) => ({ "aria-hidden": tab !== name, inert: tab !== name });
 
   return (
-    <div ref={ref} className="w-full overflow-x-hidden bg-white">
-      <div style={{ zoom, width: DESIGN_WIDTH }} className="flex flex-col px-[16px] pb-[8px] pt-[6px] text-[#0f172a]">
-        {/* ── Header (the page name is already in the top bar) ── */}
-        <div className="flex items-center gap-[14px]">
-          <p className="min-w-0 truncate text-[16.6px] font-medium text-[#334155]">Measure enquiry outcomes, team response and visitor feedback</p>
-          <DemoChip />
-        </div>
+    <div className="flex min-h-full w-full flex-col bg-white px-[16px] pt-[10px] text-[#0f172a]">
+      {/* ── Header ── */}
+      <PageHeader
+        icon={BarChart3}
+        title={
+          <span className="flex items-center gap-[10px]">
+            Reports <LiveChip />
+          </span>
+        }
+        sub="Organic Mitra — enquiry outcomes, team response and visitor feedback"
+      >
+        <FilterSelect icon={CalendarDays} value={range} options={DATE_RANGES} onChange={setRange} label="Date range" />
+        <FilterSelect icon={UserRound} value={team} options={TEAMS} onChange={setTeam} label="Team" />
+        <FilterSelect icon={Tag} value={topic} options={TOPICS} onChange={setTopic} label="Topic" />
+        <button type="button" onClick={exportCsv} className={primaryBtn}>
+          <Download className="h-[12px] w-[12px]" /> Export Report
+        </button>
+      </PageHeader>
 
-        {/* ── Filters ── */}
-        <div className="mt-[8px] flex items-center">
-          <span className="mr-[22px] text-[15.2px] text-[#334155]">Date Range</span>
-          <FilterSelect icon={CalendarDays} value={range} options={DATE_RANGES} onChange={setRange} label="Date range" />
-          <span className="ml-[28px] mr-[26px] text-[15.2px] text-[#334155]">Team</span>
-          <FilterSelect icon={UserRound} value={team} options={TEAMS} onChange={setTeam} label="Team" />
-          <span className="ml-[30px] mr-[28px] text-[15.2px] text-[#334155]">Topic</span>
-          <FilterSelect icon={Tag} value={topic} options={TOPICS} onChange={setTopic} label="Topic" />
+      {/* ── Tabs ── */}
+      <div className="mb-[12px] flex w-fit items-center gap-[2px] rounded-[6px] border border-[#e2e8e4] bg-[#fafafa] p-[3px]" style={ringShadow}>
+        {TABS.map((t) => (
           <button
+            key={t}
             type="button"
-            onClick={exportCsv}
-            className="ml-auto inline-flex h-[34px] items-center gap-[12px] rounded-[7px] bg-[#15633a] px-[24px] text-[15.2px] font-medium text-white shadow-sm transition hover:bg-[#124f2f]"
+            onClick={() => setTab(t)}
+            className={`whitespace-nowrap rounded-[5px] px-[12px] py-[5px] text-[8.5px] font-semibold transition ${
+              tab === t ? "bg-[#15633a] text-white shadow-[0_3px_8px_rgba(21,99,58,0.25)]" : "text-[#334155] hover:bg-white"
+            }`}
           >
-            <Download className="h-[18px] w-[18px]" /> Export Report
+            {t}
           </button>
-        </div>
+        ))}
+      </div>
 
-        {/* ── Tabs ── */}
-        <div className="mt-[8px] flex border-b border-[#e5e7eb]">
-          {TABS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTab(t)}
-              className={`-mb-px border-b-[3px] px-[28px] pb-[6px] pt-[6px] text-[14.1px] transition ${
-                tab === t ? "border-[#15633a] bg-[#eef6ef] font-semibold text-[#0f2a1c]" : "border-transparent bg-[#f7f8fa] text-[#334155] hover:text-[#15633a]"
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+      {/* Tab panels share one grid cell, so switching tabs keeps the page height */}
+      <div className="grid">
+        <div {...panelProps(TABS[0])} className={`${panelClass(TABS[0])} flex flex-col`}>
+          {/* Summary cards */}
+          <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
+            {SUMMARY.map((s) => (
+              <KpiCard key={s.key} title={s.title} value={chats ? summaryValue(s.key) : 0} icon={s.icon} tone={s.tone} footer={s.footer} href="/chatbot/inbox" />
+            ))}
+          </div>
+          <p className={`mt-[4px] ${mutedText}`}>Bookings are counted only when linked to confirmed booking records.</p>
 
-        {/* Tab panels share one grid cell, so switching tabs keeps the page height */}
-        <div className="mt-[8px] grid">
-          <div {...panelProps(TABS[0])} className={`${panelClass(TABS[0])} flex flex-col`}>
-            {/* Summary cards */}
-            <div className="grid grid-cols-4 gap-[14px]">
-              {SUMMARY.map((s, i) => {
-                const Icon = s.icon;
-                return (
-                  <div key={s.key} className="relative">
-                    <div className={`flex h-[68px] items-center gap-[16px] rounded-[11px] border px-[14px] ${s.cardClass}`}>
-                      <span className={`grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border ${s.iconClass}`}>
-                        <Icon className="h-[21px] w-[21px]" />
-                      </span>
-                      <span>
-                        <span className="block text-[12.6px] font-semibold text-[#0f172a]">{s.title}</span>
-                        <span className={`mt-[3px] block text-[24.5px] font-bold leading-none ${s.valueClass}`}>{chats ? summaryValue(s.key) : 0}</span>
-                      </span>
-                    </div>
-                    {i === 1 && (
-                      <p className="absolute left-0 top-full mt-[2px] whitespace-nowrap text-[11.2px] text-[#64748b]">Bookings counted only when linked to confirmed booking records.</p>
-                    )}
+          <div className="mt-[12px] grid gap-[14px] xl:grid-cols-[1.6fr_1fr]">
+            {/* Lead outcomes */}
+            <section className={panel} style={ringShadow}>
+              <PanelHeader icon={Tag} iconBg="bg-[#15633a]" title="Lead Outcomes by Topic" sub="Enquiries and conversion by topic" link={{ href: "/chatbot/inbox", label: "View Matching Leads" }} />
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[620px] border-collapse text-left">
+                  <thead>
+                    <tr className={theadRow}>
+                      <th className={th}>Topic</th>
+                      <th className={`${th} text-center`}>Leads Captured</th>
+                      <th className={`${th} text-center`}>Contacted</th>
+                      <th className={`${th} text-center`}>Quotations Sent</th>
+                      <th className={`${th} text-center`}>Confirmed Bookings</th>
+                    </tr>
+                  </thead>
+                  <tbody className={tbody}>
+                    {rows.map((r) => (
+                      <tr key={r.topic} className={tr}>
+                        <td className={td}>{r.topic}</td>
+                        <td className={`${td} text-center`}>{r.leads}</td>
+                        <td className={`${td} text-center`}>{r.contacted}</td>
+                        <td className={`${td} text-center`}>{dash(r.quotations)}</td>
+                        <td className={`${td} text-center !text-[#23714a]`}>{dash(r.bookings)}</td>
+                      </tr>
+                    ))}
+                    <tr className="bg-[#ebf6ee]">
+                      <td className={`${td} !font-bold !text-[#15633a]`}>Total</td>
+                      <td className={`${td} text-center !font-bold !text-[#15633a]`}>{sum("leads")}</td>
+                      <td className={`${td} text-center !font-bold !text-[#15633a]`}>{sum("contacted")}</td>
+                      <td className={`${td} text-center !font-bold !text-[#15633a]`}>{sum("quotations")}</td>
+                      <td className={`${td} text-center !font-bold !text-[#15633a]`}>{sum("bookings")}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            {/* Visitor feedback */}
+            <section className={panel} style={ringShadow}>
+              <PanelHeader icon={ThumbsUp} iconBg="bg-[#2f8a4c]" title="Visitor Feedback" sub="Ratings and complaints" />
+              <div className="flex flex-1 flex-col gap-[8px] px-[12px] py-[10px]">
+                <div className="grid grid-cols-3 gap-[8px]">
+                  <MiniStat label="Helpful" value={helpful} icon={<ThumbsUp className="h-[13px] w-[13px] text-[#23714a]" />} iconClass="bg-[#e8f5e9]" valueClass="text-[#23714a]" />
+                  <MiniStat label="Not Helpful" value={notHelpful} icon={<ThumbsDown className="h-[13px] w-[13px] text-[#c62828]" />} iconClass="bg-[#ffebee]" valueClass="text-[#c62828]" />
+                  <MiniStat label="Total Ratings" value={ratings} icon={<Star className="h-[13px] w-[13px] text-[#15633a]" />} iconClass="bg-[#fdf6e3]" valueClass="text-[#15633a]" />
+                </div>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className={rowText}>Feedback Composition</span>
+                    <span className="text-[8.5px] font-bold text-[#23714a]">{helpfulPct}% Helpful</span>
                   </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-[20px] grid grid-cols-[772px_1fr] gap-[14px]">
-              {/* Lead outcomes */}
-              <div className={`${card} flex flex-col px-[16px] pb-[8px] pt-[8px]`}>
-                <p className={cardTitle}>Lead Outcomes by Topic</p>
-                <p className={cardSub}>Summary of enquiries and conversion by topic (selected period)</p>
-                <div className="mt-[8px] overflow-hidden rounded-[8px] border border-[#eef0f2] text-[13.4px]">
-                  <div className="grid grid-cols-[156px_136px_120px_158px_1fr] items-center bg-[#f7f8fa] py-[5px] text-[#334155] [&>span]:border-r [&>span]:border-[#eef0f2] [&>span:last-child]:border-r-0">
-                    <span className="px-[18px]">Topic</span>
-                    <span className="text-center">Leads Captured</span>
-                    <span className="text-center">Contacted</span>
-                    <span className="text-center">Quotations Sent</span>
-                    <span className="text-center">Confirmed Bookings</span>
+                  <div className="mt-[4px] h-[7px] overflow-hidden rounded-full bg-[#eef5f0]">
+                    <div className="h-full rounded-full bg-[#166b40]" style={{ width: `${helpfulPct}%` }} />
                   </div>
-                  {rows.map((r) => (
-                    <div key={r.topic} className="grid h-[31px] grid-cols-[156px_136px_120px_158px_1fr] items-center border-t border-[#eef0f2] text-[#0f172a] [&>span]:flex [&>span]:h-full [&>span]:items-center [&>span]:border-r [&>span]:border-[#eef0f2] [&>span:last-child]:border-r-0">
-                      <span className="px-[18px]">{r.topic}</span>
-                      <span className="justify-center">{r.leads}</span>
-                      <span className="justify-center">{r.contacted}</span>
-                      <span className="justify-center">{dash(r.quotations)}</span>
-                      <span className="justify-center font-semibold text-[#15803d]">{dash(r.bookings)}</span>
-                    </div>
+                  <div className={`mt-[4px] flex items-center justify-between ${mutedText}`}>
+                    <span className="flex items-center gap-[6px]">
+                      <span className="h-[8px] w-[8px] rounded-full bg-[#166b40]" /> {helpfulPct}% Helpful ({helpful})
+                    </span>
+                    <span className="flex items-center gap-[6px]">
+                      <span className="h-[8px] w-[8px] rounded-full bg-[#cbd5e1]" /> {ratings ? 100 - helpfulPct : 0}% Not Helpful ({notHelpful})
+                    </span>
+                  </div>
+                </div>
+                <div className="border-t border-[#f0f0ec] pt-[6px]">
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#15633a]">Complaints</p>
+                  <p className={mutedText}>Visitor complaints received and resolution status</p>
+                </div>
+                <div className="grid grid-cols-3 gap-[8px]">
+                  <MiniStat label="Received" value={complaints.length} icon={<ExclamationIcon className="h-[16px] w-[16px] rounded-full bg-[#c62828] p-[3px] text-white" />} iconClass="bg-[#ffebee]" valueClass="text-[#c62828]" />
+                  <MiniStat label="Resolved" value={complaints.filter(isResolved).length} icon={<Check className="h-[16px] w-[16px] rounded-full bg-[#23714a] p-[3px] text-white" strokeWidth={3} />} iconClass="bg-[#e8f5e9]" valueClass="text-[#23714a]" />
+                  <MiniStat label="Open" value={complaints.filter((c) => !isResolved(c)).length} icon={<Clock3 className="h-[14px] w-[14px] text-[#15633a]" />} iconClass="bg-[#fdf6e3]" valueClass="text-[#15633a]" />
+                </div>
+                <div className="mt-auto flex items-center justify-between pt-[2px]">
+                  <Link href="/chatbot/inbox" className="inline-flex items-center gap-1 text-[8.5px] font-bold text-[#15633a] hover:underline">
+                    Review Feedback <ArrowRight className="h-[11px] w-[11px]" />
+                  </Link>
+                  <Link href="/chatbot/inbox" className="inline-flex items-center gap-1 text-[8.5px] font-bold text-[#15633a] hover:underline">
+                    Open Complaints <ArrowRight className="h-[11px] w-[11px]" />
+                  </Link>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          {/* Team response */}
+          <section className={`${panel} mt-[14px]`} style={ringShadow}>
+            <PanelHeader icon={Users} iconBg="bg-[#166b40]" title="Team Response & Resolution" sub="Human team replies · selected period" />
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[900px] border-collapse text-left">
+                <thead>
+                  <tr className={theadRow}>
+                    <th className={th}>Team</th>
+                    <th className={`${th} text-center`}>Assigned</th>
+                    <th className={`${th} text-center`} title={`First reply recorded within ${REPLY_TARGET_MIN} minutes`}>
+                      First Reply Within 1 Hour
+                    </th>
+                    <th className={`${th} text-center`}>Avg First Reply</th>
+                    <th className={`${th} text-center`}>Resolved</th>
+                    <th className={`${th} text-center`}>Overdue</th>
+                    <th className={`${th} text-right`}>Action</th>
+                  </tr>
+                </thead>
+                <tbody className={tbody}>
+                  {teams.length === 0 && (
+                    <tr>
+                      <td colSpan={7} className={`px-[12px] py-[10px] ${mutedText}`}>
+                        No records are routed to {team === "All Teams" ? "a team" : team} in this period yet. Teams come from Forms &amp; Routing and from assigning in Inbox &amp; Leads.
+                      </td>
+                    </tr>
+                  )}
+                  {teams.map((r) => (
+                    <tr key={r.team} className={tr}>
+                      <td className={td}>
+                        <span className="flex items-center gap-[10px]">
+                          <span className={`grid h-[24px] w-[24px] place-items-center rounded-full text-white ${r.color}`}>
+                            <Users className="h-[12px] w-[12px]" />
+                          </span>
+                          {r.team}
+                        </span>
+                      </td>
+                      <td className={`${td} text-center`}>{r.assigned}</td>
+                      <td className={`${td} text-center`}>{r.withinTarget == null ? "—" : <span className={`${badge} ${BADGE.green}`}>{r.withinTarget}%</span>}</td>
+                      <td className={`${td} text-center`}>{r.avgReply}</td>
+                      <td className={`${td} text-center`}>{r.resolved}</td>
+                      <td className={`${td} text-center !text-[#c62828]`}>{r.overdue}</td>
+                      <td className="px-[12px] py-[8px] text-right">
+                        <Link href="/chatbot/inbox" className={actionBtn("blue")}>
+                          View
+                        </Link>
+                      </td>
+                    </tr>
                   ))}
-                  <div className="grid h-[35px] grid-cols-[156px_136px_120px_158px_1fr] items-center border-t border-[#eef0f2] bg-[#e6f4ea] text-[14.6px] font-bold text-[#0f2a1c] [&>span]:flex [&>span]:h-full [&>span]:items-center [&>span]:border-r [&>span]:border-[#d6ecdc] [&>span:last-child]:border-r-0">
-                    <span className="px-[18px]">Total</span>
-                    <span className="justify-center">{sum("leads")}</span>
-                    <span className="justify-center">{sum("contacted")}</span>
-                    <span className="justify-center">{sum("quotations")}</span>
-                    <span className="justify-center">{sum("bookings")}</span>
-                  </div>
-                </div>
-                <Link href="/chatbot/inbox" className={`${greenLink} mt-[8px]`}>
-                  View Matching Leads <ArrowRight className="h-[16px] w-[16px]" />
-                </Link>
-              </div>
-
-              {/* Visitor feedback */}
-              <div className={`${card} flex flex-col px-[16px] pb-[8px] pt-[8px]`}>
-                <p className={cardTitle}>Visitor Feedback</p>
-                <p className={cardSub}>Ratings submitted by visitors (selected period)</p>
-                <div className="mt-[6px] grid grid-cols-3 gap-[12px]">
-                  <MiniStat label="Helpful" value={helpful} icon={<ThumbsUp className="h-[16px] w-[16px] fill-[#16a34a] text-[#16a34a]" />} iconClass="bg-[#e6f6ea]" valueClass="text-[#15803d]" />
-                  <MiniStat label="Not Helpful" value={notHelpful} icon={<ThumbsDown className="h-[16px] w-[16px] fill-[#dc2626] text-[#dc2626]" />} iconClass="bg-[#fde8e8]" valueClass="text-[#dc2626]" />
-                  <MiniStat label="Total Ratings" value={ratings} icon={<Star className="h-[16px] w-[16px] fill-[#f59e0b] text-[#f59e0b]" />} iconClass="bg-[#fdf3e1]" valueClass="text-[#1d4ed8]" />
-                </div>
-
-                <div className="mt-[8px] flex items-center justify-between text-[13.6px]">
-                  <span className="font-medium text-[#0f172a]">Feedback Composition</span>
-                  <span className="font-medium text-[#15803d]">{helpfulPct}% Helpful</span>
-                </div>
-                <div className="mt-[4px] h-[11px] overflow-hidden rounded-full bg-[#e5e7eb]">
-                  <div className="h-full rounded-full bg-[#2f9e44]" style={{ width: `${helpfulPct}%` }} />
-                </div>
-                <div className="mt-[4px] flex items-center justify-between text-[12.6px] text-[#334155]">
-                  <span className="flex items-center gap-[10px]">
-                    <span className="h-[11px] w-[11px] rounded-full bg-[#2f9e44]" /> {helpfulPct}% Helpful ({helpful})
-                  </span>
-                  <span className="flex items-center gap-[10px] text-[12.6px]">
-                    <span className="h-[11px] w-[11px] rounded-full bg-[#cbd5e1]" /> {ratings ? 100 - helpfulPct : 0}% Not Helpful ({notHelpful})
-                  </span>
-                </div>
-
-                <div className="mt-[6px] border-t border-[#eef0f2] pt-[5px]">
-                  <p className="text-[15.2px] font-bold leading-tight text-[#0f2a1c]">Complaints</p>
-                  <p className="text-[12.6px] text-[#64748b]">Visitor complaints received and resolution status</p>
-                </div>
-                <div className="mt-[5px] grid grid-cols-3 gap-[12px]">
-                  <MiniStat label="Received" value={complaints.length} icon={<ExclamationIcon className="h-[20px] w-[20px] rounded-full bg-[#dc2626] p-[4px] text-white" />} iconClass="bg-[#fde8e8]" valueClass="text-[#dc2626]" />
-                  <MiniStat label="Resolved" value={complaints.filter(isResolved).length} icon={<Check className="h-[20px] w-[20px] rounded-full bg-[#15803d] p-[4px] text-white" strokeWidth={3} />} iconClass="bg-[#e6f6ea]" valueClass="text-[#15803d]" />
-                  <MiniStat label="Open" value={complaints.filter((c) => !isResolved(c)).length} icon={<Clock3 className="h-[19px] w-[19px] text-[#ea7a0c]" />} iconClass="bg-[#fdf3e1]" valueClass="text-[#ea7a0c]" />
-                </div>
-                <div className="mt-auto flex items-center justify-between pt-[6px]">
-                  <Link href="/chatbot/inbox" className={greenLink}>
-                    Review Feedback <ArrowRight className="h-[16px] w-[16px]" />
-                  </Link>
-                  <span className="h-[16px] w-px bg-[#cbd5e1]" />
-                  <Link href="/chatbot/inbox" className={greenLink}>
-                    Open Complaints <ArrowRight className="h-[16px] w-[16px]" />
-                  </Link>
-                </div>
-              </div>
+                </tbody>
+              </table>
             </div>
+          </section>
+        </div>
 
-            {/* Team response */}
-            <div className={`${card} mt-[15px] px-[18px] pb-[10px] pt-[10px]`}>
-              <p className={cardTitle}>Team Response &amp; Resolution</p>
-              <p className={cardSub}>Human team replies • selected reporting period</p>
-              <div className="mt-[6px] overflow-hidden rounded-[8px] border border-[#eef0f2] text-[13.6px]">
-                <div className="grid grid-cols-[240px_136px_284px_216px_132px_160px_1fr] items-center bg-[#f7f8fa] py-[5px] text-[12.6px] text-[#334155] [&>span]:border-r [&>span]:border-[#eef0f2] [&>span:last-child]:border-r-0">
-                  <span className="px-[16px]">Team</span>
-                  <span className="text-center">Assigned</span>
-                  <span className="text-center" title={`First reply recorded within ${REPLY_TARGET_MIN} minutes`}>First Reply Within 1 Hour</span>
-                  <span className="text-center">Avg First Reply</span>
-                  <span className="text-center">Resolved</span>
-                  <span className="text-center">Overdue</span>
-                  <span className="text-center">Action</span>
-                </div>
-                {teams.length === 0 && (
-                  <p className="border-t border-[#eef0f2] px-[16px] py-[9px] text-[13.4px] text-[#64748b]">
-                    No records are routed to {team === "All Teams" ? "a team" : team} in this period yet. Teams come from Forms &amp; Routing and from assigning in Inbox &amp; Leads.
-                  </p>
+        {/* Team Performance: one row per person */}
+        <section {...panelProps(TABS[1])} className={`${panelClass(TABS[1])} ${panel} self-start`} style={ringShadow}>
+          <PanelHeader
+            icon={UserRound}
+            iconBg="bg-[#15633a]"
+            title="Team Performance"
+            sub={`Records assigned to each person in Inbox & Leads${team === "All Teams" ? "" : ` · ${team}`}`}
+            link={{ href: "/chatbot/inbox", label: "Open Inbox & Leads" }}
+          />
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[800px] border-collapse text-left">
+              <thead>
+                <tr className={theadRow}>
+                  <th className={th}>Owner</th>
+                  <th className={th}>Teams</th>
+                  <th className={`${th} text-center`}>Open</th>
+                  <th className={`${th} text-center`}>Resolved</th>
+                  <th className={`${th} text-center`}>Overdue</th>
+                  <th className={`${th} text-center`}>Avg First Reply</th>
+                </tr>
+              </thead>
+              <tbody className={tbody}>
+                {owners.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className={`px-[12px] py-[10px] ${mutedText}`}>
+                      Nobody has records assigned in this period yet.
+                    </td>
+                  </tr>
                 )}
-                {teams.map((r) => (
-                  <div key={r.team} className="grid h-[34px] grid-cols-[240px_136px_284px_216px_132px_160px_1fr] items-center border-t border-[#eef0f2] text-[#0f172a] [&>span]:flex [&>span]:h-full [&>span]:items-center [&>span]:border-r [&>span]:border-[#eef0f2] [&>span:last-child]:border-r-0">
-                    <span className="gap-[22px] px-[16px]">
-                      <span className={`grid h-[24px] w-[24px] place-items-center rounded-full text-white ${r.color}`}>
-                        <Users className="h-[13px] w-[13px]" />
+                {owners.map((o) => (
+                  <tr key={o.owner} className={tr}>
+                    <td className={td}>
+                      <span className="flex items-center gap-[8px]">
+                        <UserRound className="h-[14px] w-[14px] text-[#15633a]" /> {o.owner}
                       </span>
-                      {r.team}
+                    </td>
+                    <td className={`px-[12px] py-[8px] ${mutedText}`}>{o.teams}</td>
+                    <td className={`${td} text-center`}>{o.open}</td>
+                    <td className={`${td} text-center`}>{o.resolved}</td>
+                    <td className={`${td} text-center !text-[#c62828]`}>{o.overdue}</td>
+                    <td className={`${td} text-center`}>{o.avgReply}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Feedback & Complaints: the records behind the numbers */}
+        <div {...panelProps(TABS[2])} className={`${panelClass(TABS[2])} grid gap-[14px] self-start lg:grid-cols-2`}>
+          {(
+            [
+              { title: "Not Helpful Ratings", sub: "Chats a visitor rated 👎", icon: ThumbsDown, list: notHelpfulChats, empty: "No 👎 ratings in this period." },
+              { title: "Complaints", sub: "Complaints added in Inbox & Leads", icon: Clock3, list: complaints, empty: "No complaints in this period." },
+            ] as const
+          ).map((box) => (
+            <section key={box.title} className={panel} style={ringShadow}>
+              <PanelHeader icon={box.icon} iconBg="bg-[#2f8a4c]" title={box.title} sub={box.sub} link={{ href: "/chatbot/inbox", label: "Review in Inbox" }} />
+              <div className="max-h-[420px] divide-y divide-[#f0f0ec] overflow-y-auto">
+                {box.list.length === 0 && <p className={`px-[12px] py-[10px] ${mutedText}`}>{box.empty}</p>}
+                {box.list.map((c) => (
+                  <div key={c._id} className="flex items-center gap-[10px] px-[12px] py-[7px] transition hover:bg-slate-50/80">
+                    <span className="min-w-0 flex-1">
+                      <span className={`block truncate ${rowText}`}>{c.lead?.name || c.visitorName || "Visitor"}</span>
+                      <span className={`block truncate ${mutedText}`}>{c.manual?.detail || c.firstQuestion?.content || "Browsed the chatbot"}</span>
                     </span>
-                    <span className="justify-center">{r.assigned}</span>
-                    <span className="justify-center">
-                      {r.withinTarget == null ? "—" : <span className="rounded-[5px] bg-[#e6f6ea] px-[12px] py-[2px] text-[#15803d]">{r.withinTarget}%</span>}
-                    </span>
-                    <span className="justify-center">{r.avgReply}</span>
-                    <span className="justify-center">{r.resolved}</span>
-                    <span className="justify-center font-medium text-[#dc2626]">{r.overdue}</span>
-                    <span className="justify-center">
-                      <Link href="/chatbot/inbox" className="inline-flex h-[26px] w-[70px] items-center justify-center rounded-[5px] border border-[#93b4f0] bg-white text-[13.6px] font-medium text-[#1d4ed8] transition hover:bg-[#f4f8fe]">
-                        View
-                      </Link>
-                    </span>
+                    <span className={`${badge} ${isResolved(c) ? BADGE.green : BADGE.amber}`}>{c.workflow?.status || "New"}</span>
+                    <span className={`w-[60px] shrink-0 text-right ${mutedText}`}>{new Date(c.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>
                   </div>
                 ))}
               </div>
-            </div>
-          </div>
-
-          {/* Team Performance: one row per person */}
-          <div {...panelProps(TABS[1])} className={`${panelClass(TABS[1])} ${card} self-start px-[18px] pb-[10px] pt-[10px]`}>
-            <p className={cardTitle}>Team Performance</p>
-            <p className={cardSub}>Records assigned to each person in Inbox &amp; Leads • selected period{team === "All Teams" ? "" : ` • ${team}`}</p>
-            <div className="mt-[6px] overflow-hidden rounded-[8px] border border-[#eef0f2] text-[13.6px]">
-              <div className="grid grid-cols-[260px_1fr_120px_120px_120px_160px] items-center bg-[#f7f8fa] py-[5px] text-[12.6px] text-[#334155] [&>span]:border-r [&>span]:border-[#eef0f2] [&>span:last-child]:border-r-0">
-                <span className="px-[16px]">Owner</span>
-                <span className="px-[16px]">Teams</span>
-                <span className="text-center">Open</span>
-                <span className="text-center">Resolved</span>
-                <span className="text-center">Overdue</span>
-                <span className="text-center">Avg First Reply</span>
-              </div>
-              {owners.length === 0 && <p className="border-t border-[#eef0f2] px-[16px] py-[9px] text-[13.4px] text-[#64748b]">Nobody has records assigned in this period yet.</p>}
-              {owners.map((o) => (
-                <div key={o.owner} className="grid h-[34px] grid-cols-[260px_1fr_120px_120px_120px_160px] items-center border-t border-[#eef0f2] text-[#0f172a] [&>span]:flex [&>span]:h-full [&>span]:items-center [&>span]:border-r [&>span]:border-[#eef0f2] [&>span:last-child]:border-r-0">
-                  <span className="gap-[12px] px-[16px] font-medium">
-                    <UserRound className="h-[15px] w-[15px] text-[#15633a]" /> {o.owner}
-                  </span>
-                  <span className="truncate px-[16px] text-[#475569]">{o.teams}</span>
-                  <span className="justify-center">{o.open}</span>
-                  <span className="justify-center">{o.resolved}</span>
-                  <span className="justify-center font-medium text-[#dc2626]">{o.overdue}</span>
-                  <span className="justify-center">{o.avgReply}</span>
-                </div>
-              ))}
-            </div>
-            <Link href="/chatbot/inbox" className={`${greenLink} mt-[8px]`}>
-              Open Inbox &amp; Leads <ArrowRight className="h-[16px] w-[16px]" />
-            </Link>
-          </div>
-
-          {/* Feedback & Complaints: the records behind the numbers */}
-          <div {...panelProps(TABS[2])} className={`${panelClass(TABS[2])} grid grid-cols-2 gap-[14px] self-start`}>
-            {(
-              [
-                { title: "Not Helpful Ratings", sub: "Chats a visitor rated 👎 • selected period", list: notHelpfulChats, empty: "No 👎 ratings in this period." },
-                { title: "Complaints", sub: "Complaints added in Inbox & Leads • selected period", list: complaints, empty: "No complaints in this period." },
-              ] as const
-            ).map((panel) => (
-              <div key={panel.title} className={`${card} px-[16px] pb-[8px] pt-[8px]`}>
-                <p className={cardTitle}>{panel.title}</p>
-                <p className={cardSub}>{panel.sub}</p>
-                <div className="mt-[6px] max-h-[420px] overflow-y-auto rounded-[8px] border border-[#eef0f2] text-[13.4px]">
-                  {panel.list.length === 0 && <p className="px-[14px] py-[9px] text-[#64748b]">{panel.empty}</p>}
-                  {panel.list.map((c) => (
-                    <div key={c._id} className="flex items-center gap-[12px] border-t border-[#eef0f2] px-[14px] py-[6px] first:border-t-0">
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate font-medium text-[#0f172a]">{c.lead?.name || c.visitorName || "Visitor"}</span>
-                        <span className="block truncate text-[12.4px] text-[#64748b]">{c.manual?.detail || c.firstQuestion?.content || "Browsed the chatbot menu"}</span>
-                      </span>
-                      <span className={`shrink-0 rounded-[5px] px-[8px] py-[2px] text-[12px] font-medium ${isResolved(c) ? "bg-[#e6f6ea] text-[#15803d]" : "bg-[#fdf3e1] text-[#b45309]"}`}>
-                        {c.workflow?.status || "New"}
-                      </span>
-                      <span className="w-[86px] shrink-0 text-right text-[12.4px] text-[#64748b]">{new Date(c.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>
-                    </div>
-                  ))}
-                </div>
-                <Link href="/chatbot/inbox" className={`${greenLink} mt-[8px]`}>
-                  Review in Inbox <ArrowRight className="h-[16px] w-[16px]" />
-                </Link>
-              </div>
-            ))}
-          </div>
+            </section>
+          ))}
         </div>
+      </div>
 
-        {/* ── Footer ── */}
-        <div className="mt-[10px] flex items-center justify-between text-[12.6px] text-[#64748b]">
-          <span className="flex items-center gap-[16px]">
-            <span>
-              <span className="font-semibold text-[#334155]">Source:</span> Chatbot conversations, enquiry activity and linked booking records
-            </span>
-            <span className="h-[16px] w-px bg-[#cbd5e1]" />
-            <DemoChip />
+      {/* ── Status bar ── */}
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 pb-[8px] pt-[10px]">
+        <span className={`flex flex-wrap items-center gap-[12px] ${mutedText}`}>
+          <span>
+            <span className="font-semibold text-[#183a28]">Source:</span> Organic Mitra conversations and the Inbox &amp; Leads follow-up
           </span>
-          <span className="text-right text-[11.6px] leading-snug">
-            Response times use configured working hours. Feedback reflects submitted ratings only.
-            <br />© 2026 Bharat Organic Expo. All rights reserved.
-          </span>
-        </div>
+          <span className="h-[14px] w-px bg-[#cbd5e1]" />
+          <LiveChip />
+        </span>
+        <span className={`text-right ${mutedText}`}>Response times use configured working hours. Feedback reflects submitted ratings only.</span>
       </div>
     </div>
   );

@@ -170,8 +170,16 @@ function SidebarContent({
           {item.label}
         </span>
 
+        {item.badge === "DEV" && (
+          // Pages for the developers (Demo Bot, Voice Separation…), as in the chatbot this one was copied from
+          <span className="flex h-[19px] shrink-0 items-center justify-center rounded-[6px] border border-[#F2B632]/50 bg-[#F2B632]/[0.12] px-[6px] text-[8px] font-bold leading-none text-[#f6d27a]">
+            DEV
+          </span>
+        )}
+
         {item.badge &&
-          item.badge !== "NEW" && (
+          item.badge !== "NEW" &&
+          item.badge !== "DEV" && (
             <span
               className="
                 flex

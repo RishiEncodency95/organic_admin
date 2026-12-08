@@ -2,7 +2,7 @@
 
 import { CalendarDays } from "lucide-react";
 
-export type RangeKey = "today" | "yesterday" | "7d" | "30d" | "month" | "all" | "custom";
+export type RangeKey = "today" | "yesterday" | "week" | "7d" | "30d" | "month" | "all" | "custom";
 
 export interface DateRange {
   key: RangeKey;
@@ -14,6 +14,7 @@ export interface DateRange {
 const PRESETS: { key: RangeKey; label: string }[] = [
   { key: "today", label: "Today" },
   { key: "yesterday", label: "Yesterday" },
+  { key: "week", label: "This Week" },
   { key: "7d", label: "Last 7 Days" },
   { key: "30d", label: "Last 30 Days" },
   { key: "month", label: "This Month" },
@@ -43,6 +44,9 @@ export function resolveRange(range: DateRange): { from?: string; to?: string } {
       const y = addDays(today, -1);
       return { from: startOfDay(y).toISOString(), to: endOfDay(y).toISOString() };
     }
+    // Monday to today
+    case "week":
+      return { from: startOfDay(addDays(today, -((today.getDay() + 6) % 7))).toISOString(), to: endOfDay(today).toISOString() };
     case "7d":
       return { from: startOfDay(addDays(today, -6)).toISOString(), to: endOfDay(today).toISOString() };
     case "30d":
@@ -57,6 +61,23 @@ export function resolveRange(range: DateRange): { from?: string; to?: string } {
     default:
       return {};
   }
+}
+
+/** Whether a timestamp falls in the range (lists loaded whole and filtered in the browser) */
+export function isInRange(value: string | undefined, range: DateRange): boolean {
+  if (range.key === "all") return true;
+  const t = value ? new Date(value).getTime() : NaN;
+  if (Number.isNaN(t)) return false;
+  const { from, to } = resolveRange(range);
+  return (!from || t >= new Date(from).getTime()) && (!to || t <= new Date(to).getTime());
+}
+
+/** The range in a file name: "last-7-days-2026-11-30", "2026-11-01-to-2026-11-30", "all-time-2026-11-30" */
+export function rangeFileTag(range: DateRange): string {
+  const today = toInputDate(new Date());
+  if (range.key === "custom") return `${range.fromDate || "start"}-to-${range.toDate || today}`;
+  const label = PRESETS.find((p) => p.key === range.key)?.label ?? range.key;
+  return `${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${today}`;
 }
 
 /** Every calendar day in the range (for charts), capped to the last 90 days for "All Time". */

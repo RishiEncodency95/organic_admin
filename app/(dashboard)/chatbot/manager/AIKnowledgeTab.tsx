@@ -24,8 +24,9 @@ import {
   ThumbsUp,
   UsersRound,
   ChevronRight,
+  CircleCheck,
 } from "lucide-react";
-import { BotAvatar, ConfirmDialog, LOGO, ManagerStoreContext, RowMenu, Select, cardClass, useDraftSection, type ConfirmOptions, type Notify } from "./managerUi";
+import { BotAvatar, CardTitle, ConfirmDialog, LOGO, cardHead, ManagerStoreContext, RowMenu, Select, cardClass, useDraftSection, type ConfirmOptions, type Notify } from "./managerUi";
 import { chatbotManagerApi, type KnowledgeSourceRow, type NewKnowledgeSource } from "@/lib/chatbotManagerApi";
 import ReviewUpdateModal from "./ReviewUpdateModal";
 import AddSourceModal, { type NewSource, type SourceKind } from "./AddSourceModal";
@@ -167,7 +168,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
               question: r.question,
               asked: r.asked,
               topic: "General",
-              owner: "Expo Team",
+              owner: "Family Support Team",
               action: "Add Answer" as const,
               visitorMessage: r.visitorMessage,
               botReply: r.botReply,
@@ -201,7 +202,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
       confirmLabel: "Done",
       run: () => undefined,
       body: (
-        <dl className="grid grid-cols-[110px_1fr] gap-y-[4px] text-[13.5px]">
+        <dl className="grid grid-cols-[110px_1fr] gap-y-[4px] text-[12.2px]">
           <dt className="text-[#64748b]">Type</dt>
           <dd className="text-[#0f172a]">{s.kind === "web" ? "Website page" : s.kind === "pdf" ? "PDF document" : "Manual answer"}</dd>
           {s.url && (
@@ -228,8 +229,8 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
               <dd className="text-[#dc2626]">{s.error}</dd>
             </>
           )}
-          <dt className="col-span-2 mt-[6px] text-[12.5px] text-[#64748b]">Text Organic Mitra reads ({(s.chars ?? 0).toLocaleString("en-IN")} characters):</dt>
-          <dd className="col-span-2 max-h-[160px] overflow-y-auto whitespace-pre-line rounded-[6px] bg-[#f7f8fa] px-[10px] py-[6px] text-[12.5px] text-[#334155]">{s.preview || "—"}</dd>
+          <dt className="col-span-2 mt-[6px] text-[11.2px] text-[#64748b]">Text Organic Mitra reads ({(s.chars ?? 0).toLocaleString("en-IN")} characters):</dt>
+          <dd className="col-span-2 max-h-[160px] overflow-y-auto whitespace-pre-line rounded-[6px] bg-[#f7f8fa] px-[10px] py-[6px] text-[11.2px] text-[#334155]">{s.preview || "—"}</dd>
         </dl>
       ),
     });
@@ -328,8 +329,8 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
       key={t}
       type="button"
       onClick={() => setSub(t)}
-      className={`h-[30px] rounded-[7px] border px-[14px] text-[13.6px] transition ${
-        sub === t ? "border-[#cfe9d6] border-b-[3px] border-b-[#15633a] bg-[#eaf6ee] font-medium text-[#14532d]" : "border-[#dfe3e8] bg-white text-[#0f172a] hover:border-[#15633a]"
+      className={`h-[30px] rounded-[7px] border px-[14px] text-[12.2px] transition ${
+        sub === t ? "border-[#cfe9d6] border-b-[3px] border-b-[#15633a] bg-[#eaf6ee] font-medium text-[#15633a]" : "border-[#dfe3e8] bg-white text-[#0f172a] hover:border-[#15633a]"
       }`}
     >
       {t === "Review Queue" ? `Review Queue (${reviewItems.length})` : t}
@@ -357,7 +358,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
       />
       <AddSourceModal key={addKey} kind={addKind} onClose={() => setAddKind(null)} onImport={addSource} />
       <ReviewUpdateModal
-        key={reviewId ?? "closed"}
+        key={`update-${reviewId ?? "closed"}`}
         source={reviewSource}
         onClose={() => setReviewId(null)}
         onApprove={() => {
@@ -372,8 +373,8 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
       />
       {/* Sub-tabs + status strip */}
       <div className="flex items-center gap-[10px]">{SUB_TABS.map(subTabButton)}</div>
-      <div className="mt-[6px] flex h-[32px] items-center gap-[20px] rounded-[10px] border border-[#e3e8e4] bg-white px-[14px] text-[13.1px] text-[#334155]">
-        <span className="inline-flex items-center gap-[8px] rounded-full bg-[#eaf6ee] py-[3px] pl-[4px] pr-[12px] font-medium text-[#14532d]">
+      <div className="mt-[6px] flex h-[32px] items-center gap-[20px] rounded-[10px] border border-[#e2e8e4] bg-white px-[14px] text-[12.2px] text-[#334155]">
+        <span className="inline-flex items-center gap-[8px] rounded-full bg-[#eaf6ee] py-[3px] pl-[4px] pr-[12px] font-medium text-[#15633a]">
           <span className="grid h-[22px] w-[22px] place-items-center rounded-full bg-white">
             <Image src={LOGO} alt="" width={40} height={40} className="h-[16px] w-[16px] object-contain" />
           </span>
@@ -395,26 +396,26 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
         </span>
       </div>
 
-      <div className="mt-[8px] grid min-h-0 flex-1 grid-cols-[772px_1fr] gap-[14px]">
+      <div className="mt-[8px] grid min-h-0 flex-1 grid-cols-1 gap-[14px] xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         {/* ── Left ── */}
         <div className="flex min-h-0 flex-col gap-[8px]">
           {sub === "Knowledge Sources" && (
             <div className={`${cardClass} px-[14px] pb-[6px] pt-[8px]`}>
-              <div className="flex items-center gap-[10px]">
-                <p className="mr-auto text-[19.6px] font-bold leading-tight text-[#0f2a1c]">Knowledge Sources</p>
+              <div className={`${cardHead} -mx-[14px] -mt-[8px]`}>
+                <CardTitle icon={Database} title="Knowledge Sources" sub="Pages and documents Organic Mitra reads" />
                 <span className="relative">
                   <button
                     type="button"
                     onClick={() => setAddOpen((v) => !v)}
                     aria-expanded={addOpen}
-                    className="inline-flex h-[32px] items-center gap-[9px] rounded-[7px] bg-[#15633a] px-[14px] text-[14.1px] font-medium text-white shadow-sm transition hover:bg-[#124f2f]"
+                    className="inline-flex h-[32px] items-center gap-[9px] rounded-[7px] bg-[#15633a] px-[14px] text-[12.2px] font-medium text-white shadow-sm transition hover:bg-[#0f3220]"
                   >
                     <Plus className="h-[17px] w-[17px]" /> Add Source <ChevronDown className="h-[15px] w-[15px]" />
                   </button>
                   {addOpen && (
                     <>
                       <button type="button" aria-label="Close menu" className="fixed inset-0 z-10 cursor-default" onClick={() => setAddOpen(false)} />
-                      <span className="absolute right-0 top-full z-20 mt-[4px] block w-[180px] overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white py-[4px] text-[13.6px] shadow-lg">
+                      <span className="absolute right-0 top-full z-20 mt-[4px] block w-[180px] overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white py-[4px] text-[12.2px] shadow-lg">
                         {(
                           [
                             ["web", "Website page", Globe],
@@ -422,7 +423,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                             ["manual", "Manual answer", Plus],
                           ] as const
                         ).map(([kind, name, Icon]) => (
-                          <button key={kind} type="button" onClick={() => openAdd(kind)} className="flex w-full items-center gap-[10px] px-[12px] py-[7px] text-left hover:bg-[#f1f7ee]">
+                          <button key={kind} type="button" onClick={() => openAdd(kind)} className="flex w-full items-center gap-[10px] px-[12px] py-[7px] text-left hover:bg-[#f3f9f4]">
                             <Icon className="h-[15px] w-[15px]" /> {name}
                           </button>
                         ))}
@@ -434,7 +435,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                   type="button"
                   onClick={checkUpdates}
                   disabled={checking}
-                  className="inline-flex h-[32px] items-center gap-[9px] rounded-[7px] border border-[#cbd5e1] bg-white px-[14px] text-[14.1px] text-[#0f172a] transition hover:border-[#15633a] disabled:opacity-70"
+                  className="inline-flex h-[32px] items-center gap-[9px] rounded-[7px] border border-[#cbd5e1] bg-white px-[14px] text-[12.2px] text-[#0f172a] transition hover:border-[#15633a] disabled:opacity-70"
                 >
                   <RotateCw className={`h-[16px] w-[16px] ${checking ? "animate-spin" : ""}`} /> {checking ? "Checking..." : "Check for Updates"}
                 </button>
@@ -447,16 +448,16 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search sources..."
-                    className="h-[32px] w-full rounded-[7px] border border-[#dfe3e8] bg-white pl-[38px] pr-[12px] text-[13.6px] text-[#0f172a] outline-none placeholder:text-[#94a3b8] focus:border-[#15633a]"
+                    className="h-[32px] w-full rounded-[7px] border border-[#dfe3e8] bg-white pl-[38px] pr-[12px] text-[12.2px] text-[#0f172a] outline-none placeholder:text-[#94a3b8] focus:border-[#15633a]"
                   />
                 </label>
                 <label className="relative w-[200px]">
-                  <span className="pointer-events-none absolute left-[13px] top-1/2 -translate-y-1/2 text-[13.1px] text-[#64748b]">Topic:</span>
+                  <span className="pointer-events-none absolute left-[13px] top-1/2 -translate-y-1/2 text-[12.2px] text-[#64748b]">Topic:</span>
                   <select
                     value={topic}
                     onChange={(e) => setTopic(e.target.value as (typeof TOPICS)[number])}
                     aria-label="Topic"
-                    className="h-[32px] w-full cursor-pointer appearance-none rounded-[7px] border border-[#dfe3e8] bg-white pl-[58px] pr-[32px] text-[13.6px] text-[#0f172a] outline-none focus:border-[#15633a]"
+                    className="h-[32px] w-full cursor-pointer appearance-none rounded-[7px] border border-[#dfe3e8] bg-white pl-[58px] pr-[32px] text-[12.2px] text-[#0f172a] outline-none focus:border-[#15633a]"
                   >
                     {TOPICS.map((t) => (
                       <option key={t} value={t}>
@@ -468,7 +469,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                 </label>
               </div>
 
-              <div className="mt-[6px] overflow-hidden rounded-[8px] border border-[#eef0f2] text-[13.6px]">
+              <div className="mt-[6px] overflow-hidden rounded-[8px] border border-[#eef0f2] text-[12.2px]">
                 <div className="grid grid-cols-[214px_84px_158px_148px_1fr] items-center bg-[#f7f8fa] px-[14px] py-[3px] text-[#0f172a]">
                   <span className="pl-[10px]">Source</span>
                   <span>Topic</span>
@@ -486,12 +487,12 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                           <Icon className="h-[19px] w-[19px] shrink-0 text-[#334155]" />
                           <span className="min-w-0">
                             <span className="block truncate leading-tight">{s.name}</span>
-                            {s.url && <span className="block truncate text-[12.1px] leading-tight text-[#64748b]">{s.url}</span>}
+                            {s.url && <span className="block truncate text-[11.2px] leading-tight text-[#64748b]">{s.url}</span>}
                           </span>
                         </span>
                         <span>{s.topic}</span>
                         <span>
-                          <span className={`inline-flex h-[24px] items-center gap-[8px] rounded-[6px] px-[10px] text-[12.6px] ${STATUS_PILL[s.status]}`}>
+                          <span className={`inline-flex h-[24px] items-center gap-[8px] rounded-[6px] px-[10px] text-[11.2px] ${STATUS_PILL[s.status]}`}>
                             <i className="h-[9px] w-[9px] rounded-full" />
                             {s.status}
                           </span>
@@ -502,7 +503,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                             <button
                               type="button"
                               onClick={() => setReviewId(s.id)}
-                              className="h-[27px] w-[80px] rounded-[7px] border border-[#2f8a4c] bg-white text-[13.6px] font-medium text-[#14532d] transition hover:bg-[#f1f7ee]"
+                              className="h-[27px] w-[80px] rounded-[7px] border border-[#8fc9a0] bg-white text-[12.2px] font-medium text-[#15633a] transition hover:bg-[#f3f9f4]"
                             >
                               Review
                             </button>
@@ -511,7 +512,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                               href={`https://${s.url}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="grid h-[27px] w-[80px] place-items-center rounded-[7px] border border-[#2f8a4c] bg-white text-[13.6px] font-medium text-[#14532d] transition hover:bg-[#f1f7ee]"
+                              className="grid h-[27px] w-[80px] place-items-center rounded-[7px] border border-[#8fc9a0] bg-white text-[12.2px] font-medium text-[#15633a] transition hover:bg-[#f3f9f4]"
                             >
                               View
                             </a>
@@ -519,7 +520,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                             <button
                               type="button"
                               onClick={() => viewSource(s)}
-                              className="h-[27px] w-[80px] rounded-[7px] border border-[#2f8a4c] bg-white text-[13.6px] font-medium text-[#14532d] transition hover:bg-[#f1f7ee]"
+                              className="h-[27px] w-[80px] rounded-[7px] border border-[#8fc9a0] bg-white text-[12.2px] font-medium text-[#15633a] transition hover:bg-[#f3f9f4]"
                             >
                               View
                             </button>
@@ -553,7 +554,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                         </span>
                       </div>
                       {s.status === "Update pending" && (
-                        <p className="mx-[12px] mb-[4px] flex items-center gap-[10px] rounded-[6px] bg-[#fdf6e7] px-[10px] py-[2px] text-[11.6px] text-[#b45309]">
+                        <p className="mx-[12px] mb-[4px] flex items-center gap-[10px] rounded-[6px] bg-[#fdf6e7] px-[10px] py-[2px] text-[11.2px] text-[#b45309]">
                           <Info className="h-[14px] w-[14px] fill-[#f59e0b] text-white" /> Published content stays active until the update is approved.
                         </p>
                       )}
@@ -561,19 +562,19 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                   );
                 })}
               </div>
-              <p className="mt-[3px] text-[12.1px] text-[#64748b]">Showing {visible.length} sources • Review content before publishing.</p>
+              <p className="mt-[3px] text-[11.2px] text-[#64748b]">Showing {visible.length} sources • Review content before publishing.</p>
             </div>
           )}
 
           {sub === "Approved Answers" && (
             <div className={`${cardClass} px-[14px] pb-[8px] pt-[8px]`}>
-              <div className="flex items-center justify-between">
-                <p className="text-[20.5px] font-bold leading-tight text-[#0f2a1c]">Approved Answers</p>
-                <button type="button" onClick={() => onGoToTab("Questions & Answers")} className="flex items-center gap-[8px] text-[13.6px] font-medium text-[#15633a] hover:underline">
+              <div className={`${cardHead} -mx-[14px] -mt-[8px]`}>
+                <CardTitle icon={CircleCheck} title="Approved Answers" />
+                <button type="button" onClick={() => onGoToTab("Questions & Answers")} className="flex items-center gap-[8px] text-[12.2px] font-medium text-[#15633a] hover:underline">
                   Manage in Questions &amp; Answers <ArrowRight className="h-[15px] w-[15px]" />
                 </button>
               </div>
-              <div className="mt-[8px] overflow-hidden rounded-[8px] border border-[#eef0f2] text-[13.6px]">
+              <div className="mt-[8px] overflow-hidden rounded-[8px] border border-[#eef0f2] text-[12.2px]">
                 <div className="grid grid-cols-[1fr_180px_140px] bg-[#f7f8fa] px-[14px] py-[5px]">
                   <span>Question</span>
                   <span>Topic</span>
@@ -581,7 +582,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                 </div>
                 {approved.length === 0 && <p className="border-t border-[#eef0f2] px-[14px] py-[10px] text-[#64748b]">No approved answers yet — approve them in Questions &amp; Answers.</p>}
                 {approved.map((a) => (
-                  <div key={a.question} className="grid h-[38px] grid-cols-[1fr_180px_140px] items-center border-t border-[#eef0f2] px-[14px]">
+                  <div key={a.question} className="grid h-[34px] grid-cols-[1fr_180px_140px] items-center border-t border-[#eef0f2] px-[14px]">
                     <span className="flex items-center gap-[10px]">
                       <Check className="h-[15px] w-[15px] text-[#15803d]" /> {a.question}
                     </span>
@@ -597,7 +598,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
             <div className={`${cardClass} flex h-[42px] shrink-0 items-center gap-[14px] px-[14px]`}>
               {/* One line at any width: the rules shrink and truncate (full text on hover), the
                   title and button never wrap */}
-              <p className="shrink-0 whitespace-nowrap text-[16.6px] font-bold text-[#0f2a1c]">Answer Controls</p>
+              <p className="shrink-0 whitespace-nowrap text-[13.2px] font-bold text-[#15633a]">Answer Controls</p>
               <div className="ml-auto flex min-w-0 items-center gap-[14px]">
                 {(
                   [
@@ -608,7 +609,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                 ).map((rule, i) => (
                   <Fragment key={rule.text}>
                     {i > 0 && <span className="h-[16px] w-px shrink-0 bg-[#cbd5e1]" />}
-                    <span title={rule.text} className="flex min-w-0 items-center gap-[6px] text-[11.6px] text-[#475569]">
+                    <span title={rule.text} className="flex min-w-0 items-center gap-[6px] text-[11.2px] text-[#475569]">
                       {rule.icon}
                       <span className="truncate">{rule.text}</span>
                     </span>
@@ -618,7 +619,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
               <button
                 type="button"
                 onClick={() => onGoToTab("Settings")}
-                className="inline-flex h-[27px] shrink-0 items-center gap-[7px] whitespace-nowrap rounded-[7px] border border-[#cbd5e1] bg-white px-[10px] text-[12.1px] text-[#0f172a] transition hover:border-[#15633a]"
+                className="inline-flex h-[27px] shrink-0 items-center gap-[7px] whitespace-nowrap rounded-[7px] border border-[#cbd5e1] bg-white px-[10px] text-[11.2px] text-[#0f172a] transition hover:border-[#15633a]"
               >
                 <Settings className="h-[15px] w-[15px] shrink-0" /> Edit Rules
               </button>
@@ -627,12 +628,12 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
 
           <div className={`${cardClass} flex min-h-0 flex-1 flex-col px-[14px] pb-[8px] pt-[8px]`}>
             <div className="flex items-center justify-between">
-              <p className="text-[17.6px] font-bold text-[#0f2a1c]">Needs Your Review ({reviewItems.length})</p>
-              <button type="button" onClick={() => setSub("Review Queue")} className="flex items-center gap-[8px] text-[13.6px] font-medium text-[#15633a] hover:underline">
+              <p className="text-[13.2px] font-bold text-[#15633a]">Needs Your Review ({reviewItems.length})</p>
+              <button type="button" onClick={() => setSub("Review Queue")} className="flex items-center gap-[8px] text-[12.2px] font-medium text-[#15633a] hover:underline">
                 View All <ArrowRight className="h-[15px] w-[15px]" />
               </button>
             </div>
-            <div className="mt-[4px] overflow-hidden rounded-[8px] border border-[#eef0f2] text-[13.6px]">
+            <div className="mt-[4px] overflow-hidden rounded-[8px] border border-[#eef0f2] text-[12.2px]">
               <div className="grid grid-cols-[264px_122px_168px_1fr] bg-[#f7f8fa] px-[18px] py-[4px] text-[#0f172a]">
                 <span>Question</span>
                 <span>Asked</span>
@@ -641,16 +642,16 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
               </div>
               {reviewItems.length === 0 && <p className="border-t border-[#eef0f2] py-[10px] text-center text-[#64748b]">All caught up — nothing waiting for review.</p>}
               {reviewItems.map((r) => (
-                <div key={r.id} className="grid h-[36px] grid-cols-[264px_122px_168px_1fr] items-center border-t border-[#eef0f2] px-[18px] text-[#0f172a]">
+                <div key={r.id} className="grid h-[32px] grid-cols-[264px_122px_168px_1fr] items-center border-t border-[#eef0f2] px-[18px] text-[#0f172a]">
                   <span className="truncate">{r.question}</span>
-                  <span className="text-[12.6px] text-[#64748b]">{r.asked} times</span>
+                  <span className="text-[11.2px] text-[#64748b]">{r.asked} times</span>
                   <span>{r.owner}</span>
                   <span className="flex items-center gap-[30px]">
                     <button
                       type="button"
                       onClick={() => setReviewQuestionId(r.id)}
-                      className={`h-[26px] w-[100px] rounded-[7px] border bg-white text-[12.6px] font-medium transition ${
-                        r.awaiting ? "border-[#f5c27a] text-[#b45309] hover:bg-[#fffaf0]" : "border-[#2f8a4c] text-[#14532d] hover:bg-[#f1f7ee]"
+                      className={`h-[26px] w-[100px] rounded-[7px] border bg-white text-[11.2px] font-medium transition ${
+                        r.awaiting ? "border-[#f5c27a] text-[#b45309] hover:bg-[#fffaf0]" : "border-[#8fc9a0] text-[#15633a] hover:bg-[#f3f9f4]"
                       }`}
                     >
                       {r.awaiting ? "Awaiting Team" : r.action}
@@ -678,11 +679,8 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
 
         {/* ── Right: tester ── */}
         <div className={`${cardClass} flex min-h-0 flex-col px-[14px] pb-[8px] pt-[8px]`}>
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-[19.6px] font-bold leading-tight text-[#0f2a1c]">Test Organic Mitra</p>
-              <p className="text-[13.1px] text-[#64748b]">Test responses before publishing.</p>
-            </div>
+          <div className={`${cardHead} -mx-[14px] -mt-[8px]`}>
+            <CardTitle icon={FlaskConical} title="Test Organic Mitra" sub="Before publishing" />
             <div className="flex overflow-hidden rounded-[7px] border border-[#dfe3e8]">
               {(["Live", "Draft"] as const).map((m) => (
                 <button
@@ -693,7 +691,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                     runTest(question, m);
                   }}
                   aria-pressed={mode === m}
-                  className={`h-[29px] w-[80px] text-[13.1px] transition ${mode === m ? "bg-[#15633a] font-medium text-white" : "bg-white text-[#0f172a] hover:bg-slate-50"}`}
+                  className={`h-[29px] w-[80px] text-[12.2px] transition ${mode === m ? "bg-[#15633a] font-medium text-white" : "bg-white text-[#0f172a] hover:bg-slate-50"}`}
                 >
                   {m}
                 </button>
@@ -708,13 +706,13 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
               onKeyDown={(e) => e.key === "Enter" && runTest()}
               maxLength={150}
               aria-label="Test question"
-              className="h-[32px] rounded-[7px] border border-[#dfe3e8] bg-white px-[12px] text-[13.6px] text-[#0f172a] outline-none focus:border-[#15633a]"
+              className="h-[32px] rounded-[7px] border border-[#dfe3e8] bg-white px-[12px] text-[12.2px] text-[#0f172a] outline-none focus:border-[#15633a]"
             />
-            <Select value={language} options={["Hinglish", "English", "Hindi"]} onChange={setLanguage} label="Language" selectClassName="!h-[32px] !pl-[10px] !pr-[28px] !text-[13.1px]" />
+            <Select value={language} options={["Hinglish", "English", "Hindi"]} onChange={setLanguage} label="Language" selectClassName="!h-[32px] !pl-[10px] !pr-[28px] !text-[12.2px]" />
             <button
               type="button"
               onClick={() => runTest()}
-              className="inline-flex h-[32px] items-center justify-center gap-[8px] rounded-[7px] bg-[#15633a] text-[13.1px] font-medium text-white shadow-sm transition hover:bg-[#124f2f]"
+              className="inline-flex h-[32px] items-center justify-center gap-[8px] rounded-[7px] bg-[#15633a] text-[12.2px] font-medium text-white shadow-sm transition hover:bg-[#0f3220]"
             >
               <Send className="h-[16px] w-[16px]" /> Test Answer
             </button>
@@ -724,20 +722,20 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
             <div className="flex items-start gap-[12px]">
               <BotAvatar size={38} />
               <div className="min-w-0 flex-1">
-                <div className="rounded-[10px] bg-white px-[12px] py-[6px] text-[13.6px] leading-snug text-[#0f172a] shadow-sm">{result.text}</div>
+                <div className="rounded-[10px] bg-white px-[12px] py-[6px] text-[12.2px] leading-snug text-[#0f172a] shadow-sm">{result.text}</div>
                 {result.found ? (
                   <>
-                    <span className="mt-[6px] inline-flex items-center gap-[8px] rounded-[6px] bg-[#dcf3e1] px-[10px] py-[2px] text-[12.6px] text-[#15803d]">
+                    <span className="mt-[6px] inline-flex items-center gap-[8px] rounded-[6px] bg-[#dcf3e1] px-[10px] py-[2px] text-[11.2px] text-[#15803d]">
                       <Check className="h-[15px] w-[15px] rounded-full bg-[#16a34a] p-[2px] text-white" strokeWidth={3} /> Source found
                     </span>
                     <div className="mt-[5px] flex items-center gap-[12px] rounded-[8px] bg-[#e9eef0] px-[12px] py-[4px]">
                       <FileText className="h-[19px] w-[19px] text-[#334155]" />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[13.6px] text-[#0f172a]">{result.source?.name}</span>
-                        <span className="block text-[12.1px] text-[#64748b]">{result.source?.detail}</span>
+                        <span className="block text-[12.2px] text-[#0f172a]">{result.source?.name}</span>
+                        <span className="block text-[11.2px] text-[#64748b]">{result.source?.detail}</span>
                       </span>
                       {result.source?.url ? (
-                        <a href={`https://${result.source.url}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-[6px] text-[13.1px] text-[#15633a] hover:underline">
+                        <a href={`https://${result.source.url}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-[6px] text-[12.2px] text-[#15633a] hover:underline">
                           View source <ArrowUpRight className="h-[14px] w-[14px]" />
                         </a>
                       ) : (
@@ -747,7 +745,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                             const s = sources.find((x) => x.name === result.source?.name);
                             if (s) viewSource(s);
                           }}
-                          className="flex items-center gap-[6px] text-[13.1px] text-[#15633a] hover:underline"
+                          className="flex items-center gap-[6px] text-[12.2px] text-[#15633a] hover:underline"
                         >
                           View source <ArrowUpRight className="h-[14px] w-[14px]" />
                         </button>
@@ -755,11 +753,11 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                     </div>
                   </>
                 ) : (
-                  <span className="mt-[8px] inline-flex items-center gap-[8px] rounded-[6px] bg-[#fdf3e1] px-[10px] py-[3px] text-[13.1px] text-[#b45309]">
+                  <span className="mt-[8px] inline-flex items-center gap-[8px] rounded-[6px] bg-[#fdf3e1] px-[10px] py-[3px] text-[12.2px] text-[#b45309]">
                     <Info className="h-[15px] w-[15px]" /> {result.draftOnly ? "Only in draft knowledge — not live yet" : "No approved source — would hand over to the team"}
                   </span>
                 )}
-                <p className="mt-[4px] text-[12.1px] text-[#475569]">Knowledge version: {mode === "Draft" ? `Draft v1.${liveMinor + 1}` : liveMinor ? `Live v1.${liveMinor}` : "Live (not published yet)"}</p>
+                <p className="mt-[4px] text-[11.2px] text-[#475569]">Knowledge version: {mode === "Draft" ? `Draft v1.${liveMinor + 1}` : liveMinor ? `Live v1.${liveMinor}` : "Live (not published yet)"}</p>
                 <div className="mt-[4px] flex justify-end gap-[10px]">
                   <button
                     type="button"
@@ -768,7 +766,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                       notify("Marked as correct — thanks for checking");
                     }}
                     aria-pressed={rating === "correct"}
-                    className={`inline-flex h-[27px] items-center gap-[8px] rounded-[7px] border px-[11px] text-[12.6px] transition ${rating === "correct" ? "border-[#15633a] bg-[#eaf6ee] text-[#14532d]" : "border-[#dfe3e8] bg-white text-[#334155] hover:border-[#15633a]"}`}
+                    className={`inline-flex h-[27px] items-center gap-[8px] rounded-[7px] border px-[11px] text-[11.2px] transition ${rating === "correct" ? "border-[#15633a] bg-[#eaf6ee] text-[#15633a]" : "border-[#dfe3e8] bg-white text-[#334155] hover:border-[#15633a]"}`}
                   >
                     <ThumbsUp className="h-[15px] w-[15px]" /> Correct
                   </button>
@@ -796,7 +794,7 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
                       notify("Added to Needs Your Review for correction");
                     }}
                     aria-pressed={rating === "fix"}
-                    className={`inline-flex h-[27px] items-center gap-[8px] rounded-[7px] border px-[11px] text-[12.6px] transition ${rating === "fix" ? "border-[#d97706] bg-[#fdf3e1] text-[#b45309]" : "border-[#dfe3e8] bg-white text-[#334155] hover:border-[#d97706]"}`}
+                    className={`inline-flex h-[27px] items-center gap-[8px] rounded-[7px] border px-[11px] text-[11.2px] transition ${rating === "fix" ? "border-[#d97706] bg-[#fdf3e1] text-[#b45309]" : "border-[#dfe3e8] bg-white text-[#334155] hover:border-[#d97706]"}`}
                   >
                     <Flag className="h-[15px] w-[15px]" /> Needs correction
                   </button>
@@ -815,12 +813,12 @@ export default function AIKnowledgeTab({ onChange, onGoToTab, notify }: Props) {
           >
             <CircleHelp className="h-[22px] w-[22px] shrink-0 text-[#334155]" />
             <span className="flex-1">
-              <span className="block text-[13.6px] font-medium text-[#0f2a1c]">Test unanswered question</span>
-              <span className="block text-[12.6px] text-[#64748b]">Check the visitor message and team handover.</span>
+              <span className="block text-[12.2px] font-medium text-[#15633a]">Test unanswered question</span>
+              <span className="block text-[11.2px] text-[#64748b]">Check the visitor message and team handover.</span>
             </span>
             <ChevronRight className="h-[18px] w-[18px] text-[#334155]" />
           </button>
-          <p className="mt-[4px] flex items-center gap-[10px] text-[12.1px] text-[#64748b]">
+          <p className="mt-[4px] flex items-center gap-[10px] text-[11.2px] text-[#64748b]">
             <Info className="h-[15px] w-[15px]" /> Test only • No visitor message or enquiry created.
           </p>
         </div>

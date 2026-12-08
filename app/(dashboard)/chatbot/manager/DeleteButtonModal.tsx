@@ -48,14 +48,14 @@ export default function DeleteButtonModal({ button, onClose, onConfirm }: Props)
         className="relative w-[420px] max-w-full rounded-[14px] bg-white px-[18px] pb-[12px] pt-[12px] text-[#0f172a] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)]"
       >
         <div className="flex items-start gap-[10px]">
-          <span className="grid h-[36px] w-[36px] shrink-0 place-items-center rounded-full bg-[#fdecec] text-[#dc2626]">
+          <span className="grid h-[32px] w-[36px] shrink-0 place-items-center rounded-full bg-[#fdecec] text-[#dc2626]">
             <Trash2 className="h-[19px] w-[19px]" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 id="delete-button-title" className="text-[17px] font-bold leading-tight text-[#0f2a1c]">
+            <h2 id="delete-button-title" className="text-[13.2px] font-bold leading-tight text-[#0f2a1c]">
               Delete “{button.label || "Untitled"}”?
             </h2>
-            <p id="delete-button-body" className="mt-[4px] text-[13.5px] text-[#475569]">
+            <p id="delete-button-body" className="mt-[4px] text-[12.2px] text-[#475569]">
               Visitors will no longer see this button in the Welcome Menu
               {button.options.length > 0 && <> and its {button.options.length} next option{button.options.length === 1 ? "" : "s"} will be removed</>}. The change goes live only after
               publishing.
@@ -67,13 +67,13 @@ export default function DeleteButtonModal({ button, onClose, onConfirm }: Props)
         </div>
 
         <div className="mt-[12px] flex justify-end gap-[12px]">
-          <button ref={cancelRef} type="button" onClick={onClose} className="h-[28px] rounded-[8px] border border-[#cbd5e1] bg-white px-[18px] text-[13.5px] font-semibold transition hover:bg-slate-50">
+          <button ref={cancelRef} type="button" onClick={onClose} className="h-[28px] rounded-[8px] border border-[#cbd5e1] bg-white px-[18px] text-[12.2px] font-semibold transition hover:bg-slate-50">
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="inline-flex h-[28px] items-center gap-[7px] rounded-[8px] bg-[#dc2626] px-[18px] text-[13.5px] font-semibold text-white shadow-sm transition hover:bg-[#b91c1c]"
+            className="inline-flex h-[28px] items-center gap-[7px] rounded-[8px] bg-[#dc2626] px-[18px] text-[12.2px] font-semibold text-white shadow-sm transition hover:bg-[#b91c1c]"
           >
             <Trash2 className="h-[15px] w-[15px]" /> Delete Button
           </button>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+<!-- Organic Mitra chat artwork: farmland in the morning sun — soft hills, crop rows, young plants in front -->
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbf2" stop-opacity="0"/><stop offset="1" stop-color="#eef6e4" stop-opacity=".95"/></linearGradient>
+<radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f6d27a" stop-opacity=".75"/><stop offset=".6" stop-color="#f6d27a" stop-opacity=".25"/><stop offset="1" stop-color="#f6d27a" stop-opacity="0"/></radialGradient>
+<linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebc9"/><stop offset="1" stop-color="#cfe3b9"/></linearGradient>
+<linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7dfae"/><stop offset="1" stop-color="#b6d59b"/></linearGradient>
+<linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d79e"/><stop offset="1" stop-color="#a7cb8a"/></linearGradient>
+</defs>
+<rect width="400" height="280" fill="url(#sky)"/>
+<circle cx="300" cy="118" r="64" fill="url(#sun)"/>
+<circle cx="300" cy="118" r="16" fill="#f8dd94" fill-opacity=".7"/>
+<g stroke="#f2c766" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round">
+<path d="M300 88v-14"/><path d="M300 162v-14"/><path d="M270 118h-14"/><path d="M344 118h-14"/>
+<path d="M279 97l-10-10"/><path d="M321 97l10-10"/><path d="M279 139l-10 10"/><path d="M321 139l10 10"/>
+</g>
+<path d="M0 170C60 140 120 150 180 162S300 150 400 140V280H0Z" fill="url(#hillBack)" fill-opacity=".85"/>
+<path d="M0 196C70 176 150 184 220 196S330 186 400 176V280H0Z" fill="url(#hillMid)" fill-opacity=".85"/>
+<path d="M0 222C90 206 200 210 300 222S370 224 400 218V280H0Z" fill="url(#field)" fill-opacity=".8"/>
+<g stroke="#93bf76" stroke-opacity=".55" stroke-width="1" fill="none">
+<path d="M40 280C80 248 130 232 200 226"/><path d="M90 280C120 252 160 238 210 232"/><path d="M150 280C170 258 195 244 220 238"/>
+<path d="M240 238C270 244 300 258 320 280"/><path d="M250 232C300 238 340 252 370 280"/><path d="M262 228C330 232 380 246 400 262"/>
+</g>
+<g fill="#86b96a" fill-opacity=".75">
+<path d="M58 262c-9-4-13-12-12-20c8 3 12 10 12 20z"/><path d="M60 262c8-5 11-13 9-21c-7 4-10 12-9 21z"/>
+<path d="M118 254c-7-3-10-9-9-16c6 2 9 8 9 16z"/><path d="M120 254c6-4 9-10 7-17c-6 3-8 9-7 17z"/>
+<path d="M332 258c-8-4-12-11-11-19c7 3 11 10 11 19z"/><path d="M334 258c7-5 10-12 8-20c-6 4-9 11-8 20z"/>
+</g>
+<g stroke="#7aae5e" stroke-opacity=".7" stroke-width="1.1" fill="none">
+<path d="M59 270v-10"/><path d="M119 262v-9"/><path d="M333 266v-9"/>
+</g>
+<g fill="#a6cf8e" fill-opacity=".5">
+<ellipse cx="30" cy="150" rx="6" ry="2.4" transform="rotate(-25 30 150)"/>
+<ellipse cx="372" cy="70" rx="5" ry="2" transform="rotate(20 372 70)"/>
+<ellipse cx="64" cy="58" rx="4.5" ry="1.8" transform="rotate(-15 64 58)"/>
+</g>
+</svg>

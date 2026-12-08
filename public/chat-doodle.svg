@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="360" viewBox="0 0 360 360">
+  <!-- Moksha Voyage doodles (lotus, diya, kalash, temple bell, ghat, waves) behind the chat transcript (Chatbot → Chat Conversations), tiled like a WhatsApp wallpaper -->
+  <defs>
+    <g id="lotus"><path d="M18 8c4 5 4 11 0 16c-4-5-4-11 0-16z"/><path d="M18 24c-6-1-10-6-10-11c5 1 9 5 10 11z"/><path d="M18 24c6-1 10-6 10-11c-5 1-9 5-10 11z"/><path d="M7 27c4 3 18 3 22 0"/></g>
+    <g id="diya"><path d="M5 21c2 7 24 7 26 0z"/><path d="M5 21h26"/><path d="M18 17c-3-3-2-7 0-10c2 3 3 7 0 10z"/></g>
+    <g id="kalash"><path d="M11 17c-4 4-3 12 3 15h8c6-3 7-11 3-15z"/><path d="M13 17h10M14 14h8v3"/><path d="M14 14c-3-2-4-5-3-7c3 0 5 3 5 6M22 14c3-2 4-5 3-7c-3 0-5 3-5 6"/><path d="M15 8a3 3 0 0 1 6 0"/></g>
+    <g id="bell"><path d="M18 3v4"/><path d="M11 25c0-10 2-17 7-17s7 7 7 17z"/><path d="M9 25h18"/><path d="M16 28a2 2 0 0 0 4 0"/></g>
+    <g id="temple"><path d="M6 33h24"/><path d="M9 33V21h18v12"/><path d="M10 21c0-7 4-12 8-17c4 5 8 10 8 17"/><path d="M18 4V1l4 1.5-4 1.5"/><path d="M15 33v-6a3 3 0 0 1 6 0v6"/></g>
+    <g id="wave"><path d="M2 14c4-4 8-4 12 0s8 4 12 0s6-3 8-1"/><path d="M2 22c4-4 8-4 12 0s8 4 12 0s6-3 8-1"/></g>
+    <g id="leaf"><path d="M7 29C7 15 15 7 29 7c0 14-8 22-22 22z"/><path d="M7 29L21 15"/></g>
+    <g id="flower"><circle cx="18" cy="18" r="3"/><circle cx="18" cy="11" r="3.6"/><circle cx="24" cy="14.5" r="3.6"/><circle cx="24" cy="21.5" r="3.6"/><circle cx="18" cy="25" r="3.6"/><circle cx="12" cy="21.5" r="3.6"/><circle cx="12" cy="14.5" r="3.6"/></g>
+    <g id="incense"><path d="M9 32h18"/><path d="M12 32l2-4h8l2 4"/><path d="M18 28V14"/><path d="M18 11c-2-2 2-4 0-6M18 5c2-1 0-3 1-4"/></g>
+    <g id="spark"><path d="M18 13l1.5 3.5L23 18l-3.5 1.5L18 23l-1.5-3.5L13 18l3.5-1.5z"/></g>
+  </defs>
+  <g fill="none" stroke="#0A2B5E" stroke-opacity="0.11" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#lotus" transform="translate(16 16) rotate(-8 18 18)"/>
+    <use xlink:href="#bell" transform="translate(92 8)"/>
+    <use xlink:href="#kalash" transform="translate(166 20) rotate(10 18 18)"/>
+    <use xlink:href="#diya" transform="translate(244 10) rotate(-6 18 18)"/>
+    <use xlink:href="#leaf" transform="translate(312 44) rotate(4 18 18)"/>
+    <use xlink:href="#temple" transform="translate(8 92) rotate(6 18 18)"/>
+    <use xlink:href="#wave" transform="translate(84 84) rotate(-10 18 18)"/>
+    <use xlink:href="#flower" transform="translate(160 96) rotate(4 18 18)"/>
+    <use xlink:href="#incense" transform="translate(240 88) rotate(12 18 18)"/>
+    <use xlink:href="#lotus" transform="translate(312 120) rotate(-6 18 18)"/>
+    <use xlink:href="#diya" transform="translate(36 164) rotate(-4 18 18)"/>
+    <use xlink:href="#wave" transform="translate(118 170)"/>
+    <use xlink:href="#flower" transform="translate(198 160) rotate(-12 18 18)"/>
+    <use xlink:href="#kalash" transform="translate(272 176) rotate(8 18 18)"/>
+    <use xlink:href="#temple" transform="translate(6 244) rotate(4 18 18)"/>
+    <use xlink:href="#bell" transform="translate(88 252) rotate(-6 18 18)"/>
+    <use xlink:href="#leaf" transform="translate(164 236) rotate(10 18 18)"/>
+    <use xlink:href="#lotus" transform="translate(244 248) rotate(-4 18 18)"/>
+    <use xlink:href="#incense" transform="translate(316 226) rotate(6 18 18)"/>
+    <use xlink:href="#diya" transform="translate(46 314)"/>
+    <use xlink:href="#kalash" transform="translate(126 312) rotate(8 18 18)"/>
+    <use xlink:href="#wave" transform="translate(204 316) rotate(-6 18 18)"/>
+    <use xlink:href="#bell" transform="translate(290 300) rotate(4 18 18)"/>
+    <use xlink:href="#spark" transform="translate(66 64)"/>
+    <use xlink:href="#spark" transform="translate(216 66)"/>
+    <use xlink:href="#spark" transform="translate(140 146)"/>
+    <use xlink:href="#spark" transform="translate(330 186)"/>
+    <use xlink:href="#spark" transform="translate(56 224)"/>
+    <use xlink:href="#spark" transform="translate(222 212)"/>
+    <use xlink:href="#spark" transform="translate(150 296)"/>
+    <use xlink:href="#spark" transform="translate(12 330)"/>
+    <circle cx="150" cy="60" r="1.6"/>
+    <circle cx="300" cy="96" r="1.6"/>
+    <circle cx="100" cy="226" r="1.6"/>
+    <circle cx="260" cy="226" r="1.6"/>
+    <circle cx="340" cy="290" r="1.6"/>
+    <circle cx="96" cy="140" r="1.6"/>
+  </g>
+</svg>

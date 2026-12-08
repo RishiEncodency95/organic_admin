@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">
+<!-- Organic Mitra chat artwork: a faint wreath of leaves for the corners -->
+<g fill="none" stroke="#9cc788" stroke-width=".9">
+<circle r="22"/>
+<circle r="58"/>
+<circle r="88" stroke-dasharray="2 5"/>
+</g>
+<g fill="#b4d9a2" fill-opacity=".55" stroke="#8fbf78" stroke-width=".6">
+<path transform="rotate(0)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(30)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(60)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(90)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(120)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(150)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(180)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(210)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(240)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(270)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(300)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+<path transform="rotate(330)" d="M0-30c9 7 11 16 0 26c-11-10-9-19 0-26z"/>
+</g>
+<g fill="#c6e3b6" fill-opacity=".45" stroke="#9cc788" stroke-width=".5">
+<path transform="rotate(15)" d="M0-82c12 9 14 22 0 34c-14-12-12-25 0-34z"/>
+<path transform="rotate(75)" d="M0-82c12 9 14 22 0 34c-14-12-12-25 0-34z"/>
+<path transform="rotate(135)" d="M0-82c12 9 14 22 0 34c-14-12-12-25 0-34z"/>
+<path transform="rotate(195)" d="M0-82c12 9 14 22 0 34c-14-12-12-25 0-34z"/>
+<path transform="rotate(255)" d="M0-82c12 9 14 22 0 34c-14-12-12-25 0-34z"/>
+<path transform="rotate(315)" d="M0-82c12 9 14 22 0 34c-14-12-12-25 0-34z"/>
+</g>
+<circle r="7" fill="#f6d27a" fill-opacity=".55"/>
+</svg>
