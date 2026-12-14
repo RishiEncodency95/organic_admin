@@ -99,7 +99,7 @@ const STEPS = [
   },
   {
     title: "Voice Agents",
-    text: "Create an agent: greeting, instructions, knowledge files, voice — or keep Organic Mitra as she is.",
+    text: "Create an agent: greeting, instructions, knowledge files, voice — or keep Avani as she is.",
     href: "/calling/agents",
   },
   {
@@ -114,7 +114,7 @@ const STEPS = [
   },
 ];
 
-// On hold for a senior who doesn't pick up: how long, and how often Organic Mitra asks them to wait
+// On hold for a senior who doesn't pick up: how long, and how often Avani asks them to wait
 const HOLD_MINUTES = [
   { value: 0, label: "Don't hold — note a call back at once" },
   { value: 1, label: "1 minute" },
@@ -220,7 +220,7 @@ export default function CallingSettingsPage() {
     JSON.stringify(form) !== JSON.stringify(formOf(saved.settings)),
   );
 
-  /* A test call for the noise filter: Organic Mitra calls the number given, with the strength as saved; Call Details shows what
+  /* A test call for the noise filter: Avani calls the number given, with the strength as saved; Call Details shows what
      she heard (the number is remembered in this browser) */
   const [testing, setTesting] = useState(false);
   const testNoise = async () => {
@@ -239,7 +239,7 @@ export default function CallingSettingsPage() {
     }
     const res = await Swal.fire({
       title: "Test the noise filter",
-      html: `Organic Mitra calls this number with strength <b>${form?.noiseLevel}</b>. Talk to her normally — with a TV, music or traffic behind you, and once softly — then see in Call Details whether she heard you right.`,
+      html: `Avani calls this number with strength <b>${form?.noiseLevel}</b>. Talk to her normally — with a TV, music or traffic behind you, and once softly — then see in Call Details whether she heard you right.`,
       input: "tel",
       inputValue: last,
       inputPlaceholder: "Your 10-digit mobile number",
@@ -265,7 +265,7 @@ export default function CallingSettingsPage() {
         purpose:
           "a short test call from the Bharat Organic Expo team, to check how clearly you are heard",
       });
-      toast("success", "Calling you now — pick up and talk to Organic Mitra");
+      toast("success", "Calling you now — pick up and talk to Avani");
     } catch (e) {
       toast("error", (e as Error).message || "The test call couldn't be made");
     } finally {
@@ -311,7 +311,7 @@ export default function CallingSettingsPage() {
     {
       label: `Voice agents${status?.agents ? `: ${status.agents}` : ""}`,
       ok: Boolean(status?.agents),
-      hint: "None: calls are answered by Organic Mitra with the chatbot's greeting and voice",
+      hint: "None: calls are answered by Avani with the chatbot's greeting and voice",
     },
     {
       label: "Voice ready",
@@ -460,7 +460,7 @@ export default function CallingSettingsPage() {
                 checked={form.stayOnTransfer}
                 onChange={(v) => set("stayOnTransfer", v)}
                 label="Agent stays on the call after a transfer (3-way call, beta)"
-                sub="She introduces the case when the senior picks up, then listens; she answers when someone says “Organic Mitra” and notes what the senior asks. Not picked up: she takes a call back herself. Off: she leaves once the senior's phone rings. If the 3-way call can't be set up, the plain transfer is used."
+                sub="She introduces the case when the senior picks up, then listens; she answers when someone says “Avani” and notes what the senior asks. Not picked up: she takes a call back herself. Off: she leaves once the senior's phone rings. If the 3-way call can't be set up, the plain transfer is used."
               />
               <div className="rounded-[7px] border border-[#f6d27a] bg-[#fff8f1] p-[10px]">
                 <p className="text-[11.2px] font-bold text-[#9a3412]">
@@ -482,7 +482,7 @@ export default function CallingSettingsPage() {
                       ))}
                     </select>
                   </FormField>
-                  <FormField label="Organic Mitra says “please wait” every">
+                  <FormField label="Avani says “please wait” every">
                     <select
                       value={form.holdWaitSeconds}
                       onChange={(e) =>
@@ -501,7 +501,7 @@ export default function CallingSettingsPage() {
                 <p className={`mt-[6px] ${mutedText}`}>
                   {form.holdMinutes > 0 ? (
                     <>
-                      The call isn&apos;t cut: Organic Mitra says &quot;हमारे सभी अधिकारी
+                      The call isn&apos;t cut: Avani says &quot;हमारे सभी अधिकारी
                       इस समय दूसरी कॉल पर व्यस्त हैं। कृपया लाइन पर बने रहिए…&quot;,
                       the music plays, and every{" "}
                       {form.holdWaitSeconds} seconds she asks them (in different
@@ -517,7 +517,7 @@ export default function CallingSettingsPage() {
                     </>
                   ) : (
                     <>
-                      Organic Mitra says all the officers are busy helping other
+                      Avani says all the officers are busy helping other
                       families and notes a call back at once; the senior
                       isn&apos;t rung again.
                     </>
@@ -596,7 +596,7 @@ export default function CallingSettingsPage() {
                     })}
                   </div>
                   <p className={`mt-[6px] ${mutedText}`}>
-                    If Organic Mitra mishears callers, or their voices sound cut, lower
+                    If Avani mishears callers, or their voices sound cut, lower
                     it (70–75). If the noise behind them still comes through,
                     raise it a little (80).
                   </p>
@@ -616,7 +616,7 @@ export default function CallingSettingsPage() {
                       Test with a call
                     </button>
                     <span className={mutedText}>
-                      Organic Mitra calls your phone with the saved strength: talk with
+                      Avani calls your phone with the saved strength: talk with
                       a TV or traffic behind you, then check in Call Details what
                       she heard.
                     </span>
@@ -635,7 +635,7 @@ export default function CallingSettingsPage() {
                 checked={form.recordingConsent}
                 onChange={(v) => set("recordingConsent", v)}
                 disabled={!form.recordCalls}
-                label="Ask before recording (Organic Mitra's manual)"
+                label="Ask before recording (Avani's manual)"
                 sub="Off (default): every call is recorded from the start. On: right after their name she asks “क्या आप इस कॉल की ऑडियो रिकॉर्डिंग की अनुमति देते हैं?” and records only on a yes."
               />
               <Toggle
@@ -686,7 +686,7 @@ export default function CallingSettingsPage() {
                   checked={form.callFromChat}
                   onChange={(v) => set("callFromChat", v)}
                   label="“Call me now” in the website chat"
-                  sub="Organic Mitra offers “अभी कॉल करें / कॉल-बैक” when someone wants a person; their phone (verified with the WhatsApp OTP) is called at once and handed to the Transfer Team."
+                  sub="Avani offers “अभी कॉल करें / कॉल-बैक” when someone wants a person; their phone (verified with the WhatsApp OTP) is called at once and handed to the Transfer Team."
                 />
                 {form.callFromChat && (
                   <div className="mt-[6px] grid gap-[8px] sm:grid-cols-2">
@@ -849,12 +849,12 @@ export default function CallingSettingsPage() {
                 )}
                 <p className={`mt-[6px] ${mutedText}`}>
                   {!form.callFromChat
-                    ? "Off: Organic Mitra offers only a call back in the chat."
+                    ? "Off: Avani offers only a call back in the chat."
                     : form.chatCallHours === "always"
                       ? "The button shows at any hour, day and night (the customer asks for the call, so TRAI's 9–9 rule for calling customers doesn't stop it). At night make sure someone in Transfer Team is on duty, or the caller waits on hold and gets a call back."
                       : form.chatCallHours === "custom"
-                        ? `The button shows from ${hourLabel(form.chatCallFrom)} to ${hourLabel(form.chatCallTo)} (IST)${form.chatCallFrom > form.chatCallTo ? ", through the night" : ""}; outside them Organic Mitra offers a call back.`
-                        : `The button shows ${form.outboundHoursOnly ? "9 AM – 9 PM (as “Outgoing calls only 9 AM – 9 PM”)" : "at any hour (“Outgoing calls only 9 AM – 9 PM” is off)"}; outside it Organic Mitra offers a call back.`}{" "}
+                        ? `The button shows from ${hourLabel(form.chatCallFrom)} to ${hourLabel(form.chatCallTo)} (IST)${form.chatCallFrom > form.chatCallTo ? ", through the night" : ""}; outside them Avani offers a call back.`
+                        : `The button shows ${form.outboundHoursOnly ? "9 AM – 9 PM (as “Outgoing calls only 9 AM – 9 PM”)" : "at any hour (“Outgoing calls only 9 AM – 9 PM” is off)"}; outside it Avani offers a call back.`}{" "}
                   Can&apos;t be placed (no one on duty, limit reached): the chat
                   offers a call back instead.
                 </p>
@@ -864,7 +864,7 @@ export default function CallingSettingsPage() {
         )}
       </section>
 
-      {/* Bulk Calling: how many calls at once without Organic Mitra slowing down, and how long a list takes (5 Dec 2026) */}
+      {/* Bulk Calling: how many calls at once without Avani slowing down, and how long a list takes (5 Dec 2026) */}
       <BulkCapacityCard />
 
       {saved?.holdMusic && (
@@ -941,7 +941,7 @@ export default function CallingSettingsPage() {
           />
           <div className="space-y-[9px] px-[14px] py-[12px]">
             <p className={rowText}>
-              Every agent is the website chatbot&apos;s Organic Mitra — her persona and
+              Every agent is the website chatbot&apos;s Avani — her persona and
               rules — with its own greeting, instructions, files and voice.
             </p>
             <ul className={`list-disc space-y-[4px] pl-[16px] ${mutedText}`}>
@@ -964,7 +964,7 @@ export default function CallingSettingsPage() {
                 </Link>
               </li>
               <li>
-                What Organic Mitra knows (website, notes, files):{" "}
+                What Avani knows (website, notes, files):{" "}
                 <Link
                   href="/chatbot/training"
                   className="font-bold text-[#15633a] hover:underline"

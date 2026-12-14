@@ -934,7 +934,7 @@ export default function ChatbotInboxPage() {
       <div className="flex items-center justify-between gap-x-3 pb-[14px]">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-[12px]">
-            <p className="min-w-0 truncate text-[17.5px] font-medium text-[#334155]">Organic Mitra — conversations, enquiries &amp; team follow-ups</p>
+            <p className="min-w-0 truncate text-[17.5px] font-medium text-[#334155]">Avani — conversations, enquiries &amp; team follow-ups</p>
             <span
               title="Records are live website chats and hand-added enquiries. Assignment, status, follow-ups and notes are saved."
               className="inline-flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[6px] border border-[#cfe9d6] bg-[#eefaf1] px-[11px] py-[4px] text-[13.4px] font-medium text-[#15803d]"

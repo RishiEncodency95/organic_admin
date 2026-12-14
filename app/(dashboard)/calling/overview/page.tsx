@@ -29,7 +29,7 @@ import { CallNowModal, STATUS_LABELS, duration, rupees } from "@/components/call
 import { callingApi, type CallStatus, type CallingOverview, type CallingStatus, type PhoneCallView } from "@/lib/callingApi";
 
 /*
- * Calling Overview — Organic Mitra on phone calls (Plivo): live numbers from /admin/calling/overview, the latest calls and
+ * Calling Overview — Avani on phone calls (Plivo): live numbers from /admin/calling/overview, the latest calls and
  * whether the phone line is set up. Styled like Chatbot Overview (components/chatbot/chatbotTheme).
  */
 
@@ -100,8 +100,8 @@ export default function CallingOverviewPage() {
   const checks = [
     { label: `Plivo connected${status?.configs ? ` · ${status.configs} configuration${status.configs === 1 ? "" : "s"} in Telephony` : " (server settings)"}`, ok: status?.plivo },
     { label: `Phone number${status?.number ? ` · ${status.number}` : ""}`, ok: Boolean(status?.number) },
-    { label: `Voice agents${status ? ` · ${status.agents || "none yet — Organic Mitra as she is"}` : ""}`, ok: Boolean(status?.agents) },
-    { label: "Organic Mitra's voice (Deepgram · OpenAI · ElevenLabs / Sarvam)", ok: status?.voicePipeline },
+    { label: `Voice agents${status ? ` · ${status.agents || "none yet — Avani as she is"}` : ""}`, ok: Boolean(status?.agents) },
+    { label: "Avani's voice (Deepgram · OpenAI · ElevenLabs / Sarvam)", ok: status?.voicePipeline },
     { label: "Taking calls now (today's minutes not used up)", ok: status?.available },
     { label: "Calls recorded", ok: status?.recording },
   ];

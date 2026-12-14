@@ -8,7 +8,7 @@ import { chatbotApi, type VoicesDemo } from "@/lib/chatbotApi";
 /*
  * Developers: Voice Separation (30 Nov 2026). The website's voice call now hears whose voice is whose (Deepgram's
  * diarize): the visitor's voice — the first one heard — is answered, another voice in the room is left out. Record
- * yourself with someone else talking (or a TV) and see each voice's words, what Organic Mitra keeps and what she leaves out.
+ * yourself with someone else talking (or a TV) and see each voice's words, what Avani keeps and what she leaves out.
  */
 
 const MAX_SECONDS = 30;
@@ -106,7 +106,7 @@ export default function VoiceSeparationPage() {
             <span className="rounded-full bg-[#2f8a4c] px-[8px] py-[1px] text-[9px] font-bold tracking-wide text-white uppercase">Developer test</span>
           </span>
         }
-        sub="Two people talking near the mic: Organic Mitra answers only the visitor — the first voice she hears — and leaves the other voice out (as in the website's voice call)."
+        sub="Two people talking near the mic: Avani answers only the visitor — the first voice she hears — and leaves the other voice out (as in the website's voice call)."
       />
 
       <div className="grid gap-[12px] xl:grid-cols-[340px_1fr]">
@@ -197,7 +197,7 @@ export default function VoiceSeparationPage() {
                 <div className="grid gap-[10px] md:grid-cols-2">
                   <div className="rounded-[8px] border border-[#a5d6a7] bg-white px-[10px] py-[8px]">
                     <p className="mb-[3px] flex items-center gap-[5px] text-[8.5px] font-bold text-[#15803d] uppercase">
-                      <CheckCircle2 className="h-[11px] w-[11px]" /> Organic Mitra hears
+                      <CheckCircle2 className="h-[11px] w-[11px]" /> Avani hears
                     </p>
                     <p className="text-[10px] leading-[1.55] text-[#183a28]">{result.kept || "—"}</p>
                   </div>
@@ -206,7 +206,7 @@ export default function VoiceSeparationPage() {
                       <VolumeX className="h-[11px] w-[11px]" /> Left out (another voice)
                     </p>
                     <p className="text-[10px] leading-[1.55] text-[#475569]">{result.left || "Nothing — only one voice was heard."}</p>
-                    {filter && <p className="mt-[4px] text-[8px] text-[#94a3b8]">A voice the browser&apos;s noise filter turned down never reaches Deepgram, so it isn&apos;t listed here — Organic Mitra doesn&apos;t hear it either.</p>}
+                    {filter && <p className="mt-[4px] text-[8px] text-[#94a3b8]">A voice the browser&apos;s noise filter turned down never reaches Deepgram, so it isn&apos;t listed here — Avani doesn&apos;t hear it either.</p>}
                   </div>
                 </div>
               </>

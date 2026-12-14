@@ -8,7 +8,7 @@ import { emotionsApi, type EmotionGroup, type EmotionScript, type EmotionsPrevie
 /*
  * AI Training → Emotions (25 Nov 2026): the team's scripts for feelings, pasted from their documents as they are
  * ("01 मैं बहुत परेशान हूँ" / "Hindi | …" / "English | …"). Only the one or two closest to what a visitor says go with
- * that reply — never all of them — so Organic Mitra stays as fast as she is.
+ * that reply — never all of them — so Avani stays as fast as she is.
  */
 
 const LEVELS: Record<number, { label: string; cls: string }> = {
@@ -167,7 +167,7 @@ export default function EmotionsPanel() {
               <p className="text-[11.5px] font-bold text-[#15633a]">Emotions · {total} scripts</p>
               <p className="max-w-[640px] text-[9px] leading-[1.5] text-[#64748b]">
                 The team&apos;s scripts for feelings (stress, sadness, a loss, loneliness, “जीने का मन नहीं करता”…). Paste a document as it is: each numbered
-                part with its “Hindi |” and “English |” lines becomes a script. Organic Mitra gets only the one or two closest to what the visitor says, with that
+                part with its “Hindi |” and “English |” lines becomes a script. Avani gets only the one or two closest to what the visitor says, with that
                 reply — in the chat, the website call and phone calls.
               </p>
               <p className="mt-[4px] inline-flex items-center gap-[4px] text-[8.5px] font-semibold text-[#15803d]">

@@ -8,7 +8,7 @@ import typography from "../../pages/PagesTypography.module.css";
 import { cartesiaKeysApi, type CartesiaKeyRow, type CartesiaKeyStatus, type CartesiaKeysView } from "@/lib/chatbotApi";
 
 /*
- * AI Chatbot → Cartesia Keys (28 Nov 2026): Cartesia accounts lined up for Organic Mitra's voice, each with its API key (speaks)
+ * AI Chatbot → Cartesia Keys (28 Nov 2026): Cartesia accounts lined up for Avani's voice, each with its API key (speaks)
  * and Admin key (reads its credits). The first with credits speaks; when its credits run out the next one says that same
  * line and speaks from then on, by itself. Each account's credits — total, used, left — and whether it speaks now, waits
  * its turn or is used up; added, edited and removed here. Laid out as Chat Visitors: its cards, white page and table.
@@ -179,7 +179,7 @@ export default function CartesiaKeysPage() {
           <div>
             <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#15633a]">Cartesia Keys</h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
-              Cartesia accounts lined up for Organic Mitra&apos;s voice — when one&apos;s credits are used up, the next one speaks by itself.
+              Cartesia accounts lined up for Avani&apos;s voice — when one&apos;s credits are used up, the next one speaks by itself.
             </p>
           </div>
           <div className="flex items-center gap-[10px]">
@@ -498,7 +498,7 @@ export default function CartesiaKeysPage() {
               {rows.length !== accounts.length && ` (Showing ${rows.length} of ${accounts.length})`}
             </span>
             <span className="font-medium text-[#6c7587]">
-              Organic Mitra speaks with Cartesia only while it is switched on in{" "}
+              Avani speaks with Cartesia only while it is switched on in{" "}
               <Link href="/chatbot/voice" className="font-semibold text-[#166b40] underline">
                 Voice Studio
               </Link>

@@ -81,7 +81,7 @@ type MenuButton = {
   target: string;
 };
 
-/** Where Open Form / Talk to Team buttons send the visitor: on the website Organic Mitra asks for a mobile number so the team can call back */
+/** Where Open Form / Talk to Team buttons send the visitor: on the website Avani asks for a mobile number so the team can call back */
 const FORM_TARGETS = ["Quotation Request", "Callback Request", "Visitor Registration"];
 const TEAM_TARGETS = ["Sales Team", "Registration Team", "Buyer Team", "Team Lead", "Admin"];
 
@@ -437,7 +437,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
     previewListRef.current?.scrollTo({ top: previewListRef.current.scrollHeight, behavior: "smooth" });
   }, [preview]);
 
-  const welcomeText = lang === "hi" ? "नमस्ते 🙏\nमैं ऑर्गेनिक मित्र हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?" : "Namaste 🙏\nI’m Organic Mitra, Bharat Organic Expo’s assistant. How can I help you today?";
+  const welcomeText = lang === "hi" ? "नमस्ते 🙏\nमैं अवनी हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?" : "Namaste 🙏\nI’m Avani, Bharat Organic Expo’s assistant. How can I help you today?";
   const menuPills = () => activeButtons.map((b) => ({ label: label(b), run: () => pressPreview(b) }));
   const backToMenu = () => ({
     label: lang === "hi" ? "↩ मुख्य मेनू" : "↩ Main menu",
@@ -510,7 +510,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
             <div className="min-w-0">
               <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#15633a]">Chatbot Manager</h1>
               <p className="mt-0.5 min-w-0 truncate text-[12.2px] font-medium text-[#6c7587]">
-                {tab === "AI Knowledge & Answers" ? "Control Organic Mitra’s knowledge and responses" : "Control buttons, answers and the visitor journey"}
+                {tab === "AI Knowledge & Answers" ? "Control Avani’s knowledge and responses" : "Control buttons, answers and the visitor journey"}
               </p>
             </div>
             <span
@@ -883,10 +883,10 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                 {/* Chat header (as on the website: navy with a gold line) */}
                 <div className="flex h-[66px] shrink-0 items-center gap-[12px] bg-gradient-to-r from-[#124f2f] via-[#166b40] to-[#166b40] border-b-[3px] border-[#2f8a4c] px-[16px] text-white">
                   <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-white p-[6px] ring-2 ring-[#2f8a4c]/70">
-                    <Image src={LOGO} alt="Organic Mitra" width={64} height={64} className="h-[32px] w-[36px] object-contain" />
+                    <Image src={LOGO} alt="Avani" width={64} height={64} className="h-[32px] w-[36px] object-contain" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[15.2px] font-semibold leading-tight">Organic Mitra</p>
+                    <p className="text-[15.2px] font-semibold leading-tight">Avani</p>
                     <p className="mt-[2px] text-[12.2px] text-white/90">Bharat Organic Expo Assistant</p>
                   </div>
                   <Minus className="h-[22px] w-[22px]" />
@@ -905,7 +905,7 @@ function ManagerEditor({ initial, onReload }: { initial: ManagerData; onReload: 
                       <div className="rounded-[16px] rounded-tl-[6px] bg-white text-[#1f3a2c] shadow-[0_1px_3px_rgba(10,30,74,0.10)] px-[13px] py-[8px] text-[12.2px] leading-snug">
                         {lang === "hi" ? "नमस्ते 🙏" : "Namaste 🙏"}
                         <br />
-                        {lang === "hi" ? "मैं ऑर्गेनिक मित्र हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?" : "I’m Organic Mitra, Bharat Organic Expo’s assistant. How can I help you today?"}
+                        {lang === "hi" ? "मैं अवनी हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?" : "I’m Avani, Bharat Organic Expo’s assistant. How can I help you today?"}
                       </div>
                       <p className="mt-[4px] text-[11.2px] text-[#64748b]">11:30 AM</p>
                     </div>

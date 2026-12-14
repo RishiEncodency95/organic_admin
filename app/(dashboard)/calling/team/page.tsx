@@ -67,7 +67,7 @@ import TransferSettingsModal from "@/components/calling/TransferSettingsModal";
 /*
  * AI Calling → Transfer Team: the people calls are handed to, and their teams. A transfer rings them level by level —
  * the team's Tier 1, Tier 2, Tier 3, its HOD, then the Super HOD and the Admin — the next one when someone is busy or
- * doesn't pick up (the caller waits on hold with music meanwhile). Organic Mitra picks the team from what the call is about.
+ * doesn't pick up (the caller waits on hold with music meanwhile). Avani picks the team from what the call is about.
  */
 
 const emptyMember = (teamId = ""): CallTeamMemberInput => ({
@@ -393,7 +393,7 @@ export default function TransferTeamPage() {
           icon={Route}
           iconBg="bg-[#2f8a4c]"
           title="How a Transfer Goes"
-          sub="Organic Mitra picks the team from what the call is about; then its people are rung in this order"
+          sub="Avani picks the team from what the call is about; then its people are rung in this order"
         />
         <div className="space-y-[10px] p-[14px]">
           <div className="flex flex-wrap items-center gap-[6px]">
@@ -413,7 +413,7 @@ export default function TransferTeamPage() {
           <p className={mutedText}>
             Busy or not picking up (each level rings as long as Transfer
             Settings say, 30 seconds by default): the next one is rung, while
-            the caller waits on hold with the music and Organic Mitra&apos;s
+            the caller waits on hold with the music and Avani&apos;s
             &quot;please wait&quot; lines. After the last one it starts again
             from the first, until the hold time in Calling Settings is over;
             then a call back is noted. Several people on one level: the lower

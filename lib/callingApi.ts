@@ -2,7 +2,7 @@ import { api, getAccessToken, getApiBaseUrl } from "./api";
 import type { ChatMemory } from "./chatbotApi";
 
 /*
- * AI Calling — Organic Mitra on phone calls through Plivo (backend modules/calling). A call's conversation is a chat with
+ * AI Calling — Avani on phone calls through Plivo (backend modules/calling). A call's conversation is a chat with
  * source "phone" (Chat Conversations / Chatbot Leads); these are the calls themselves: who, when, how long, how it
  * ended, its recording and its cost; and what the calls run on: voice agents, their knowledge files, telephony
  * accounts and numbers, bulk-calling lists and API keys.
@@ -21,7 +21,7 @@ export interface PhoneCallView {
   customer?: string;
   sessionId?: string;
   status: CallStatus;
-  /** Outbound: why Organic Mitra called, and who placed the call */
+  /** Outbound: why Avani called, and who placed the call */
   purpose?: string;
   placedBy?: string;
   agentId?: string;
@@ -53,7 +53,7 @@ export interface PhoneCallView {
   recordingDeletedAt?: string;
   createdAt: string;
   updatedAt: string;
-  /** From the call's chat: the name Organic Mitra saved, the case notes, the callback */
+  /** From the call's chat: the name Avani saved, the case notes, the callback */
   name: string | null;
   need: string | null;
   summary: string | null;
@@ -235,7 +235,7 @@ export interface CallingSettingsView {
   /** A person in the team the agent can hand a live call to ("" = no transfers) */
   transferNumber: string;
   recordCalls: boolean;
-  /** Recorded only once the caller allows it: the agent asks after their name (Organic Mitra's manual); off by default */
+  /** Recorded only once the caller allows it: the agent asks after their name (Avani's manual); off by default */
   recordingConsent: boolean;
   /** Said after the greeting on recorded calls (when the agent doesn't ask) */
   announceRecording: boolean;
@@ -251,7 +251,7 @@ export interface CallingSettingsView {
   stayOnTransfer: boolean;
   /** The senior busy or not picking up: the caller waits on hold this many minutes (0: a call back is noted at once)… */
   holdMinutes: number;
-  /** …and Organic Mitra asks them to stay on the line every this many seconds */
+  /** …and Avani asks them to stay on the line every this many seconds */
   holdWaitSeconds: number;
   /** "Call me now" in the website chat: offered, the minutes between two calls from one chat, the calls a day to one number */
   callFromChat: boolean;
@@ -471,7 +471,7 @@ export interface BulkOverview {
   totals: BulkSummary;
   outcomes: { key: BulkDisposition; label: string; count: number }[];
   perList: (BulkSummary & { _id: string; name: string; status: CampaignStatus; maxParallel: number; window: string; createdAt: string })[];
-  /** How many calls at once without Organic Mitra slowing down: her voice service's limit */
+  /** How many calls at once without Avani slowing down: her voice service's limit */
   capacity: { voice: string; voiceAtOnce: number | null; recommended: number; most: number };
   rate: number;
 }
@@ -600,7 +600,7 @@ const saveBlob = (blob: Blob, fileName: string) => {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 };
 
-/* ── Callers: everyone Organic Mitra has talked with on the phone (AI Calling → Callers) ── */
+/* ── Callers: everyone Avani has talked with on the phone (AI Calling → Callers) ── */
 export type CallerFilter = "all" | "inbound" | "outbound" | "known" | "today";
 export interface Caller {
   /** the number's digits (10 for an Indian mobile) */
@@ -617,7 +617,7 @@ export interface Caller {
   lastAt: string;
   lastDirection: "inbound" | "outbound";
   lastStatus: string;
-  /** Organic Mitra remembers them (greets them by name on their next call) */
+  /** Avani remembers them (greets them by name on their next call) */
   known: boolean;
   summary: string;
   callback: string | null;
@@ -646,7 +646,7 @@ export interface CallerTotals {
   transfersAnswered: number;
   firstAt: string | null;
   lastAt: string | null;
-  /** ₹: the phone line (Plivo), Organic Mitra's AI (reply, hearing, voice) and both */
+  /** ₹: the phone line (Plivo), Avani's AI (reply, hearing, voice) and both */
   cost: { plivoInr: number; aiInr: number; totalInr: number; aiParts: { replyInr: number; hearingInr: number; voiceInr: number }; perMinuteInr: number; rate: number };
   usage: { tokens: number; hearingMinutes: number; voiceChars: number };
 }
@@ -673,7 +673,7 @@ export const callersApi = {
   list: (q: { search?: string; filter?: CallerFilter; from?: string; to?: string } = {}) =>
     api.get<{ callers: Caller[]; counts: CallerCounts }>(`/admin/calling/callers${toQuery(q)}`, { forceFresh: true }),
   get: (customer: string) => api.get<CallerDetail>(`/admin/calling/callers/${encodeURIComponent(customer)}`, { forceFresh: true }),
-  /** Organic Mitra forgets them: on their next call she asks their name again (call details and recordings stay) */
+  /** Avani forgets them: on their next call she asks their name again (call details and recordings stay) */
   forget: (customer: string) => api.post<{ closed: number }>(`/admin/calling/callers/${encodeURIComponent(customer)}/forget`),
   /** Everything of theirs: calls, recordings (from Plivo too) and conversations; `withRecordings` false: the calls that
       have a recording stay, with it */
@@ -706,7 +706,7 @@ export const callingApi = {
   /** Writes the call's report from what was said (nothing is sent) */
   writeSummary: (id: string) => api.post<{ call: PhoneCallView }>(`/admin/calling/calls/${id}/after-call?send=false`, undefined, { timeoutMs: 60000 }),
   /**
-   * Organic Mitra calls this number now (as this agent, from this number; none: the defaults). `name` / `context`: who they are
+   * Avani calls this number now (as this agent, from this number; none: the defaults). `name` / `context`: who they are
    * and what the agent should know (a website form they filled); `testAs: "inbound"`: a test of an incoming-calls agent
    */
   call: (o: { to: string; purpose?: string; agentId?: string; numberId?: string; name?: string; context?: string; testAs?: "inbound" }) =>
@@ -746,7 +746,7 @@ export const callingApi = {
     importNumbers: (configId: string) => api.post<{ config: TelephonyConfigView }>(`/admin/calling/telephony/${configId}/numbers/import`, undefined, { timeoutMs: 30000 }),
     updateNumber: (numberId: string, o: NumberInput) => api.put<{ config: TelephonyConfigView }>(`/admin/calling/numbers/${numberId}`, o),
     removeNumber: (numberId: string) => api.delete<{ config: TelephonyConfigView }>(`/admin/calling/numbers/${numberId}`),
-    /** Incoming calls on this number come to Organic Mitra (sets up its Plivo application) */
+    /** Incoming calls on this number come to Avani (sets up its Plivo application) */
     connectNumber: (numberId: string) => api.post<{ config: TelephonyConfigView }>(`/admin/calling/numbers/${numberId}/connect`, undefined, { timeoutMs: 30000 }),
     numbers: () => api.get<{ numbers: NumberOption[] }>("/admin/calling/numbers", { forceFresh: true }),
   },

@@ -109,7 +109,7 @@ function AdminKeyBox({ extra, name, onSaved }: { extra: NonNullable<ServiceView[
   );
 }
 
-/* ElevenLabs and Cartesia (27 Nov 2026): a switch for which of them speaks — on, Organic Mitra speaks with it and the other
+/* ElevenLabs and Cartesia (27 Nov 2026): a switch for which of them speaks — on, Avani speaks with it and the other
    stops; off, Sarvam speaks. Which voice of it: Voice Studio. */
 type VoiceSwitch = { speaking: boolean; voiceName: string; onChange: (on: boolean) => Promise<void> };
 
@@ -218,7 +218,7 @@ function ServiceCard({ s, onSaved, voice }: { s: ServiceView; onSaved: () => voi
                 setSwitching(false);
               }
             }}
-            label={voice.speaking ? `Organic Mitra speaks with ${s.name} now` : `Use ${s.name} for Organic Mitra's voice`}
+            label={voice.speaking ? `Avani speaks with ${s.name} now` : `Use ${s.name} for Avani's voice`}
             sub={
               !s.key.masked
                 ? "Add a key first"
@@ -302,10 +302,10 @@ export default function ServiceKeysPage() {
               setVoice(r.voice);
               toast(
                 on
-                  ? `Organic Mitra speaks with ${
+                  ? `Avani speaks with ${
                       id === "cartesia" ? `Cartesia${r.voice.cartesiaVoiceName ? ` (${r.voice.cartesiaVoiceName})` : ""}` : "ElevenLabs"
                     } now`
-                  : "Organic Mitra speaks with Sarvam now"
+                  : "Avani speaks with Sarvam now"
               );
             } catch (e) {
               toast((e as Error).message || "Couldn't change the voice", "error");
@@ -341,7 +341,7 @@ export default function ServiceKeysPage() {
             <KeyRound className="h-[18px] w-[18px] text-[#2f8a4c]" /> Service Keys &amp; Credits
           </h1>
           <p className="mt-0.5 max-w-[760px] text-[9px] font-medium text-[#6c7587]">
-            The key each of Organic Mitra&apos;s services uses and what is left of its credits. Credits run out? Paste the new key here — it is checked and used at once, with
+            The key each of Avani&apos;s services uses and what is left of its credits. Credits run out? Paste the new key here — it is checked and used at once, with
             no .env edit or redeploy.
           </p>
         </div>

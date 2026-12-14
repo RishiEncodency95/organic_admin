@@ -116,7 +116,7 @@ export default function CallLeadsPage() {
       <PageHeader
         icon={UserCheck}
         title="Phone Leads & Callbacks"
-        sub={`People Organic Mitra spoke to on a phone call who gave their name or need, or asked for a call back — ${total} ${periodWords(range)}`.trim()}
+        sub={`People Avani spoke to on a phone call who gave their name or need, or asked for a call back — ${total} ${periodWords(range)}`.trim()}
       >
         <button type="button" onClick={() => setReloadKey((k) => k + 1)} aria-label="Refresh" className={iconBtn}>
           <RefreshCw className={`h-[13px] w-[13px] ${loading ? "animate-spin" : ""}`} />

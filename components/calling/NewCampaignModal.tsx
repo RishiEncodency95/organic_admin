@@ -40,7 +40,7 @@ export default function NewCampaignModal({ open, onClose, onCreated }: { open: b
   const [windowStart, setWindowStart] = useState("10:00");
   const [windowEnd, setWindowEnd] = useState("19:00");
   const [maxParallel, setMaxParallel] = useState(2);
-  // How many at once without Organic Mitra slowing down, and how long a call takes so far (for the estimate)
+  // How many at once without Avani slowing down, and how long a call takes so far (for the estimate)
   const [capacity, setCapacity] = useState<Pick<BulkOverview, "capacity" | "totals"> | null>(null);
   useEffect(() => {
     if (!open) return;
@@ -338,7 +338,7 @@ export default function NewCampaignModal({ open, onClose, onCreated }: { open: b
                   capacity
                     ? `Best: ${capacity.capacity.recommended} (${capacity.capacity.voice} speaks ${capacity.capacity.voiceAtOnce ?? capacity.capacity.recommended} at once) · ${contacts.length} people ≈ ${minutesText(
                         etaFor(contacts.length, maxParallel, capacity.totals.averageSeconds || 120, capacity.totals.calls ? capacity.totals.answered / capacity.totals.calls : 0.7)
-                      )}${maxParallel > capacity.capacity.recommended ? " — more than the best: Organic Mitra may reply late" : ""}`
+                      )}${maxParallel > capacity.capacity.recommended ? " — more than the best: Avani may reply late" : ""}`
                     : undefined
                 }
               >
@@ -412,7 +412,7 @@ export default function NewCampaignModal({ open, onClose, onCreated }: { open: b
               <span>These people asked Bharat Organic Expo for help or are our customers, and agreed to be called.</span>
             </label>
             <p className={mutedText}>
-              Each call costs Plivo minutes and AI usage (speech, OpenAI, voice). Results — answered, no answer, busy, Organic Mitra&apos;s summary — are on the list&apos;s page and in its export.
+              Each call costs Plivo minutes and AI usage (speech, OpenAI, voice). Results — answered, no answer, busy, Avani&apos;s summary — are on the list&apos;s page and in its export.
             </p>
           </div>
         )}

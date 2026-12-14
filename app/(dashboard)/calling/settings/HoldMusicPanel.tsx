@@ -30,7 +30,7 @@ import {
 } from "@/lib/callingApi";
 
 /*
- * Music while connecting — what a caller hears while Organic Mitra connects them to a senior: the website's own music or one
+ * Music while connecting — what a caller hears while Avani connects them to a senior: the website's own music or one
  * of five calm tunes, the
  * team's own MP3, or none (the senior's ring). Each can be listened to here, as it is or as the phone line carries it.
  * A choice is saved at once (not with the Save button above).
@@ -236,7 +236,7 @@ export default function HoldMusicPanel({
         icon={Music}
         iconBg="bg-[#2f8a4c]"
         title="Music While Connecting"
-        sub="What callers hear while Organic Mitra connects them to a senior"
+        sub="What callers hear while Avani connects them to a senior"
       >
         <label className="flex cursor-pointer items-center gap-[6px] text-[11.2px] font-semibold text-[#15633a]">
           <input
@@ -383,7 +383,7 @@ export default function HoldMusicPanel({
           <Notice tone="navy">
             <b>Where it plays.</b> Normal transfer: instead of the ring, while
             the senior&apos;s phone rings. 3-way call (agent stays): after
-            Organic Mitra&apos;s line &quot;…कृपया लाइन पर बने रहिए&quot;, until the
+            Avani&apos;s line &quot;…कृपया लाइन पर बने रहिए&quot;, until the
             senior picks up — then it stops and she introduces the case. Phone
             lines carry music at low quality, so soft, slow music sounds best.
             With &quot;Listen as on the phone&quot; ticked, you hear it as the
@@ -393,7 +393,7 @@ export default function HoldMusicPanel({
             <b>Senior busy or not picking up.</b> The caller hears: &quot;हमारे
             सभी अधिकारी इस समय दूसरी कॉल पर व्यस्त हैं। कृपया लाइन पर बने रहिए…&quot;
             (no ring, busy tone or operator message) — the call isn&apos;t cut: they stay on hold with
-            this music, Organic Mitra asks them to wait every few seconds and the senior is
+            this music, Avani asks them to wait every few seconds and the senior is
             rung again (how long: “When the senior is busy” above). Then a call back
             is noted for the team.
           </Notice>

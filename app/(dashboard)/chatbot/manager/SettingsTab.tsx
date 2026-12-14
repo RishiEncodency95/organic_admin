@@ -29,13 +29,13 @@ type MessageSet = { welcomeGreeting: string; welcomeMessage: string; closingGree
 const MESSAGES: Record<"en" | "hi", MessageSet> = {
   en: {
     welcomeGreeting: "Namaste 🙏",
-    welcomeMessage: "I’m Organic Mitra, Bharat Organic Expo’s assistant. We’re with you 24×7 for funeral, last rites and repatriation support.",
+    welcomeMessage: "I’m Avani, Bharat Organic Expo’s assistant. We’re with you 24×7 for funeral, last rites and repatriation support.",
     closingGreeting: "Thank you. Whenever you need us, you can reach us right here. Namo Gange Namaskar 🙏",
     unknownAnswer: "The team will need to confirm this for you. Please call or WhatsApp our 24×7 helpline +91 96549 00525, or I can request a callback for you.",
   },
   hi: {
     welcomeGreeting: "नमस्ते 🙏",
-    welcomeMessage: "मैं ऑर्गेनिक मित्र हूँ, Bharat Organic Expo की सहायक। अंतिम संस्कार, अनुष्ठान और पार्थिव शरीर लाने-ले जाने में हम 24×7 आपके साथ हैं।",
+    welcomeMessage: "मैं अवनी हूँ, Bharat Organic Expo की सहायक। अंतिम संस्कार, अनुष्ठान और पार्थिव शरीर लाने-ले जाने में हम 24×7 आपके साथ हैं।",
     closingGreeting: "धन्यवाद। जब भी ज़रूरत हो, आप यहीं संपर्क कर सकते हैं। नमो गंगे नमस्कार 🙏",
     unknownAnswer: "इसकी सही जानकारी टीम से कन्फ़र्म करना उचित रहेगा। कृपया हमारी 24×7 हेल्पलाइन +91 96549 00525 पर कॉल या WhatsApp करें।",
   },
@@ -98,7 +98,7 @@ type SavedSettings = {
 export default function SettingsTab({ onChange, onOpenHistory, notify, ref }: Props) {
   const saved = useDraftSection<SavedSettings>("settings");
   const store = useContext(ManagerStoreContext);
-  const [identity, setIdentity] = useState(saved?.identity ?? { name: "Organic Mitra", subtitle: "Bharat Organic Expo Assistant", launcher: "May I help you?" });
+  const [identity, setIdentity] = useState(saved?.identity ?? { name: "Avani", subtitle: "Bharat Organic Expo Assistant", launcher: "May I help you?" });
   const [avatar, setAvatar] = useState(saved?.identity?.avatar || LOGO);
   const [uploading, setUploading] = useState(false);
   const [languages, setLanguages] = useState<Language[]>(saved?.languages ?? [...LANGUAGES]);
@@ -182,7 +182,7 @@ export default function SettingsTab({ onChange, onOpenHistory, notify, ref }: Pr
       <div className="flex min-h-0 flex-col gap-[10px]">
         <div className={`${cardClass} px-[16px] pb-[8px] pt-[7px]`}>
           <div className={`${cardHead} -mx-[16px] -mt-[7px]`}>
-            <CardTitle icon={UserRound} title="Identity & Appearance" sub="How Organic Mitra appears to visitors" />
+            <CardTitle icon={UserRound} title="Identity & Appearance" sub="How Avani appears to visitors" />
           </div>
 
           <div className="mt-[6px] grid grid-cols-[132px_1fr] gap-x-[16px]">

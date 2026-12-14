@@ -27,8 +27,8 @@ import { PageHeader, PanelHeader, mutedText, outlineBtn, panel, primaryBtn, ring
 // The built-in picture the website shows while no avatar is uploaded
 const DEFAULT_AVATAR = "/images/chatbot/organic-mitra-avatar-namaste.webp";
 // "Hear this voice" lines until the backend sends the AI Training greeting
-const SAMPLE_HI = "नमो गंगे नमस्कार। मैं ऑर्गेनिक मित्र, आपकी ऑर्गेनिक मित्र। भारत ऑर्गेनिक एक्सपो की ओर से आपका स्वागत करती हूँ।";
-const SAMPLE_EN = "Namo Gange Namaskar. I'm Organic Mitra, your Organic Mitra. Welcome to Bharat Organic Expo. How may I address you?";
+const SAMPLE_HI = "नमो गंगे नमस्कार। मैं अवनी, आपकी ऑर्गेनिक मित्र। भारत ऑर्गेनिक एक्सपो की ओर से आपका स्वागत करती हूँ।";
+const SAMPLE_EN = "Namo Gange Namaskar. I'm Avani, your Organic Mitra. Welcome to Bharat Organic Expo. How may I address you?";
 
 /* What the settings are when the backend sends nothing for them. An older backend (not redeployed yet) answers with
    only part of the settings: the page fills in the rest from here instead of crashing, and says so. */
@@ -51,14 +51,14 @@ const BUILT_IN_VOICE: ChatbotSiteSettings["voice"] = {
 };
 const BUILT_IN_CALLS: ChatbotSiteSettings["calls"] = { maxCallMinutes: 20, dailyMinutes: 240, idleSeconds: 120, holdAfterSeconds: 30 };
 const BUILT_IN_CALLBACK: ChatbotSiteSettings["callback"] = { otp: true, idleMinutes: 10 };
-// Organic Mitra's Module 31 pilot figures (until the team saves its own)
+// Avani's Module 31 pilot figures (until the team saves its own)
 const BUILT_IN_BUDGET: ChatbotBudget = { monthlyInr: 30000, reserveInr: 6000, alertEmails: [] };
 const BUILT_IN_FAIR_USE: ChatbotFairUse = { repliesPerDay: 25, generalPerDay: 10 };
 // Off-topic: 5 allowed in a chat, then the next one pauses it for 30 minutes (the team's wish, 26 Nov 2026)
 const BUILT_IN_OFFTOPIC_BLOCK: ChatbotOffTopicBlock = { after: 5, minutes: 30 };
 const BUILT_IN_DEFAULTS: ChatbotSiteSettings["defaults"] = {
-  name: "Organic Mitra",
-  nameHi: "ऑर्गेनिक मित्र",
+  name: "Avani",
+  nameHi: "अवनी",
   holdMinutes: 3,
   voice: BUILT_IN_VOICE,
   endpointingMs: 600,
@@ -135,7 +135,7 @@ const REPLIES_PER_DAY = [10, 15, 20, 25, 30, 40, 50, 100, 0];
 const GENERAL_PER_DAY = [3, 5, 10, 15, 20, 30, 0];
 const perDay = (n: number, what: string) => (n === 0 ? "No daily limit" : `${n} ${what}`);
 const rupees = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
-// What the chatbot does at each level of the month's spend (Organic Mitra's Module 31)
+// What the chatbot does at each level of the month's spend (Avani's Module 31)
 const LEVELS: Record<BudgetLevel, { text: string; tone: string }> = {
   off: { text: "No monthly limit", tone: "bg-[#f1f5f9] text-[#475569]" },
   ok: { text: "Normal", tone: "bg-[#e8f5e9] text-[#23714a]" },
@@ -178,7 +178,7 @@ function ChatWindowPreview({ background, name, nameHi, avatar }: { background: C
             <Image src={avatar || DEFAULT_AVATAR} alt="" width={60} height={60} unoptimized={!!avatar} className="h-full w-full object-cover" />
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-[11px] font-bold leading-tight">{name || "Organic Mitra"}</span>
+            <span className="block truncate text-[11px] font-bold leading-tight">{name || "Avani"}</span>
             <span className="block truncate text-[7.5px] font-semibold text-[#fcd98a]">On call · listening</span>
           </span>
         </div>
@@ -199,7 +199,7 @@ function ChatWindowPreview({ background, name, nameHi, avatar }: { background: C
         <div className="relative space-y-[6px] px-[9px] pt-[6px]">
           <p className="text-center text-[7.5px] font-semibold tracking-[0.06em] text-[#8a4b16]/80">🌿 For a Healthier People, A Greener Planet 🌿</p>
           <p className="max-w-[85%] rounded-[10px] rounded-tl-[3px] border border-[#d5e6cc] bg-white px-[7px] py-[5px] text-[7.5px] leading-[1.45] text-[#1e3326] shadow-[0_2px_6px_-3px_rgba(20,60,35,0.25)]">
-            नमो गंगे नमस्कार। मैं {nameHi || "ऑर्गेनिक मित्र"}, आपकी ऑर्गेनिक मित्र। मैं आपको किस नाम से संबोधित करूँ?
+            नमो गंगे नमस्कार। मैं {nameHi || "अवनी"}, आपकी ऑर्गेनिक मित्र। मैं आपको किस नाम से संबोधित करूँ?
           </p>
           <p className="ml-auto max-w-[70%] rounded-[10px] rounded-tr-[3px] bg-[linear-gradient(135deg,#1f6b3a,#166b40)] px-[7px] py-[5px] text-[7.5px] leading-[1.45] text-white">मेरा नाम राहुल है।</p>
         </div>
@@ -339,7 +339,7 @@ export default function ChatbotSettingsPage() {
                       </button>
                       {form.avatar && !uploading && (
                         <button type="button" onClick={() => set("avatar", "")} className="text-[8px] font-medium text-[#64748b] hover:text-[#dc2626] hover:underline">
-                          Use the default Organic Mitra picture
+                          Use the default Avani picture
                         </button>
                       )}
                       <p className={mutedText}>PNG, JPG or WebP · a square picture looks best</p>
@@ -547,7 +547,7 @@ export default function ChatbotSettingsPage() {
                   </select>
                   <p className={`mt-[4px] ${mutedText}`}>
                     Questions like who the PM or CM is, a recipe, maths or cricket get a brief answer this many times in a chat, with a gentle question
-                    about our services (Organic Mitra&apos;s Module 31). After that the chatbot doesn&apos;t answer them: it says it is Bharat Organic Expo&apos;s
+                    about our services (Avani&apos;s Module 31). After that the chatbot doesn&apos;t answer them: it says it is Bharat Organic Expo&apos;s
                     assistant and that the chat may be paused if they go on — in the typed chat and the voice chat. Questions about the expo and its
                     subjects (organic farming and products, stalls, registration, buyers…) are never limited. Requests for code and questions about the
                     chatbot&apos;s own system (its AI, keys, code) are never answered — they get a fixed line — and count here too.
@@ -602,7 +602,7 @@ export default function ChatbotSettingsPage() {
                 </div>
               </Section>
 
-              {/* BUDGET & FAIR USE (Organic Mitra's Module 31) */}
+              {/* BUDGET & FAIR USE (Avani's Module 31) */}
               <Section icon={IndianRupee} iconBg="bg-[#15803d]" title="Budget & Fair Use" sub="Monthly AI cost limit and each visitor's daily allowance">
                 {saved.budgetStatus && (
                   <div className="rounded-[7px] border border-[#e2e8e4] bg-[#fafafa] p-[10px]">

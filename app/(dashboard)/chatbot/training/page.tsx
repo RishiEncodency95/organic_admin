@@ -77,7 +77,7 @@ const askFirst = async (o: { title: string; text: string; confirm: string; dange
     })
   ).isConfirmed;
 
-/* Chatbot → AI Training. Everything Organic Mitra works with, n8n style: the workflow at the top (drag the nodes, drag the
+/* Chatbot → AI Training. Everything Avani works with, n8n style: the workflow at the top (drag the nodes, drag the
    empty space to move around, Ctrl + scroll to zoom) and, below, the settings of the node you click: its greeting, what
    it already knows and what you teach it, its instructions, the contact details it gives, its ending message, the
    website pages it has read and its model. Changes work from the next message on. */
@@ -252,7 +252,7 @@ export default function AiTrainingPage() {
             <div>
               <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#15633a]">AI Training</h1>
               <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
-                Everything Organic Mitra says and knows · click a node to change it · it uses changes from the next message
+                Everything Avani says and knows · click a node to change it · it uses changes from the next message
               </p>
             </div>
           </div>
@@ -466,7 +466,7 @@ const fitZoom = (layout: Record<NodeId, Point>, width: number) => {
 
 /* The logos and icons of what each step uses */
 function DhLogo({ size }: { size: number }) {
-  // Organic Mitra's face (Pandit Ji, as on the website)
+  // Avani's face (Pandit Ji, as on the website)
   return <span aria-hidden="true" className="block overflow-hidden rounded-full" style={{ width: size * 1.1, height: size * 1.1, backgroundImage: "url(/organic-mitra-avatar.png)", backgroundSize: "cover", backgroundPosition: "55% 9%", backgroundRepeat: "no-repeat" }} />;
 }
 
@@ -511,7 +511,7 @@ function WorkflowCanvas({
   const nodes: Record<NodeId, { icon: ReactNode; title: string; detail: string; open?: Panel }> = {
     trigger: { icon: <PiChatCircleDotsFill size={40} color="#ff8a3d" />, title: "Chat message received", detail: "website chat, typed or spoken" },
     greeting: { icon: <PiHandWavingFill size={38} color="#fbbf24" />, title: "Greeting", detail: settings ? `“${short(settings.greeting.en.chat, 30)}”` : "welcome message", open: "greeting" },
-    agent: { icon: <RiRobot2Line size={38} color="#f1f1f3" />, title: "Organic Mitra · AI Agent", detail: "Tools Agent · understands, searches what it knows and replies", open: "instructions" },
+    agent: { icon: <RiRobot2Line size={38} color="#f1f1f3" />, title: "Avani · AI Agent", detail: "Tools Agent · understands, searches what it knows and replies", open: "instructions" },
     decide: { icon: <TbArrowsSplit2 size={38} color="#34d399" />, title: "Wants a call back?", detail: "or immediate help" },
     lead: { icon: <PiUserCirclePlusFill size={40} color="#2dd4bf" />, title: "Lead to the team", detail: "saved in Contact Us" },
     reply: { icon: <PiPaperPlaneTiltFill size={36} color="#60a5fa" />, title: "Reply to visitor", detail: "text or voice, in their language" },
@@ -904,7 +904,7 @@ function WorkflowCanvas({
       {/* Top: the workflow's name, like n8n */}
       <div className="pointer-events-none absolute left-[12px] top-[10px] flex items-center gap-[7px] rounded-[9px] bg-[#1f1f22]/90 px-[10px] py-[5px] ring-1 ring-white/10">
         <BrainCircuit className="h-[13px] w-[13px] text-[#2f8a4c]" />
-        <span className="text-[10px] font-bold text-white">Organic Mitra · Website chat</span>
+        <span className="text-[10px] font-bold text-white">Avani · Website chat</span>
         <span className="flex items-center gap-[4px] rounded-full bg-[#22c55e]/15 px-[7px] py-[1px] text-[8px] font-bold text-[#4ade80]">
           <span className={`h-[5px] w-[5px] rounded-full bg-[#4ade80] ${flow.active || flow.thinking ? "animate-ping" : ""}`} /> {flow.active || flow.thinking ? "Running" : "Active"}
         </span>
@@ -956,7 +956,7 @@ function CanvasButton({ label, onClick, children }: { label: string; onClick: ()
 const GREETING_FIELDS: { key: keyof GreetingLines; label: string; hint: string; rows: number }[] = [
   { key: "title", label: "Title", hint: "bold line above the welcome in the chat window", rows: 1 },
   { key: "chat", label: "Chat welcome", hint: "shown when someone opens the typed chat", rows: 2 },
-  { key: "call", label: "Spoken welcome", hint: "the welcome as Organic Mitra says it aloud, when voice replies are on", rows: 2 },
+  { key: "call", label: "Spoken welcome", hint: "the welcome as Avani says it aloud, when voice replies are on", rows: 2 },
   { key: "again", label: "Welcome back (chat)", hint: "for a visitor whose name we know; {name} becomes their name", rows: 2 },
   { key: "callAgain", label: "Welcome back (spoken)", hint: "the same, said aloud; {name} becomes their name", rows: 2 },
 ];
@@ -971,7 +971,7 @@ function GreetingPanel({ settings, run }: { settings: ChatbotSettings; run: Run 
 
   return (
     <div className="grid gap-[14px] lg:grid-cols-[1fr_minmax(0,360px)]">
-      <Card icon={<PartyPopper className="h-[14px] w-[14px]" />} title="Greeting" hint="What Organic Mitra says first. The chat writes Hindi in Roman letters (Hinglish), the way people type it.">
+      <Card icon={<PartyPopper className="h-[14px] w-[14px]" />} title="Greeting" hint="What Avani says first. The chat writes Hindi in Roman letters (Hinglish), the way people type it.">
         <SavedBadge saved={settings.saved.greeting} settings={settings} />
         <div>
           <LangSwitch lang={lang} onChange={setLang} />
@@ -994,7 +994,7 @@ function GreetingPanel({ settings, run }: { settings: ChatbotSettings; run: Run 
           onReset={
             settings.saved.greeting
               ? async () => {
-                if (!(await askFirst({ title: "Go back to the built-in greeting?", text: "The greeting saved here (English and Hindi) is replaced by Organic Mitra's built-in one.", confirm: "Reset" }))) return;
+                if (!(await askFirst({ title: "Go back to the built-in greeting?", text: "The greeting saved here (English and Hindi) is replaced by Avani's built-in one.", confirm: "Reset" }))) return;
                 setBusy(true);
                 await run(() => chatTrainingApi.saveSettings({ greeting: null }), "Greeting reset");
                 setLines(settings.defaults.greeting);
@@ -1018,7 +1018,7 @@ function EndingPanel({ settings, run }: { settings: ChatbotSettings; run: Run })
 
   return (
     <div className="grid gap-[14px] lg:grid-cols-[1fr_minmax(0,360px)]">
-      <Card icon={<LogOut className="h-[14px] w-[14px]" />} title="Ending message" hint="Said when the visitor is done (“thanks, that's all”), in the chat and on calls; {name} becomes their name. In other languages Organic Mitra says the same in that language.">
+      <Card icon={<LogOut className="h-[14px] w-[14px]" />} title="Ending message" hint="Said when the visitor is done (“thanks, that's all”), in the chat and on calls; {name} becomes their name. In other languages Avani says the same in that language.">
         <SavedBadge saved={settings.saved.ending} settings={settings} />
         <div className="flex flex-col gap-[10px]">
           <Field label="English" hint="">
@@ -1039,7 +1039,7 @@ function EndingPanel({ settings, run }: { settings: ChatbotSettings; run: Run })
           onReset={
             settings.saved.ending
               ? async () => {
-                if (!(await askFirst({ title: "Go back to the built-in ending message?", text: "The ending saved here (English and Hindi) is replaced by Organic Mitra's built-in one.", confirm: "Reset" }))) return;
+                if (!(await askFirst({ title: "Go back to the built-in ending message?", text: "The ending saved here (English and Hindi) is replaced by Avani's built-in one.", confirm: "Reset" }))) return;
                 setBusy(true);
                 await run(() => chatTrainingApi.saveSettings({ ending: null }), "Ending message reset");
                 setLines(settings.defaults.ending);
@@ -1088,7 +1088,7 @@ function WarningsEditor({ settings, run }: { settings: ChatbotSettings; run: Run
       <Card
         icon={<ShieldAlert className="h-[14px] w-[14px]" />}
         title="Warning messages"
-        hint="What Organic Mitra says when someone uses abusive words — in the chat, the website's filter, website calls and phone calls. Only the words change here: counting the warnings, blocking the chat and ending the call work as before. {name} becomes their name (left out when we don't know it). An empty line goes back to the built-in one."
+        hint="What Avani says when someone uses abusive words — in the chat, the website's filter, website calls and phone calls. Only the words change here: counting the warnings, blocking the chat and ending the call work as before. {name} becomes their name (left out when we don't know it). An empty line goes back to the built-in one."
       >
         <SavedBadge saved={settings.saved.warnings} settings={settings} />
         <div>
@@ -1112,7 +1112,7 @@ function WarningsEditor({ settings, run }: { settings: ChatbotSettings; run: Run
           onReset={
             settings.saved.warnings
               ? async () => {
-                if (!(await askFirst({ title: "Go back to the built-in warning messages?", text: "The warning lines saved here (English and Hindi) are replaced by Organic Mitra's built-in ones.", confirm: "Reset" }))) return;
+                if (!(await askFirst({ title: "Go back to the built-in warning messages?", text: "The warning lines saved here (English and Hindi) are replaced by Avani's built-in ones.", confirm: "Reset" }))) return;
                 setBusy(true);
                 await run(() => chatTrainingApi.saveSettings({ warnings: null }), "Warning messages reset");
                 setLines(settings.defaults.warnings);
@@ -1170,7 +1170,7 @@ function ContactPanel({ settings, run }: { settings: ChatbotSettings; run: Run }
     <Card
       icon={<Phone className="h-[14px] w-[14px]" />}
       title="Contact details"
-      hint="What Organic Mitra gives when someone asks how to reach us. The first phone and email are also in its “please call us” lines. Filled in from the website's Contact page until you save your own."
+      hint="What Avani gives when someone asks how to reach us. The first phone and email are also in its “please call us” lines. Filled in from the website's Contact page until you save your own."
     >
       <SavedBadge saved={settings.saved.contact} settings={settings} unsavedText="From the website's Contact page (not saved here yet)" />
       <div className="grid gap-[12px] lg:grid-cols-2">
@@ -1263,7 +1263,7 @@ function KnowledgePanel({ items, know, run, onWebsite }: { items: TrainingItem[]
     <div className="flex flex-col gap-[16px]">
       {/* Already known */}
       <section>
-        <SectionTitle icon={<BookOpen className="h-[13px] w-[13px]" />} title="What Organic Mitra already knows" hint="Built in, and read from the website by itself. To change it, change the website, or add your own note below (yours come on top)." />
+        <SectionTitle icon={<BookOpen className="h-[13px] w-[13px]" />} title="What Avani already knows" hint="Built in, and read from the website by itself. To change it, change the website, or add your own note below (yours come on top)." />
         <div className="grid gap-[8px] xl:grid-cols-2">
           {basicsByPage(know.basics).map((b) => (
             <Expandable key={`${b.url}|${b.title}`} icon={<Sparkles className="h-[14px] w-[14px]" />} title={b.title} meta={b.url ? `from ${b.url}` : "always known"} text={b.text} />
@@ -1304,7 +1304,7 @@ function KnowledgePanel({ items, know, run, onWebsite }: { items: TrainingItem[]
 
       {/* Taught by you */}
       <section>
-        <SectionTitle icon={<NotebookPen className="h-[13px] w-[13px]" />} title="Taught by you" hint="Notes and files Organic Mitra answers from, on top of the website." />
+        <SectionTitle icon={<NotebookPen className="h-[13px] w-[13px]" />} title="Taught by you" hint="Notes and files Avani answers from, on top of the website." />
         <div className="grid gap-[14px] lg:grid-cols-2">
           <Card icon={<NotebookPen className="h-[14px] w-[14px]" />} title="Write a note" hint="Packages, rituals, cities served, policies, anything about Bharat Organic Expo.">
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title, e.g. Stall rates for 2027" maxLength={120} className={inputCls} />
@@ -1322,7 +1322,7 @@ function KnowledgePanel({ items, know, run, onWebsite }: { items: TrainingItem[]
             </button>
           </Card>
 
-          <Card icon={<FileUp className="h-[14px] w-[14px]" />} title="Upload a file" hint="PDF, Word (.docx), .txt, .md or .csv, up to 20 MB. Its text is read once and Organic Mitra answers from it.">
+          <Card icon={<FileUp className="h-[14px] w-[14px]" />} title="Upload a file" hint="PDF, Word (.docx), .txt, .md or .csv, up to 20 MB. Its text is read once and Avani answers from it.">
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
@@ -1368,7 +1368,7 @@ function KnowledgePanel({ items, know, run, onWebsite }: { items: TrainingItem[]
 
         <div className="mt-[10px]">
           {items.length === 0 ? (
-            <Empty icon={<NotebookPen className="h-[22px] w-[22px]" />} text="Nothing taught yet" hint="Write a note or upload a PDF: Organic Mitra starts using it straight away." />
+            <Empty icon={<NotebookPen className="h-[22px] w-[22px]" />} text="Nothing taught yet" hint="Write a note or upload a PDF: Avani starts using it straight away." />
           ) : (
             <div className="grid gap-[8px] xl:grid-cols-2">
               {items.map((item) => (
@@ -1415,7 +1415,7 @@ function InstructionsPanel({ items, data, know, run }: { items: TrainingItem[]; 
   const add = async () => {
     if (!content.trim()) return;
     setBusy(true);
-    const ok = await run(() => chatTrainingApi.add({ kind: "instruction", title, content }), "Instruction added: Organic Mitra follows it from the next message");
+    const ok = await run(() => chatTrainingApi.add({ kind: "instruction", title, content }), "Instruction added: Avani follows it from the next message");
     setBusy(false);
     if (ok) {
       setTitle("");
@@ -1426,7 +1426,7 @@ function InstructionsPanel({ items, data, know, run }: { items: TrainingItem[]; 
   return (
     <div className="flex flex-col gap-[16px]">
       <div className="grid gap-[14px] lg:grid-cols-[minmax(0,380px)_1fr]">
-        <Card icon={<ScrollText className="h-[14px] w-[14px]" />} title="Add an instruction" hint="How Organic Mitra should behave or what it should say. It follows these in every chat.">
+        <Card icon={<ScrollText className="h-[14px] w-[14px]" />} title="Add an instruction" hint="How Avani should behave or what it should say. It follows these in every chat.">
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title (optional), e.g. Condolences" maxLength={120} className={inputCls} />
           <textarea
             value={content}
@@ -1462,7 +1462,7 @@ function InstructionsPanel({ items, data, know, run }: { items: TrainingItem[]; 
             </div>
           </div>
           {items.length === 0 ? (
-            <Empty icon={<ScrollText className="h-[22px] w-[22px]" />} text="No instructions of yours yet" hint="Add how Organic Mitra should talk, what to offer, or what to avoid. Its built-in rules are below." />
+            <Empty icon={<ScrollText className="h-[22px] w-[22px]" />} text="No instructions of yours yet" hint="Add how Avani should talk, what to offer, or what to avoid. Its built-in rules are below." />
           ) : (
             <div className="flex flex-col gap-[8px]">
               {items.map((item) => (
@@ -1474,7 +1474,7 @@ function InstructionsPanel({ items, data, know, run }: { items: TrainingItem[]; 
       </div>
 
       <section>
-        <SectionTitle icon={<BrainCircuit className="h-[13px] w-[13px]" />} title="Built-in rules (always on)" hint="How Organic Mitra is set up to behave. Read-only: your instructions above come on top of these." />
+        <SectionTitle icon={<BrainCircuit className="h-[13px] w-[13px]" />} title="Built-in rules (always on)" hint="How Avani is set up to behave. Read-only: your instructions above come on top of these." />
         <div className="grid gap-[8px] xl:grid-cols-2">
           {know.rules.map((r) => (
             <Expandable key={r.title} icon={<ScrollText className="h-[14px] w-[14px]" />} title={r.title} meta={`${r.text.length.toLocaleString()} characters`} text={r.text} />
@@ -1501,7 +1501,7 @@ function ItemCard({ item, run }: { item: TrainingItem; run: Run }) {
   };
 
   const remove = async () => {
-    if (!(await askFirst({ title: `Delete "${item.title || "this item"}"?`, text: "Organic Mitra will forget it.", confirm: "Delete", danger: true }))) return;
+    if (!(await askFirst({ title: `Delete "${item.title || "this item"}"?`, text: "Avani will forget it.", confirm: "Delete", danger: true }))) return;
     void run(() => chatTrainingApi.remove(item._id), "Deleted");
   };
 
@@ -1535,7 +1535,7 @@ function ItemCard({ item, run }: { item: TrainingItem; run: Run }) {
           )}
           <p className="mt-[2px] text-[8px] text-[#94a3b8]">{meta.join(" · ")}</p>
         </div>
-        <Switch checked={item.enabled} disabled={busy} onChange={(on) => void save({ enabled: on }, on ? "Turned on" : "Turned off: Organic Mitra ignores it")} />
+        <Switch checked={item.enabled} disabled={busy} onChange={(on) => void save({ enabled: on }, on ? "Turned on" : "Turned off: Avani ignores it")} />
       </div>
 
       {editing ? (
@@ -1601,7 +1601,7 @@ function WebsitePanel({ data, know, run }: { data: TrainingOverview; know: Knowl
 
   return (
     <div className="flex flex-col gap-[14px]">
-      <Card icon={<Globe className="h-[14px] w-[14px]" />} title="Website knowledge" hint="Organic Mitra knows Bharat Organic Expo's services, packages, offices and contact details, plus the sources published in the Chatbot Manager (AI Knowledge).">
+      <Card icon={<Globe className="h-[14px] w-[14px]" />} title="Website knowledge" hint="Avani knows Bharat Organic Expo's services, packages, offices and contact details, plus the sources published in the Chatbot Manager (AI Knowledge).">
         <div className="grid gap-[8px] sm:grid-cols-4">
           <Stat label="Sources" value={know.pages.length.toLocaleString()} />
           <Stat label="Published sources" value={data.counts.website.toLocaleString()} />
@@ -1622,13 +1622,13 @@ function WebsitePanel({ data, know, run }: { data: TrainingOverview; know: Knowl
             {busy ? <Loader2 className="h-[13px] w-[13px] animate-spin" /> : <RefreshCw className="h-[13px] w-[13px]" />}
             {busy ? "Refreshing…" : "Refresh knowledge now"}
           </button>
-          <p className="text-[9px] text-[#64748b]">Added notes or files before the OpenAI key was set? Refresh so Organic Mitra can search them. To change a source, use Chatbot Manager → AI Knowledge.</p>
+          <p className="text-[9px] text-[#64748b]">Added notes or files before the OpenAI key was set? Refresh so Avani can search them. To change a source, use Chatbot Manager → AI Knowledge.</p>
         </div>
       </Card>
 
       <section>
         <div className="mb-[8px] flex flex-wrap items-center justify-between gap-[8px]">
-          <SectionTitle icon={<Globe className="h-[13px] w-[13px]" />} title={`Sources Organic Mitra answers from (${pages.length})`} hint="Click a source to see its text." />
+          <SectionTitle icon={<Globe className="h-[13px] w-[13px]" />} title={`Sources Avani answers from (${pages.length})`} hint="Click a source to see its text." />
           <div className="relative w-full max-w-[280px]">
             <Search className="pointer-events-none absolute left-[10px] top-1/2 h-[12px] w-[12px] -translate-y-1/2 text-[#94a3b8]" />
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search pages or text" className={`${inputCls} pl-[28px]`} />
@@ -1653,14 +1653,14 @@ function WebsitePanel({ data, know, run }: { data: TrainingOverview; know: Knowl
 
 function ModelPanel({ data }: { data: TrainingOverview }) {
   return (
-    <Card icon={<Cpu className="h-[14px] w-[14px]" />} title="Chat model" hint="The OpenAI models behind Organic Mitra. They are set on the server (.env), not here.">
+    <Card icon={<Cpu className="h-[14px] w-[14px]" />} title="Chat model" hint="The OpenAI models behind Avani. They are set on the server (.env), not here.">
       <div className="grid gap-[8px] sm:grid-cols-3">
         <Stat label="Typed chat" value={data.model} />
         <Stat label="Voice (read aloud)" value={data.voiceModel} />
         <Stat label="Status" value={data.aiReady ? "Connected" : "No OpenAI key"} />
       </div>
       <p className="mt-[10px] text-[9.5px] leading-[1.5] text-[#475569]">
-        Nothing here retrains the model itself. What you set on this page is given to Organic Mitra with every message, so a change works from the next message on, and can be turned off or deleted any time.
+        Nothing here retrains the model itself. What you set on this page is given to Avani with every message, so a change works from the next message on, and can be turned off or deleted any time.
       </p>
     </Card>
   );
@@ -1668,9 +1668,9 @@ function ModelPanel({ data }: { data: TrainingOverview }) {
 
 /* ───────────────────────── Test chat ───────────────────────── */
 
-/* Talk to Organic Mitra as a visitor would, typing or by voice, with everything on this page. The workflow lights up the
+/* Talk to Avani as a visitor would, typing or by voice, with everything on this page. The workflow lights up the
    steps it takes. Nothing is saved: no chat, no lead, no warning. Voice: the browser writes down what you say (Chrome or
-   Edge) and the reply is read out in Organic Mitra's own voice. */
+   Edge) and the reply is read out in Avani's own voice. */
 type TestMessage = { role: "user" | "assistant"; content: string; searched?: TrainingTestReply["searched"]; error?: boolean; note?: string };
 type FlowApi = { greeting: () => void; thinking: () => void; replied: (trace: string[]) => void; failed: () => void };
 
@@ -1709,7 +1709,7 @@ function TestChat({ settings, status, flowApi, onClose }: { settings: ChatbotSet
     setSpeaking(false);
   };
 
-  // Read out in Organic Mitra's voice
+  // Read out in Avani's voice
   const speak = async (text: string) => {
     stopAudio();
     const id = speechRef.current;
@@ -1841,7 +1841,7 @@ function TestChat({ settings, status, flowApi, onClose }: { settings: ChatbotSet
   const headerStatus = listening ? "Listening… tap the mic to send" : transcribing ? "Writing down what you said…" : speaking ? "Speaking…" : status || (busy ? "Thinking…" : "Ready");
 
   return (
-    // Same look as Organic Mitra on the website: deep maroon header with a gold wave, cream body over the ghat artwork
+    // Same look as Avani on the website: deep maroon header with a gold wave, cream body over the ghat artwork
     <aside className="fixed bottom-0 right-0 top-0 z-[55] flex w-full max-w-[400px] flex-col border-l border-[#cfe3c6] bg-[#f5faf1] shadow-[-14px_0_34px_-12px_rgba(15,50,30,0.45)]">
       <header className="relative shrink-0 bg-[linear-gradient(135deg,#0f3a22_0%,#1f6b3a_55%,#1f6b3a_100%)] px-[14px] pb-[20px] pt-[14px] text-white">
         <TestLotus className="pointer-events-none absolute left-1/2 top-[3px] h-[12px] w-[22px] -translate-x-1/2 text-[#e8b85a]" />
@@ -1849,13 +1849,13 @@ function TestChat({ settings, status, flowApi, onClose }: { settings: ChatbotSet
           <span className="relative shrink-0">
             <span className={`grid h-[42px] w-[42px] place-items-center overflow-hidden rounded-full bg-[#eef7e8] ring-[3px] ring-[#e8b85a] ${speaking ? "animate-pulse" : ""}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/organic-mitra-avatar.png" alt="Organic Mitra" className="h-full w-full object-cover" />
+              <img src="/organic-mitra-avatar.png" alt="Avani" className="h-full w-full object-cover" />
             </span>
             <span className={`absolute -bottom-px -right-px h-[12px] w-[12px] rounded-full border-2 border-white ${busy || listening || speaking ? "animate-pulse bg-[#f6b04a]" : "bg-[#22c55e]"}`} />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-center gap-[6px]">
-              <p className="truncate text-[12.5px] font-bold">Test Organic Mitra</p>
+              <p className="truncate text-[12.5px] font-bold">Test Avani</p>
               <span className="inline-flex shrink-0 items-center gap-[3px] rounded-full border border-[#e8b85a]/60 bg-white/10 px-[7px] py-px text-[7.5px] font-semibold text-[#f6d58a]">
                 <Sparkles className="h-[9px] w-[9px]" /> AI Assistant
               </span>
@@ -2204,7 +2204,7 @@ function Switch({ checked, onChange, disabled }: { checked: boolean; onChange: (
       aria-checked={checked}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      title={checked ? "On: Organic Mitra uses this" : "Off: Organic Mitra ignores this"}
+      title={checked ? "On: Avani uses this" : "Off: Avani ignores this"}
       className={`relative h-[20px] w-[36px] shrink-0 rounded-full transition ${checked ? "bg-[#22c55e]" : "bg-[#cbd5e1]"} disabled:opacity-60`}
     >
       <span className={`absolute top-[2px] h-[16px] w-[16px] rounded-full bg-white shadow transition-all ${checked ? "left-[18px]" : "left-[2px]"}`} />

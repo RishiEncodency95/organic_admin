@@ -10,7 +10,7 @@ import { Toggle } from "@/components/calling/callingUi";
 import { SarvamSpeakerPicker } from "@/components/chatbot/SarvamSpeakerPicker";
 
 /*
- * AI Chatbot → Voice Studio (27 Nov 2026): who speaks for Organic Mitra in voice calls and in which voice — ElevenLabs,
+ * AI Chatbot → Voice Studio (27 Nov 2026): who speaks for Avani in voice calls and in which voice — ElevenLabs,
  * Cartesia, or Sarvam (the backup) — with each one's key and credits, a switch for the one that speaks (only one at a
  * time: switching one on switches the others off; off leaves Sarvam), each service's voice and how it speaks, and "Hear
  * this voice" before saving. Before, the voice was a part of Chatbot Settings.
@@ -42,7 +42,7 @@ const BUILT_IN: ChatbotVoice = {
   cartesiaVolume: 1,
   cartesiaEmotion: "",
 };
-// Cartesia's emotions that suit Organic Mitra ("" = the voice reads the feeling from the words itself)
+// Cartesia's emotions that suit Avani ("" = the voice reads the feeling from the words itself)
 const CARTESIA_EMOTIONS: { value: string; label: string }[] = [
   { value: "", label: "Its own — read from the words" },
   { value: "calm", label: "Calm" },
@@ -51,8 +51,8 @@ const CARTESIA_EMOTIONS: { value: string; label: string }[] = [
   { value: "happy", label: "Happy" },
   { value: "sad", label: "Sad (soft)" },
 ];
-const SAMPLE_HI = "नमो गंगे नमस्कार। मैं ऑर्गेनिक मित्र हूँ। भारत ऑर्गेनिक एक्सपो की ओर से आपका स्वागत करती हूँ। आपको किस नाम से बुलाऊँ?";
-const SAMPLE_EN = "Namo Gange Namaskar. I'm Organic Mitra. I welcome you on behalf of Bharat Organic Expo. What may I call you?";
+const SAMPLE_HI = "नमो गंगे नमस्कार। मैं अवनी हूँ। भारत ऑर्गेनिक एक्सपो की ओर से आपका स्वागत करती हूँ। आपको किस नाम से बुलाऊँ?";
+const SAMPLE_EN = "Namo Gange Namaskar. I'm Avani. I welcome you on behalf of Bharat Organic Expo. What may I call you?";
 
 const field =
   "h-[34px] w-full rounded-[6px] border border-[#e2e8e4] bg-white px-[10px] text-[9px] font-medium text-[#1e293b] outline-none transition placeholder:text-[#94a3b8] focus:border-[#166b40]/40 focus:ring-2 focus:ring-[#166b40]/10 disabled:bg-[#f8fafc] disabled:text-[#94a3b8]";
@@ -262,7 +262,7 @@ export default function VoiceStudioPage() {
       if (on) setTab(id);
       const name = SERVICES.find((s) => s.id === voice.provider)?.name || voice.provider;
       const which = voice.provider === "cartesia" ? voice.cartesiaVoiceName : voice.provider === "elevenlabs" ? voice.elevenVoiceName : "";
-      setMessage({ tone: "ok", text: `Organic Mitra speaks with ${name}${which ? ` (${which})` : ""} now.` });
+      setMessage({ tone: "ok", text: `Avani speaks with ${name}${which ? ` (${which})` : ""} now.` });
     } catch (e) {
       setMessage({ tone: "error", text: e instanceof Error && e.message ? e.message : "Couldn't change the voice service." });
     } finally {
@@ -330,7 +330,7 @@ export default function VoiceStudioPage() {
   return (
     <div className={`${typography.pages} min-h-[calc(100vh-100px)] w-full bg-white text-[#0f172a]`}>
       <div className="w-full px-[16px] pt-[10px]">
-        <PageHeader icon={AudioLines} title="Voice Studio" sub="Who speaks for Organic Mitra in voice calls, in which voice and how — hear it before you save">
+        <PageHeader icon={AudioLines} title="Voice Studio" sub="Who speaks for Avani in voice calls, in which voice and how — hear it before you save">
           <Link href="/chatbot/keys" className={outlineBtn}>
             <KeyRound className="h-[12px] w-[12px]" /> Service Keys &amp; Credits
           </Link>
@@ -393,7 +393,7 @@ export default function VoiceStudioPage() {
                         checked={speaking}
                         disabled={!ready || switching !== null}
                         onChange={(on) => void switchTo(s.id, on)}
-                        label={switching === s.id ? "Changing…" : speaking ? "On — Organic Mitra speaks with it" : "Off"}
+                        label={switching === s.id ? "Changing…" : speaking ? "On — Avani speaks with it" : "Off"}
                         sub={speaking ? "Turn off to go back to Sarvam" : "Turning it on switches the others off"}
                       />
                     )}

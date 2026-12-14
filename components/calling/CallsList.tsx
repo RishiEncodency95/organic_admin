@@ -248,7 +248,7 @@ export default function CallsList({
             <Link href="/calling/inbound" className={`${badge} ${BADGE.green} hover:brightness-95`} title="Calls people made to our number — Inbound Calls">
               <PhoneIncoming className="h-[10px] w-[10px]" /> Incoming{t ? ` · ${t.inbound}` : ""}
             </Link>
-            <Link href="/calling/outbound" className={`${badge} ${BADGE.orange} hover:brightness-95`} title="Calls Organic Mitra made — Outbound Calls">
+            <Link href="/calling/outbound" className={`${badge} ${BADGE.orange} hover:brightness-95`} title="Calls Avani made — Outbound Calls">
               <PhoneOutgoing className="h-[10px] w-[10px]" /> Outgoing{t ? ` · ${t.outbound}` : ""}
             </Link>
           </div>
@@ -318,7 +318,7 @@ export default function CallsList({
               role="tooltip"
               className="pointer-events-none absolute left-1/2 top-full z-20 mt-[6px] hidden w-[190px] -translate-x-1/2 rounded-[8px] border border-[#e2e8f0] bg-white p-[9px] text-[8.5px] shadow-[0_10px_24px_rgba(15,23,42,0.14)] group-hover/voice:block group-focus/voice:block"
             >
-              <p className="mb-[4px] font-bold text-[#15633a]">Organic Mitra&apos;s voice · {period}</p>
+              <p className="mb-[4px] font-bold text-[#15633a]">Avani&apos;s voice · {period}</p>
               <p className="flex justify-between text-[#334155]">
                 <span>ElevenLabs</span>
                 <span className="font-semibold tabular-nums">{rupees(ai.elevenlabs)}</span>
@@ -331,7 +331,7 @@ export default function CallsList({
             </div>
           )}
         </div>
-        <KpiCard size="sm" title="OpenAI (replies)" value={ai ? rupees(ai.openai) : "—"} icon={Bot} tone="navy" footer="Organic Mitra's thinking, call reports" loading={waiting} />
+        <KpiCard size="sm" title="OpenAI (replies)" value={ai ? rupees(ai.openai) : "—"} icon={Bot} tone="navy" footer="Avani's thinking, call reports" loading={waiting} />
         <KpiCard
           size="sm"
           title={`Total cost · ${period}`}

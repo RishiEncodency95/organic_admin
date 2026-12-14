@@ -121,7 +121,7 @@ export default function ReviewQuestionModal({ item, onClose, onSave, onNeedsConf
                 <span className="grid h-[24px] w-[24px] place-items-center rounded-full bg-[#eaf6ee]">
                   <Image src={LOGO} alt="" width={40} height={40} className="h-[18px] w-[18px] object-contain" />
                 </span>
-                Organic Mitra replied
+                Avani replied
               </p>
               <p className="mt-[5px] rounded-[8px] bg-[#eef6f1] px-[14px] py-[6px] text-[12.2px] leading-snug text-[#0f172a]">{item.botReply}</p>
             </div>

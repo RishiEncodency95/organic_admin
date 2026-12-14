@@ -268,7 +268,7 @@ export default function ChatbotReportsPage() {
             Reports <LiveChip />
           </span>
         }
-        sub="Organic Mitra — enquiry outcomes, team response and visitor feedback"
+        sub="Avani — enquiry outcomes, team response and visitor feedback"
       >
         <FilterSelect icon={CalendarDays} value={range} options={DATE_RANGES} onChange={setRange} label="Date range" />
         <FilterSelect icon={UserRound} value={team} options={TEAMS} onChange={setTeam} label="Team" />
@@ -523,7 +523,7 @@ export default function ChatbotReportsPage() {
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 pb-[8px] pt-[10px]">
         <span className={`flex flex-wrap items-center gap-[12px] ${mutedText}`}>
           <span>
-            <span className="font-semibold text-[#183a28]">Source:</span> Organic Mitra conversations and the Inbox &amp; Leads follow-up
+            <span className="font-semibold text-[#183a28]">Source:</span> Avani conversations and the Inbox &amp; Leads follow-up
           </span>
           <span className="h-[14px] w-px bg-[#cbd5e1]" />
           <LiveChip />

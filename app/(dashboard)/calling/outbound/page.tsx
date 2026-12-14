@@ -18,7 +18,7 @@ export default function OutboundCallsPage() {
         icon={PhoneOutgoing}
         title="Outbound Calls"
         sub={(total, period) =>
-          `Calls Organic Mitra made to people — from Call now, the website (call me now, its forms), Bulk Calling or the API — ${total} call${total === 1 ? "" : "s"} ${period}`
+          `Calls Avani made to people — from Call now, the website (call me now, its forms), Bulk Calling or the API — ${total} call${total === 1 ? "" : "s"} ${period}`
         }
       />
     </Suspense>

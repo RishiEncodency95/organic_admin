@@ -390,7 +390,7 @@ export default function CallOverview({
             <Th>{inbound ? "Called On" : "Called From"}</Th>
             <Td className="font-semibold">{phone(lineOf(c))}</Td>
             <Th>Agent</Th>
-            <Td className="font-semibold">{c.agentName || "Organic Mitra"}</Td>
+            <Td className="font-semibold">{c.agentName || "Avani"}</Td>
           </tr>
           <tr>
             <Th>Talk Time</Th>
@@ -517,7 +517,7 @@ export default function CallOverview({
               <Th>AI Agent</Th>
               <Td className="font-semibold">
                 <span className="flex items-center gap-[6px]">
-                  <Bot className="h-[13px] w-[13px] text-[#15633a]" /> {c.agentName || "Organic Mitra"}
+                  <Bot className="h-[13px] w-[13px] text-[#15633a]" /> {c.agentName || "Avani"}
                 </span>
               </Td>
               <Th>Talked With the Agent</Th>
@@ -642,7 +642,7 @@ export default function CallOverview({
                   <div className={`max-w-[78%] rounded-[8px] px-[10px] py-[7px] ${ai ? "bg-[#ebf6ee]" : "bg-[#fdf6e3]"}`}>
                     <p className="text-[10px] font-medium leading-[1.5] text-[#183a28]">{line.text}</p>
                     <p className="mt-[3px] text-[8px] font-medium text-[#68758d]">
-                      {ai ? c.agentName || "Organic Mitra" : callerName(c)} · {time(line.at)}
+                      {ai ? c.agentName || "Avani" : callerName(c)} · {time(line.at)}
                     </p>
                   </div>
                 </div>

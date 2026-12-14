@@ -12,7 +12,7 @@ import { callingApi, type BulkCallsPage, type BulkOverview } from "@/lib/calling
 
 /*
  * AI Calling → Bulk Calling → Call Results (5 Dec 2026): every call from the calling lists — who, which list, what it came
- * to (booked, interested, a call back, follow-up, not interested, wrong number…), how long, what it cost, Organic Mitra's summary
+ * to (booked, interested, a call back, follow-up, not interested, wrong number…), how long, what it cost, Avani's summary
  * and the next step. A row opens the call: its conversation, details and recording.
  */
 function BulkCallsInner() {
@@ -53,7 +53,7 @@ function BulkCallsInner() {
 
   return (
     <div className="flex min-h-full w-full flex-col bg-white px-[16px] pt-[10px] pb-[16px] text-[#0f172a]">
-      <PageHeader icon={ClipboardList} title="Bulk Calling — Call Results" sub="Every bulk call: what it came to, how long, the cost, Organic Mitra's summary and its recording">
+      <PageHeader icon={ClipboardList} title="Bulk Calling — Call Results" sub="Every bulk call: what it came to, how long, the cost, Avani's summary and its recording">
         <select
           value={listId}
           onChange={(e) => {

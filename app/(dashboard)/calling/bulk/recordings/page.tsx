@@ -10,7 +10,7 @@ import { callingApi, type BulkCallsPage, type BulkOverview } from "@/lib/calling
 
 /*
  * AI Calling → Bulk Calling → Recordings (5 Dec 2026): the recordings of the bulk calls only — each with who it was,
- * the list, what the call came to and Organic Mitra's summary; play it here, or open the whole call.
+ * the list, what the call came to and Avani's summary; play it here, or open the whole call.
  */
 export default function BulkRecordingsPage() {
   const [listId, setListId] = useState("");
@@ -46,7 +46,7 @@ export default function BulkRecordingsPage() {
 
   return (
     <div className="flex min-h-full w-full flex-col bg-white px-[16px] pt-[10px] pb-[16px] text-[#0f172a]">
-      <PageHeader icon={Mic} title="Bulk Calling — Recordings" sub="Listen to the bulk calls: who it was, the list, what the call came to and Organic Mitra's summary">
+      <PageHeader icon={Mic} title="Bulk Calling — Recordings" sub="Listen to the bulk calls: who it was, the list, what the call came to and Avani's summary">
         <select
           value={listId}
           onChange={(e) => {

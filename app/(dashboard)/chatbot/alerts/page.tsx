@@ -153,15 +153,15 @@ export default function OffTopicAlertsPage() {
     const ask = {
       day: {
         title: "Block this visitor for 24 hours?",
-        text: `Everyone on IP ${c.ip} (an office Wi-Fi too) can't chat with Organic Mitra for 24 hours. It opens by itself, or make it active earlier here.`,
+        text: `Everyone on IP ${c.ip} (an office Wi-Fi too) can't chat with Avani for 24 hours. It opens by itself, or make it active earlier here.`,
         confirm: "Block 24 hours",
       },
       forever: {
         title: "Block this visitor permanently?",
-        text: `Everyone on IP ${c.ip} can't chat with Organic Mitra until the team makes it active again (here, or in Chat Visitors).`,
+        text: `Everyone on IP ${c.ip} can't chat with Avani until the team makes it active again (here, or in Chat Visitors).`,
         confirm: "Block permanently",
       },
-      active: { title: "Make this visitor active?", text: `Organic Mitra chats with ${c.ip} again, and its warnings start afresh.`, confirm: "Make active" },
+      active: { title: "Make this visitor active?", text: `Avani chats with ${c.ip} again, and its warnings start afresh.`, confirm: "Make active" },
     }[to];
     const answer = await Swal.fire({
       title: ask.title,
@@ -198,7 +198,7 @@ export default function OffTopicAlertsPage() {
           </h1>
           <p className="mt-0.5 max-w-[780px] text-[9px] font-medium text-[#6c7587]">
             A WhatsApp alert when a visitor keeps the chat off-topic — coding, questions about the chatbot&apos;s own system (its AI, keys, code), general questions,
-            flirting or abuse — with their last messages. Once per chat. Organic Mitra never answers code or system questions: they get fixed words and count as general
+            flirting or abuse — with their last messages. Once per chat. Avani never answers code or system questions: they get fixed words and count as general
             questions.
           </p>
         </div>

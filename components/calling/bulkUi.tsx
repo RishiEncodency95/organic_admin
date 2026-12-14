@@ -8,7 +8,7 @@ import { callingApi, type BulkDisposition, type BulkOverview } from "@/lib/calli
 
 /*
  * Bulk Calling's shared parts (5 Dec 2026): what a call came to, as a coloured badge; time left in words; and the card
- * for how many calls can go out at once without Organic Mitra slowing down, with an estimate of how long a list takes.
+ * for how many calls can go out at once without Avani slowing down, with an estimate of how long a list takes.
  */
 
 /** What a call came to: its colours (good news green, a call back / follow-up amber, a no red, not reached grey) */
@@ -115,7 +115,7 @@ export function BulkCapacityCard({ data }: { data?: BulkOverview | null }) {
 
   return (
     <div className={panel}>
-      <PanelHeader icon={Gauge} title="Calls at a time" sub="How many people Organic Mitra calls together, and how long a whole list takes" />
+      <PanelHeader icon={Gauge} title="Calls at a time" sub="How many people Avani calls together, and how long a whole list takes" />
       {!view ? (
         <p className={`flex items-center gap-2 p-[14px] ${mutedText}`}>
           <Loader2 className="h-[12px] w-[12px] animate-spin" /> Loading…
@@ -132,7 +132,7 @@ export function BulkCapacityCard({ data }: { data?: BulkOverview | null }) {
               until the list is done.
             </p>
             <p className="text-[9px] leading-[1.55] text-[#475569]">
-              Why {best}: on these calls Organic Mitra&apos;s voice comes from <b>{view.capacity.voice}</b>
+              Why {best}: on these calls Avani&apos;s voice comes from <b>{view.capacity.voice}</b>
               {view.capacity.voiceAtOnce ? (
                 <>
                   , and your plan lets it speak on only <b>{view.capacity.voiceAtOnce}</b> {view.capacity.voiceAtOnce === 1 ? "call" : "calls"} at the same
@@ -206,7 +206,7 @@ export function BulkCapacityCard({ data }: { data?: BulkOverview | null }) {
             <p className={`mt-[4px] ${mutedText}`}>
               within the list&apos;s calling hours. Those who don&apos;t pick up are tried again later (the list&apos;s retries), which adds to this.
             </p>
-            {atOnce > best && <p className="mt-[6px] text-[8.5px] font-semibold text-[#b45309]">More than {best} together: Organic Mitra may reply late on these calls.</p>}
+            {atOnce > best && <p className="mt-[6px] text-[8.5px] font-semibold text-[#b45309]">More than {best} together: Avani may reply late on these calls.</p>}
             <Link href="/calling/bulk/overview" className="mt-[8px] inline-block text-[8.5px] font-semibold text-[#2563eb] hover:underline">
               Open the Bulk Calling overview →
             </Link>

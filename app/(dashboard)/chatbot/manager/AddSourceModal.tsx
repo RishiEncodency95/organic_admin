@@ -261,7 +261,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                 Add Knowledge Source
               </h2>
               <div className="mt-[3px] flex items-center gap-[10px]">
-                <p className="text-[12.2px] text-[#475569]">{tab === "manual" ? "Write" : "Add"} information Organic Mitra can use to answer visitors.</p>
+                <p className="text-[12.2px] text-[#475569]">{tab === "manual" ? "Write" : "Add"} information Avani can use to answer visitors.</p>
                 <span className="inline-flex items-center gap-[6px] rounded-[6px] bg-[#eef1f4] px-[9px] py-[3px] text-[11.2px] text-[#334155]">
                   <Eye className="h-[14px] w-[14px]" /> Design preview
                 </span>
@@ -381,7 +381,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
               <p className="mt-[5px] text-[11.2px] text-[#475569]">To update this source later, upload a replacement file.</p>
               <div className="mt-[7px]">
                 <Expandable icon={Settings} title="Advanced options">
-                  Imported text is split into short passages so Organic Mitra can quote the right part.
+                  Imported text is split into short passages so Avani can quote the right part.
                 </Expandable>
               </div>
               {infoBar("Imported content stays in draft until reviewed and published.")}
@@ -505,7 +505,7 @@ export default function AddSourceModal({ kind, onClose, onImport }: Props) {
                     onChange={(e) => setText(e.target.value)}
                     rows={4}
                     maxLength={5000}
-                    placeholder="Write the information Organic Mitra should use…"
+                    placeholder="Write the information Avani should use…"
                     className={`${input} h-[96px] resize-y py-[5px] leading-snug ${border("text")}`}
                   />
                   {fieldError("text")}

@@ -535,7 +535,7 @@ export default function TeamStructurePage() {
               </p>
               <span className="mt-[8px] flex items-center gap-[5px] rounded-full border border-white/20 bg-white/5 px-[10px] py-[3px] text-[8.5px] font-semibold text-white/80">
                 <PhoneCall className="h-[11px] w-[11px] text-[#4ade80]" /> A
-                call Organic Mitra hands over
+                call Avani hands over
               </span>
               <Arrow />
 

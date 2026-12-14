@@ -7,9 +7,9 @@ import { callingApi } from "@/lib/callingApi";
 import { openPipelineCall, type Call } from "@/lib/saumyaCall";
 
 /*
- * Demo Bot → "Try it here": Organic Mitra without opening the website. The chat goes to the same chat API the website uses
+ * Demo Bot → "Try it here": Avani without opening the website. The chat goes to the same chat API the website uses
  * (POST /chat/start, /chat, and the voice call's /chat/call with its WebSocket), as a visitor named "Demo Test", so
- * every step is a real one and the flow beside it lights up. The phone test has Organic Mitra call a number from the Plivo line.
+ * every step is a real one and the flow beside it lights up. The phone test has Avani call a number from the Plivo line.
  */
 
 const DEMO_NAME = "Demo Test";
@@ -109,7 +109,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
       }
       if ((res.headers.get("content-type") || "").includes("application/json")) {
         const body = await res.json().catch(() => null);
-        show(body?.data?.agent ? "The team has taken this chat over (Chat Visitors), so Organic Mitra doesn't reply." : "An unexpected reply came.");
+        show(body?.data?.agent ? "The team has taken this chat over (Chat Visitors), so Avani doesn't reply." : "An unexpected reply came.");
         return;
       }
       // Her reply as she writes it (server-sent events: { delta } … )
@@ -163,7 +163,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
     if (note) add("note", note);
   };
 
-  // What Organic Mitra asks for in the call (the knowledge search, a call back…): run on the server, the answer goes back to her
+  // What Avani asks for in the call (the knowledge search, a call back…): run on the server, the answer goes back to her
   const runTools = async (requested: ToolCall[]) => {
     let again = false;
     for (const tool of requested) {
@@ -172,7 +172,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
         callRef.current?.send({ type: "conversation.item.create", item: { type: "function_call_output", call_id: tool.call_id, output: JSON.stringify(output) } });
       if (tool.name === "continue_typing") {
         answer({ ok: true });
-        endCall("Organic Mitra moved to typing — type below.");
+        endCall("Avani moved to typing — type below.");
         return;
       }
       if (tool.name === "end_conversation") {
@@ -194,10 +194,10 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
         const res = await post("/chat/call/tool", { sessionId: sessionRef.current, name: tool.name, args });
         output = (await res.json())?.data?.output ?? output;
       } catch {
-        // Organic Mitra carries on without it
+        // Avani carries on without it
       }
       answer(output);
-      add("note", `Organic Mitra used: ${tool.name}`);
+      add("note", `Avani used: ${tool.name}`);
       again = true;
     }
     if (again) callRef.current?.send({ type: "response.create" });
@@ -223,7 +223,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
       case "output_audio_buffer.cleared":
         setSpeaking(false);
         callRef.current?.setAssistantTalking(false);
-        if (endAfterRef.current && event.type === "output_audio_buffer.stopped") endCall("Organic Mitra ended the call.");
+        if (endAfterRef.current && event.type === "output_audio_buffer.stopped") endCall("Avani ended the call.");
         break;
       case "response.done": {
         const requested = (event.response?.output || []).filter((item) => item.type === "function_call");
@@ -286,7 +286,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-[#e2e8f0] px-[12px] py-[8px]">
         <div>
-          <p className="text-[10.5px] font-bold text-[#15633a]">Try it here — talk to Organic Mitra</p>
+          <p className="text-[10.5px] font-bold text-[#15633a]">Try it here — talk to Avani</p>
           <p className="text-[8.5px] text-[#64748b]">Type, or press Talk and speak. Saved in Chat Visitors as “{DEMO_NAME}”.</p>
         </div>
         <button type="button" onClick={restart} title="New chat" className="grid h-[26px] w-[26px] place-items-center rounded-[6px] border border-[#e2e8f0] text-[#475569] hover:bg-[#f8fafc]">
@@ -328,7 +328,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
             <Mic className="relative h-[14px] w-[14px] text-[#15803d]" />
           </span>
           <p className="flex-1 text-[9.5px] font-semibold text-[#15633a]">
-            {callState === "connecting" ? "Connecting the call…" : speaking ? "Organic Mitra is speaking…" : "On call — speak now"}
+            {callState === "connecting" ? "Connecting the call…" : speaking ? "Avani is speaking…" : "On call — speak now"}
           </p>
           <button
             type="button"
@@ -344,7 +344,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
             type="button"
             onClick={startCall}
             disabled={busy}
-            title="Talk to Organic Mitra (voice call)"
+            title="Talk to Avani (voice call)"
             className="inline-flex h-[30px] shrink-0 items-center gap-[4px] rounded-[7px] bg-[#2f8a4c] px-[9px] text-[9.5px] font-semibold text-white disabled:opacity-50"
           >
             <Mic className="h-[12px] w-[12px]" /> Talk
@@ -370,7 +370,7 @@ export function ChatTry({ onActivity }: { onActivity: () => void }) {
   );
 }
 
-/* ── The calling agent: Organic Mitra calls a phone from the Plivo line ── */
+/* ── The calling agent: Avani calls a phone from the Plivo line ── */
 
 export function PhoneTry({ onActivity }: { onActivity: () => void }) {
   const [phone, setPhone] = useState("");
@@ -389,7 +389,7 @@ export function PhoneTry({ onActivity }: { onActivity: () => void }) {
     setStatus({ ok: true, text: "Calling…" });
     try {
       await callingApi.call({ to, testAs: "inbound" });
-      setStatus({ ok: true, text: `Organic Mitra is calling …${to.slice(-4)}. Pick up and talk — the flow lights up as you speak.` });
+      setStatus({ ok: true, text: `Avani is calling …${to.slice(-4)}. Pick up and talk — the flow lights up as you speak.` });
     } catch (error) {
       setStatus({ ok: false, text: (error as Error).message || "The call couldn't be placed." });
     } finally {
@@ -401,7 +401,7 @@ export function PhoneTry({ onActivity }: { onActivity: () => void }) {
     <div className="flex h-full flex-col">
       <div className="border-b border-[#e2e8f0] px-[12px] py-[8px]">
         <p className="text-[10.5px] font-bold text-[#15633a]">Try it here — a real phone call</p>
-        <p className="text-[8.5px] text-[#64748b]">Organic Mitra calls this number from the Plivo line, as the helpline agent.</p>
+        <p className="text-[8.5px] text-[#64748b]">Avani calls this number from the Plivo line, as the helpline agent.</p>
       </div>
       <form onSubmit={call} className="space-y-[8px] px-[12px] py-[12px]">
         <label className="block text-[9px] font-semibold text-[#475569]">Mobile number</label>

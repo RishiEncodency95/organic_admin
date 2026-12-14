@@ -65,11 +65,11 @@ const TEMPLATES: { label: string; agent: Partial<VoiceAgentInput> }[] = [
   {
     label: "Helpline (incoming calls)",
     agent: {
-      name: "Organic Mitra — Helpline",
+      name: "Avani — Helpline",
       description: "Answers calls to the Bharat Organic Expo helpline",
       direction: "inbound",
-      greeting: "नमो गंगे नमस्कार। मैं ऑर्गेनिक मित्र हूँ, भारत ऑर्गेनिक एक्सपो की सहायक। आपको किस नाम से बुलाऊँ?",
-      greetingAgain: "नमो गंगे नमस्कार {name} जी, मैं ऑर्गेनिक मित्र, भारत ऑर्गेनिक एक्सपो से। बताइए, आज मैं आपकी क्या सहायता कर सकती हूँ?",
+      greeting: "नमो गंगे नमस्कार। मैं अवनी हूँ, भारत ऑर्गेनिक एक्सपो की सहायक। आपको किस नाम से बुलाऊँ?",
+      greetingAgain: "नमो गंगे नमस्कार {name} जी, मैं अवनी, भारत ऑर्गेनिक एक्सपो से। बताइए, आज मैं आपकी क्या सहायता कर सकती हूँ?",
       instructions:
         "You answer the Bharat Organic Expo helpline. Find out who they are for the expo (visitor, exhibitor, buyer, sponsor) and what they need (dates and venue, free visitor registration, a stall and its rate, a buyer pass, MSME support), answer from the knowledge, and when they want to go ahead or talk to the team, connect them or take a call back request.",
     },
@@ -77,10 +77,10 @@ const TEMPLATES: { label: string; agent: Partial<VoiceAgentInput> }[] = [
   {
     label: "Website form follow-up (outgoing calls)",
     agent: {
-      name: "Organic Mitra — Form follow-up",
+      name: "Avani — Form follow-up",
       description: "Calls people who filled a form on the website",
       direction: "outbound",
-      outboundGreeting: "नमो गंगे नमस्कार {name} जी, मैं ऑर्गेनिक मित्र, भारत ऑर्गेनिक एक्सपो से बात कर रही हूँ। {purpose} क्या अभी दो मिनट बात हो सकती है?",
+      outboundGreeting: "नमो गंगे नमस्कार {name} जी, मैं अवनी, भारत ऑर्गेनिक एक्सपो से बात कर रही हूँ। {purpose} क्या अभी दो मिनट बात हो सकती है?",
       instructions:
         "You call people who filled a form on the Bharat Organic Expo website. First ask if it is a good time; if not, ask when to call back and end politely. If yes, say in one line what they asked about, answer their questions from the knowledge, and offer a call back from the team to book a stall or go ahead. Never push.",
     },
@@ -88,10 +88,10 @@ const TEMPLATES: { label: string; agent: Partial<VoiceAgentInput> }[] = [
   {
     label: "Exhibitor outreach (outgoing calls)",
     agent: {
-      name: "Organic Mitra — Exhibitor outreach",
+      name: "Avani — Exhibitor outreach",
       description: "Invites organic brands, farmers' groups and startups to exhibit",
       direction: "outbound",
-      outboundGreeting: "नमो गंगे नमस्कार {name} जी, मैं ऑर्गेनिक मित्र, भारत ऑर्गेनिक एक्सपो से। 19 से 21 फ़रवरी 2027 को भारत मंडपम, नई दिल्ली में होने वाले एक्सपो के बारे में एक छोटी जानकारी देनी थी — क्या अभी दो मिनट बात हो सकती है?",
+      outboundGreeting: "नमो गंगे नमस्कार {name} जी, मैं अवनी, भारत ऑर्गेनिक एक्सपो से। 19 से 21 फ़रवरी 2027 को भारत मंडपम, नई दिल्ली में होने वाले एक्सपो के बारे में एक छोटी जानकारी देनी थी — क्या अभी दो मिनट बात हो सकती है?",
       instructions:
         "You call organic brands, farmer producer groups and startups to invite them to exhibit at Bharat Organic Expo 2027. Explain briefly who visits and why exhibit (from the knowledge), the stall options and MSME support, answer questions, and if they are interested take a call back request so the sales team can share rates and book. Never push.",
     },
@@ -362,7 +362,7 @@ export default function VoiceAgentPage() {
       <PageHeader
         icon={Bot}
         title={isNew ? "Create agent" : form.name || "Agent"}
-        sub={isNew ? "Organic Mitra with her own greeting, instructions, knowledge and voice for these calls · click a node to change it" : `${AGENT_DIRECTIONS[form.direction]}${agent?.isDefault ? " · default agent" : ""} · click a node to change it`}
+        sub={isNew ? "Avani with her own greeting, instructions, knowledge and voice for these calls · click a node to change it" : `${AGENT_DIRECTIONS[form.direction]}${agent?.isDefault ? " · default agent" : ""} · click a node to change it`}
       >
         <Link href="/calling/agents" className={outlineBtn}>
           <ArrowLeft className="h-[12px] w-[12px]" /> All agents
@@ -448,7 +448,7 @@ export default function VoiceAgentPage() {
             </PanelHeader>
             <div className="grid gap-[10px] p-[12px] md:grid-cols-2">
               <FormField label="Name" required>
-                <input value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="Organic Mitra — Helpline" className={inputCls} />
+                <input value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="Avani — Helpline" className={inputCls} />
               </FormField>
               <FormField label="Description" hint="For the team; the caller never hears it">
                 <input value={form.description} onChange={(e) => set("description", e.target.value)} placeholder="Answers calls to the helpline" className={inputCls} />
@@ -490,9 +490,9 @@ export default function VoiceAgentPage() {
             <div className="space-y-[10px] p-[12px]">
               {handlesIn && (
                 <>
-                  <FormField label="When someone calls" hint="Empty: Organic Mitra's own call greeting (AI Training → Greeting). Ask for their name here: she needs it first.">
+                  <FormField label="When someone calls" hint="Empty: Avani's own call greeting (AI Training → Greeting). Ask for their name here: she needs it first.">
                     <div className="flex items-start gap-[6px]">
-                      <textarea value={form.greeting} onChange={(e) => set("greeting", e.target.value)} rows={2} placeholder="नमो गंगे नमस्कार, मैं ऑर्गेनिक मित्र, आपकी ऑर्गेनिक मित्र…" className={textareaCls} />
+                      <textarea value={form.greeting} onChange={(e) => set("greeting", e.target.value)} rows={2} placeholder="नमो गंगे नमस्कार, मैं अवनी, आपकी ऑर्गेनिक मित्र…" className={textareaCls} />
                       <button type="button" onClick={() => void speak(form.greeting)} disabled={!form.greeting} className={outlineBtn} title="Hear it">
                         <Volume2 className="h-[12px] w-[12px]" />
                       </button>
@@ -518,7 +518,7 @@ export default function VoiceAgentPage() {
                       value={form.outboundGreeting}
                       onChange={(e) => set("outboundGreeting", e.target.value)}
                       rows={2}
-                      placeholder="नमो गंगे नमस्कार {name} जी, मैं ऑर्गेनिक मित्र, भारत ऑर्गेनिक एक्सपो से बात कर रही हूँ। {purpose} क्या अभी दो मिनट बात हो सकती है?"
+                      placeholder="नमो गंगे नमस्कार {name} जी, मैं अवनी, भारत ऑर्गेनिक एक्सपो से बात कर रही हूँ। {purpose} क्या अभी दो मिनट बात हो सकती है?"
                       className={textareaCls}
                     />
                     <button type="button" onClick={() => void speak(form.outboundGreeting)} disabled={!form.outboundGreeting} className={outlineBtn} title="Hear it">
@@ -544,7 +544,7 @@ export default function VoiceAgentPage() {
                 className={textareaCls}
               />
               <p className={mutedText}>
-                Added to Organic Mitra&apos;s own rules (persona, Hindi style, prices, grief tone, call back requests, transfer, ending the call) — write only what is special about these calls. Plain
+                Added to Avani&apos;s own rules (persona, Hindi style, prices, grief tone, call back requests, transfer, ending the call) — write only what is special about these calls. Plain
                 words work best; English or Hindi. Try it in Test Chat — it uses what is written here before you save.
               </p>
             </div>
@@ -777,7 +777,7 @@ export default function VoiceAgentPage() {
             <div className="grid gap-[10px] p-[12px] md:grid-cols-3">
               {[
                 ["Hears", "Deepgram (nova-3, Hindi + English)", "The caller's words, as they talk; she can be interrupted."],
-                ["Thinks", "OpenAI (the chatbot's model)", "Organic Mitra's rules + these instructions + what the knowledge finds."],
+                ["Thinks", "OpenAI (the chatbot's model)", "Avani's rules + these instructions + what the knowledge finds."],
                 ["Speaks", voiceLabel(form), "Sent to the phone at telephone quality."],
               ].map(([t, v, h]) => (
                 <div key={t} className="rounded-[7px] border border-[#e2e8e4] bg-[#fafafa] p-[10px]">

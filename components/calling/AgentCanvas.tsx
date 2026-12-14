@@ -115,7 +115,7 @@ export default function AgentCanvas({
       detail: info.direction === "both" ? "incoming & outgoing" : "Plivo",
       open: "agent",
     },
-    greeting: { icon: <PiHandWavingFill size={36} color="#fbbf24" />, title: "Greeting", detail: info.greeting ? `“${short(info.greeting, 30)}”` : "Organic Mitra's own", open: "greeting" },
+    greeting: { icon: <PiHandWavingFill size={36} color="#fbbf24" />, title: "Greeting", detail: info.greeting ? `“${short(info.greeting, 30)}”` : "Avani's own", open: "greeting" },
     agent: { icon: <RiRobot2Line size={38} color="#f1f1f3" />, title: `${info.name || "New agent"} · Voice Agent`, detail: "hears the caller, thinks, looks things up and speaks the reply", open: "agent" },
     decide: { icon: <TbArrowsSplit2 size={36} color="#34d399" />, title: "Wants a person?", detail: "or a call back", open: "handling" },
     person: {
@@ -129,7 +129,7 @@ export default function AgentCanvas({
     model: { icon: <BsOpenai size={27} color="#ffffff" />, title: "OpenAI", detail: info.model || "chat model", open: "model" },
     ears: { icon: <PiEarFill size={27} color="#a3e635" />, title: "Deepgram", detail: "speech to text", open: "model" },
     voice: { icon: <PiSpeakerHighFill size={27} color="#fb923c" />, title: "Voice", detail: short(info.voice, 22), open: "voice" },
-    instructions: { icon: <PiScrollFill size={27} color="#fbbf24" />, title: "Instructions", detail: info.instructions ? `${info.instructions} lines` : "Organic Mitra's own", open: "instructions" },
+    instructions: { icon: <PiScrollFill size={27} color="#fbbf24" />, title: "Instructions", detail: info.instructions ? `${info.instructions} lines` : "Avani's own", open: "instructions" },
     knowledge: {
       icon: <PiBooksFill size={27} color="#a78bfa" />,
       title: "Knowledge",

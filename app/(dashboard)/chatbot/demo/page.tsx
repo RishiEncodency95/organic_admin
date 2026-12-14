@@ -64,10 +64,10 @@ const mergeLayouts = (a: Layout, b: Layout): Layout => {
 };
 
 /*
- * AI Chatbot → Demo Bot (developers): Organic Mitra's architecture, n8n-style, lit up as it works. Every step the server takes
+ * AI Chatbot → Demo Bot (developers): Avani's architecture, n8n-style, lit up as it works. Every step the server takes
  * on a real message or call (the visitor's words, Deepgram, Sarvam, an approved answer, the knowledge search, OpenAI,
  * her voice, Plivo, a transfer…) lights its node green, runs the line to it and beeps — so one can see, and hear, which
- * service works when. Try it here: chat with Organic Mitra (type or talk) or have her call a phone, from this page, and the flow
+ * service works when. Try it here: chat with Avani (type or talk) or have her call a phone, from this page, and the flow
  * follows (a chat on the website using this same server shows up too).
  */
 
@@ -109,7 +109,7 @@ const CHATBOT: { nodes: NodeSpec[]; edges: EdgeSpec[] } = {
 const CALLING: { nodes: NodeSpec[]; edges: EdgeSpec[] } = {
   nodes: [
     { id: "plivo", x: 7, y: 55, title: "Plivo", sub: "phone line · call answered", icon: PhoneIncoming, color: "#4ade80" },
-    { id: "stream", x: 19, y: 55, title: "Live audio", sub: "WebSocket to Organic Mitra", icon: Radio, color: "#60a5fa" },
+    { id: "stream", x: 19, y: 55, title: "Live audio", sub: "WebSocket to Avani", icon: Radio, color: "#60a5fa" },
     { id: "deepgram", x: 31, y: 55, title: "Deepgram", sub: "hears the caller", icon: Mic, color: "#60a5fa" },
     { id: "sarvam", x: 43, y: 55, title: "Sarvam STT", sub: "clean Hindi text", icon: AudioLines, color: "#f472b6" },
     { id: "approved", x: 43, y: 20, title: "Approved answers", sub: "Chatbot Manager", icon: CheckCircle2, color: "#4ade80" },
@@ -350,7 +350,7 @@ export default function DemoBotPage() {
             Demo Bot <span className="rounded-full bg-[#7c3aed] px-[8px] py-[1px] text-[9px] font-bold uppercase tracking-wide text-white">Developer test</span>
           </h1>
           <p className="mt-0.5 max-w-[760px] text-[9px] font-medium text-[#6c7587]">
-            Only for developers. Organic Mitra&apos;s architecture, live: chat with her right here (type or talk) or have her call a phone — each service lights up green as it works, the
+            Only for developers. Avani&apos;s architecture, live: chat with her right here (type or talk) or have her call a phone — each service lights up green as it works, the
             line runs to it and it beeps, so you see and hear the order: Deepgram → Sarvam → OpenAI → her voice → Plivo…
           </p>
         </div>
@@ -429,7 +429,7 @@ export default function DemoBotPage() {
           style={{ height: 430, background: "#2b2b2e", backgroundImage: "radial-gradient(#47474e 1px, transparent 1px)", backgroundSize: "18px 18px" }}
         >
           <div className="absolute left-[12px] top-[10px] z-10 flex items-center gap-[6px] rounded-[8px] border border-[#47474e] bg-[#2b2b2e]/90 px-[10px] py-[5px] text-[10px] font-bold text-[#f1f1f3]">
-            <Wrench className="h-[12px] w-[12px] text-[#2f8a4c]" /> Organic Mitra · {tab === "chatbot" ? "Website chat & voice call" : "Phone call (Plivo)"}
+            <Wrench className="h-[12px] w-[12px] text-[#2f8a4c]" /> Avani · {tab === "chatbot" ? "Website chat & voice call" : "Phone call (Plivo)"}
             <span className={`ml-[4px] rounded-full px-[6px] text-[8px] ${watching ? "bg-[#14532d] text-[#4ade80]" : "bg-[#3a3b40] text-[#a3a3ab]"}`}>{watching ? "LIVE" : "idle"}</span>
           </div>
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">

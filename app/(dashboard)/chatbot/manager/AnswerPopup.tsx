@@ -20,7 +20,7 @@ type Props = {
   /** Not in the list yet ("Add Answer"): added on Save or Approve */
   isNew?: boolean;
   topics: readonly Topic[];
-  /** What Organic Mitra offers after this answer, and where it leads */
+  /** What Avani offers after this answer, and where it leads */
   nextActions: readonly NextAction[];
   targets: Record<NextAction, string[]>;
   onClose: () => void;
@@ -238,7 +238,7 @@ export default function AnswerPopup({ answer, isNew = false, topics, nextActions
             />
           </label>
 
-          {/* What Organic Mitra offers after this answer */}
+          {/* What Avani offers after this answer */}
           <p className={`${label} mt-[10px]`}>Optional next action</p>
           <div className="grid grid-cols-[220px_minmax(0,1fr)] gap-[14px]">
             <Select
@@ -270,7 +270,7 @@ export default function AnswerPopup({ answer, isNew = false, topics, nextActions
             </p>
           )}
           <p className="mt-[6px] rounded-[7px] bg-[#f3f5f8] px-[12px] py-[6px] text-[11.2px] text-[#334155]">
-            An approved answer is used by Organic Mitra at once and saved in AI Training → Knowledge; taking the approval back removes it.
+            An approved answer is used by Avani at once and saved in AI Training → Knowledge; taking the approval back removes it.
           </p>
 
           {/* Actions */}

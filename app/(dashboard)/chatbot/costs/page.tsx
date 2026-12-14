@@ -30,11 +30,11 @@ const SERIES: { key: CostService; name: string; color: string }[] = [
 ];
 // What each service is for, in plain words
 const WHAT: Record<CostService, string> = {
-  openai: "Organic Mitra's brain: reads each question with her rules and knowledge, and writes the reply",
+  openai: "Avani's brain: reads each question with her rules and knowledge, and writes the reply",
   deepgram: "Listens in website voice calls: turns the caller's speech into text, live",
   sarvam: "Listens again for Hindi names and numbers; can also speak in an Indian voice",
-  elevenlabs: "Organic Mitra's voice in calls (Tripti)",
-  cartesia: "Organic Mitra's voice in calls, when Cartesia is chosen (Sindhu…)",
+  elevenlabs: "Avani's voice in calls (Tripti)",
+  cartesia: "Avani's voice in calls, when Cartesia is chosen (Sindhu…)",
   plivo: "The phone line for AI calls, incoming and outgoing",
   older:
     "Listening and speaking not kept under a service: before 26 Nov 2026 (Deepgram / Sarvam hearing, ElevenLabs / Sarvam voice — one figure then), and Chariot, the voice tried on 27 Nov and removed",
@@ -596,13 +596,13 @@ export default function CostAnalyticsPage() {
             {callMinute && (
               <p>
                 <b className="text-[#15633a]">1 minute of a website voice call ≈ {rupees(callMinute.listen + callMinute.voice + (callMinute.think || 0))}</b>
-                {" "}— listening {rupees(callMinute.listen)} (Deepgram) + Organic Mitra speaking about {CHARS_PER_CALL_MINUTE} characters {rupees(callMinute.voice)} (ElevenLabs)
+                {" "}— listening {rupees(callMinute.listen)} (Deepgram) + Avani speaking about {CHARS_PER_CALL_MINUTE} characters {rupees(callMinute.voice)} (ElevenLabs)
                 {callMinute.think !== null ? ` + about ${REPLIES_PER_CALL_MINUTE} replies ${rupees(callMinute.think)} (OpenAI)` : " + her replies (OpenAI)"}. A phone call adds
                 Plivo{r?.plivo.perMin !== null && r?.plivo.perMin !== undefined ? ` (about ${rate(r.plivo.perMin)} a minute)` : ""}.
               </p>
             )}
             <p>
-              <b className="text-[#15633a]">1 reply from Organic Mitra</b> ≈ {data?.perReply !== null && data?.perReply !== undefined ? rupees(data.perReply) : "— (counted from 26 Nov)"} on average
+              <b className="text-[#15633a]">1 reply from Avani</b> ≈ {data?.perReply !== null && data?.perReply !== undefined ? rupees(data.perReply) : "— (counted from 26 Nov)"} on average
               (OpenAI). Each reply reads her rules, the knowledge for the question and the conversation, so most of the tokens are read, not written.
             </p>
             {r && (
@@ -614,7 +614,7 @@ export default function CostAnalyticsPage() {
             )}
             {r && (
               <p>
-                <b className="text-[#15633a]">Voice</b>: about 1,000 characters is a minute of Organic Mitra speaking — {rate(r.elevenlabs.ttsPer1KChars)} on ElevenLabs,{" "}
+                <b className="text-[#15633a]">Voice</b>: about 1,000 characters is a minute of Avani speaking — {rate(r.elevenlabs.ttsPer1KChars)} on ElevenLabs,{" "}
                 {rate(r.sarvam.ttsPer1KChars)} on Sarvam. <b className="text-[#15633a]">Listening</b>: {rate(r.deepgram.perMin)} a minute (Deepgram), and{" "}
                 {rate(r.sarvam.sttPerMin)} a minute when Sarvam listens again.
               </p>

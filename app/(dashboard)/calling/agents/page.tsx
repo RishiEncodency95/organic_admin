@@ -8,7 +8,7 @@ import { AgentDirectionBadge, CallNowModal, Notice, confirmAction, errorText, ph
 import { callingApi, type TelephonyList, type VoiceAgentView } from "@/lib/callingApi";
 
 /*
- * Voice Agents — who answers and makes the calls. Every agent is Organic Mitra (her persona, rules and tools) with its own
+ * Voice Agents — who answers and makes the calls. Every agent is Avani (her persona, rules and tools) with its own
  * greeting, instructions, knowledge files and voice; numbers choose the agent for their incoming calls.
  */
 
@@ -105,7 +105,7 @@ export default function VoiceAgentsPage() {
       {!loading && agents?.length === 0 && (
         <div className="mb-[10px]">
           <Notice tone="navy">
-            No agent yet: calls are answered by Organic Mitra with the chatbot&apos;s greeting, AI Training knowledge and voice. Create an agent to give calls their own greeting, script,
+            No agent yet: calls are answered by Avani with the chatbot&apos;s greeting, AI Training knowledge and voice. Create an agent to give calls their own greeting, script,
             knowledge files and voice — for example a helpline agent for incoming calls and a follow-up agent for outgoing calls.
           </Notice>
         </div>
@@ -133,7 +133,7 @@ export default function VoiceAgentsPage() {
                     {a.preset && <span className={`${badge} ${BADGE.navy}`}>Ready-made</span>}
                     <span className={`${badge} ${a.active ? BADGE.green : BADGE.grey}`}>{a.active ? "Active" : "Off"}</span>
                   </div>
-                  <p className={`mt-[2px] line-clamp-2 ${mutedText}`}>{a.description || a.instructions || "Organic Mitra's own script"}</p>
+                  <p className={`mt-[2px] line-clamp-2 ${mutedText}`}>{a.description || a.instructions || "Avani's own script"}</p>
                 </div>
               </div>
 

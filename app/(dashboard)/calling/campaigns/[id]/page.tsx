@@ -182,7 +182,7 @@ export default function CampaignPage() {
               </div>
               <div className="min-w-0">
                 <p className={mutedText}>Agent</p>
-                <p className={`truncate ${rowText}`}>{agent?.name || `${agents.find((a) => a.isDefault)?.name || "Organic Mitra"} (default)`}</p>
+                <p className={`truncate ${rowText}`}>{agent?.name || `${agents.find((a) => a.isDefault)?.name || "Avani"} (default)`}</p>
               </div>
               <div className="min-w-0">
                 <p className={mutedText}>Calls from</p>

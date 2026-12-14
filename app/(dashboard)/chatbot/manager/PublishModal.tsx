@@ -141,7 +141,7 @@ export default function PublishModal({ tab, onTabChange, onClose, versions, hasD
               <X className="h-[18px] w-[18px]" />
             </button>
           </div>
-          <p className="mt-[2px] text-[12.2px] text-[#475569]">Review changes before updating Organic Mitra.</p>
+          <p className="mt-[2px] text-[12.2px] text-[#475569]">Review changes before updating Avani.</p>
 
           {/* Tabs */}
           <div className="mt-[6px] flex border-b border-[#e5e7eb]">

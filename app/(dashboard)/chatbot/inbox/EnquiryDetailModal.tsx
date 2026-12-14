@@ -267,7 +267,7 @@ export default function EnquiryDetailModal({ enquiry, activity, initialMode = "r
                 <div key={i} className={`flex max-w-[80%] flex-col ${m.from === "agent" ? "self-end items-end" : "self-start items-start"}`}>
                   <span className="mb-[2px] flex items-center gap-[4px] text-[11.5px] text-[#64748b]">
                     {m.from === "bot" && <Bot className="h-[12px] w-[12px]" />}
-                    {m.from === "visitor" ? enquiry.name : m.from === "bot" ? "Organic Mitra" : m.by || "You"} • {m.time}
+                    {m.from === "visitor" ? enquiry.name : m.from === "bot" ? "Avani" : m.by || "You"} • {m.time}
                   </span>
                   <span
                     className={`whitespace-pre-wrap rounded-[10px] px-[11px] py-[5px] text-[13.5px] leading-snug ${

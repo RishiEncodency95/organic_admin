@@ -59,11 +59,11 @@ const Down = ({ label }: { label?: string }) => (
 const START: Step[] = [
   { icon: FileSpreadsheet, title: "1. Upload the list", text: "An Excel / CSV: mobile number, name and notes (up to 5,000). Only people who asked us or are customers.", href: "/calling/campaigns", tone: tones.navy },
   { icon: CalendarClock, title: "2. Agent & schedule", text: "Which agent calls, from which number, the calling hours (9 AM – 9 PM), retries and the gap between them.", href: "/calling/campaigns", tone: tones.navy },
-  { icon: Gauge, title: "3. Calls at a time", text: "How many calls go out together — no more than Organic Mitra's voice speaks at once, so she never replies late.", href: "/calling/bulk/overview", tone: tones.navy },
-  { icon: PhoneCall, title: "4. Organic Mitra calls", text: "One person after another, a few at a time, only within the hours. Their phone rings for about 30 seconds.", href: "/calling/outbound", tone: tones.navy },
+  { icon: Gauge, title: "3. Calls at a time", text: "How many calls go out together — no more than Avani's voice speaks at once, so she never replies late.", href: "/calling/bulk/overview", tone: tones.navy },
+  { icon: PhoneCall, title: "4. Avani calls", text: "One person after another, a few at a time, only within the hours. Their phone rings for about 30 seconds.", href: "/calling/outbound", tone: tones.navy },
 ];
 const ANSWERED: Step[] = [
-  { icon: Bot, title: "Organic Mitra talks", text: "Her greeting and instructions (Voice Agents), what she knows (AI Training, Knowledge Base), in their language.", href: "/calling/agents", tone: tones.green },
+  { icon: Bot, title: "Avani talks", text: "Her greeting and instructions (Voice Agents), what she knows (AI Training, Knowledge Base), in their language.", href: "/calling/agents", tone: tones.green },
   { icon: PhoneForwarded, title: "A person, if they want", text: "She hands the call to the Transfer Team (level by level), or notes a call back.", href: "/calling/team", tone: tones.green },
   { icon: BadgeCheck, title: "What it came to", text: "Booked · Interested · Call back · Follow-up · Not interested · Wrong number · Information given.", href: "/calling/bulk/calls", tone: tones.green },
 ];
@@ -127,7 +127,7 @@ export default function BulkFlowPage() {
             <Gauge className="h-[12px] w-[12px]" /> See it live: Overview
           </Link>
           <Link href="/calling/agents" className="inline-flex items-center gap-[5px] rounded-[7px] border border-[#e2e8f0] bg-white px-[12px] py-[7px] text-[9px] font-semibold text-[#15633a]">
-            <Headset className="h-[12px] w-[12px]" /> What Organic Mitra says on these calls
+            <Headset className="h-[12px] w-[12px]" /> What Avani says on these calls
           </Link>
         </div>
       </div>

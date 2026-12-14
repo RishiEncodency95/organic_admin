@@ -30,8 +30,8 @@ import DateRangeFilter, { rangeLabel, resolveRange, type DateRange } from "@/com
 import CallerModal from "./CallerModal";
 
 /*
- * AI Calling → Callers: everyone Organic Mitra has talked with on the phone, one row per number (as Chat Visitors is for the
- * website chat): their name, their calls in and out, the last one, and whether Organic Mitra remembers them. The team can make
+ * AI Calling → Callers: everyone Avani has talked with on the phone, one row per number (as Chat Visitors is for the
+ * website chat): their name, their calls in and out, the last one, and whether Avani remembers them. The team can make
  * her forget a caller (on their next call she asks their name again; the call details and recordings stay) or delete all
  * of their data (calls, recordings — from Plivo too — and conversations).
  */
@@ -85,7 +85,7 @@ const FILTER_OPTIONS: { value: CallerFilter; label: string }[] = [
   { value: "all", label: "All Callers" },
   { value: "inbound", label: "Called Us" },
   { value: "outbound", label: "We Called" },
-  { value: "known", label: "Organic Mitra Remembers" },
+  { value: "known", label: "Avani Remembers" },
   { value: "today", label: "Called Today" },
 ];
 
@@ -226,22 +226,22 @@ export default function CallersPage() {
 
   const forget = async (c: Caller) => {
     const res = await Swal.fire({
-      title: `Make Organic Mitra forget ${displayName(c)}?`,
-      html: `On their next call Organic Mitra treats <b>${phoneOf(c.customer)}</b> as a new caller and asks their name again. Their call details, recordings and conversations stay here for the team.`,
+      title: `Make Avani forget ${displayName(c)}?`,
+      html: `On their next call Avani treats <b>${phoneOf(c.customer)}</b> as a new caller and asks their name again. Their call details, recordings and conversations stay here for the team.`,
       icon: "question",
       showCancelButton: true,
       confirmButtonText: "Forget Caller",
       ...confirmColors,
       confirmButtonColor: ORANGE,
     });
-    if (res.isConfirmed) run(() => callersApi.forget(c.customer), "Organic Mitra will ask their name again");
+    if (res.isConfirmed) run(() => callersApi.forget(c.customer), "Avani will ask their name again");
   };
 
   const remove = async (c: Caller) => {
     const res = await Swal.fire({
       title: `Delete data of ${displayName(c)}?`,
       html:
-        `Deletes the calls of <b>${phoneOf(c.customer)}</b> and their conversations with Organic Mitra. On their next call she asks their name again. This cannot be undone.` +
+        `Deletes the calls of <b>${phoneOf(c.customer)}</b> and their conversations with Avani. On their next call she asks their name again. This cannot be undone.` +
         (c.recordings
           ? `<br/><br/>They have <b>${c.recordings}</b> call recording${c.recordings === 1 ? "" : "s"}. Tick below to delete ${c.recordings === 1 ? "it" : "them"} too (from Plivo as well); left unticked, the calls with a recording stay, with ${c.recordings === 1 ? "it" : "them"}, in Call Recordings.` +
             // Their recordings: deleted only when ticked (a plain checkbox in the dialog's own colours, above the buttons)
@@ -278,7 +278,7 @@ export default function CallersPage() {
     const res = await Swal.fire({
       title: `Delete data of ${n} caller${n === 1 ? "" : "s"}?`,
       html:
-        `Deletes the calls of the <b>${n}</b> ticked caller${n === 1 ? "" : "s"} and their conversations with Organic Mitra. On their next call she asks their name again. This cannot be undone.` +
+        `Deletes the calls of the <b>${n}</b> ticked caller${n === 1 ? "" : "s"} and their conversations with Avani. On their next call she asks their name again. This cannot be undone.` +
         (recordings
           ? `<br/><br/>They have <b>${recordings}</b> call recording${recordings === 1 ? "" : "s"} in all. Tick below to delete ${recordings === 1 ? "it" : "them"} too (from Plivo as well); left unticked, the calls with a recording stay, with ${recordings === 1 ? "it" : "them"}.` +
             `<label style="display:flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;cursor:pointer;font-size:14px;font-weight:700;color:inherit">` +
@@ -325,7 +325,7 @@ export default function CallersPage() {
           <div>
             <h1 className="text-[19px] font-bold leading-[1.15] tracking-[-0.018em] text-[#15633a]">Caller History</h1>
             <p className="mt-0.5 text-[9px] font-medium text-[#6c7587]">
-              Everyone Organic Mitra has talked with on the phone — their calls in and out, what she remembers, and controls to make her forget a caller or delete their data.
+              Everyone Avani has talked with on the phone — their calls in and out, what she remembers, and controls to make her forget a caller or delete their data.
             </p>
           </div>
           <div className="flex items-center gap-[10px]">
@@ -455,7 +455,7 @@ export default function CallersPage() {
               <table className="w-full min-w-[980px] border-collapse text-left">
                 <thead>
                   <tr className="h-[32px] border-b border-[#e2e8e4] bg-[#15633a]">
-                    {["S.No", "Caller", "Number", "Calls", "Talked", "About", "Last Call", "Organic Mitra", "Actions"].map((h, i, all) => (
+                    {["S.No", "Caller", "Number", "Calls", "Talked", "About", "Last Call", "Avani", "Actions"].map((h, i, all) => (
                       <th key={h} className={`whitespace-nowrap px-[12px] py-[6px] text-[7.5px] font-bold uppercase tracking-wide text-white ${i === all.length - 1 ? "text-right" : ""}`}>
                         {i === 0 ? (
                           <label className="inline-flex cursor-pointer items-center gap-[6px]">
@@ -491,7 +491,7 @@ export default function CallersPage() {
                   ) : rows.length === 0 ? (
                     <tr>
                       <td colSpan={9} className="py-12 text-center text-[10px] text-[#6c7587]">
-                        {search || filter !== "all" ? "No callers match these filters." : "Nobody has talked with Organic Mitra on the phone yet."}
+                        {search || filter !== "all" ? "No callers match these filters." : "Nobody has talked with Avani on the phone yet."}
                       </td>
                     </tr>
                   ) : (
@@ -554,7 +554,7 @@ export default function CallersPage() {
                               </button>
                               <button
                                 type="button"
-                                title={c.known ? "Make Organic Mitra forget them (she asks their name again)" : "Organic Mitra has already forgotten them"}
+                                title={c.known ? "Make Avani forget them (she asks their name again)" : "Avani has already forgotten them"}
                                 disabled={busy || !c.known}
                                 onClick={() => forget(c)}
                                 className={`${iconBtn} border-green-400/30 bg-green-500/10 text-green-600 shadow-[0_2px_6px_rgba(249,115,22,0.12)] hover:bg-green-500/20`}
@@ -673,7 +673,7 @@ export default function CallersPage() {
                   ))}
                   {selected.summary && (
                     <div className="col-span-2 rounded-[4px] border border-[#f6d27a] bg-[#fff8f2] px-[8px] py-[5px] text-[7.5px] font-medium leading-snug text-[#7c2d12]">
-                      <b>What Organic Mitra remembers:</b> {selected.summary}
+                      <b>What Avani remembers:</b> {selected.summary}
                     </div>
                   )}
                 </dl>
@@ -745,7 +745,7 @@ export default function CallersPage() {
                     type="button"
                     disabled={busy || !selected.known}
                     onClick={() => forget(selected)}
-                    title="On their next call Organic Mitra asks their name again"
+                    title="On their next call Avani asks their name again"
                     className="flex h-[30px] items-center justify-center gap-[5px] rounded-[6px] border border-[#f6d27a] bg-[#fdf6e3] text-[8.5px] font-semibold text-[#15633a] transition hover:bg-[#ffe8d5] disabled:opacity-50"
                   >
                     <UserRoundX className="h-[12px] w-[12px]" /> {selected.known ? "Forget Caller" : "Already Forgotten"}
