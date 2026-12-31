@@ -10,6 +10,7 @@ import { uploadApi } from "@/lib/uploadApi";
 import { blogsApi, type BlogPostItem } from "@/lib/blogsApi";
 import { blogCategoriesApi } from "@/lib/blogCategoriesApi";
 import RichTextEditor from "@/components/RichTextEditor";
+import BlogRichEditor from "@/components/blogs/BlogRichEditor";
 import {
   ArrowLeft,
   Calendar,
@@ -864,7 +865,7 @@ function AddNewPostContent() {
           {/* ================= RIGHT COLUMN: MAIN BLOG CONTENT (3/4) ================= */}
           <div className="lg:col-span-3 space-y-4">
             <div
-              className="rounded-[7px] bg-white border border-[#e8e5df] overflow-hidden text-left"
+              className="rounded-[7px] bg-white border border-[#e8e5df] overflow-clip text-left"
               style={{
                 boxShadow:
                   "rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px",
@@ -1056,23 +1057,15 @@ function AddNewPostContent() {
 
                 {/* Detailed Blog Description * (Rich Text Editor) */}
                 <div className="space-y-2 text-left">
-                  <div className="flex items-center justify-between text-left">
-                    <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-widest">
-                      Detailed Blog Description <span className="text-[#dc2626]">*</span>
-                    </label>
-                    <span className="px-2 py-0.5 bg-green-50 text-green-600 text-[9px] font-bold rounded uppercase border border-green-100">
-                      Rich Text Active
-                    </span>
-                  </div>
-
-                  <div className="rounded overflow-hidden text-left">
-                    <RichTextEditor
-                      value={blogData.content}
-                      onChange={(val) => setBlogData((prev) => ({ ...prev, content: val }))}
-                      placeholder="Start writing your blog content here..."
-                      minHeight="450px"
-                    />
-                  </div>
+                  <BlogRichEditor
+                    value={blogData.content}
+                    onChange={(val) => setBlogData((prev) => ({ ...prev, content: val }))}
+                    label={
+                      <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-widest">
+                        Detailed Blog Description <span className="text-[#dc2626]">*</span>
+                      </label>
+                    }
+                  />
                 </div>
 
                 {/* Bottom Submit Action Bar */}

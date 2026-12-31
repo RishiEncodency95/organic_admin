@@ -8,6 +8,7 @@ interface RichTextEditorProps {
   onChange?: (val: string) => void;
   placeholder?: string;
   minHeight?: string;
+  maxHeight?: string;
   isCodeEditor?: boolean;
 }
 
@@ -35,6 +36,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
   onChange,
   placeholder = "Start writing your blog content here...",
   minHeight = "300px",
+  maxHeight,
   isCodeEditor = false,
 }) => {
   const editorRef = useRef<HTMLDivElement | HTMLTextAreaElement | null>(null);
@@ -244,10 +246,10 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
       : "bg-white border-gray-300 active:bg-gray-100";
 
   return (
-    <div className="border-2 border-gray-200 rounded overflow-hidden shadow-inner bg-white cursor-default">
+    <div className="border-2 border-gray-200 rounded overflow-hidden shadow-inner bg-white cursor-default flex flex-col">
       {/* Standardized Toolbar - Hidden in code mode or customized if needed */}
       {!isCodeEditor && (
-        <div className="bg-gray-50 p-2 border-b-2 border-gray-200 flex flex-wrap gap-1 items-center select-none">
+        <div className="shrink-0 bg-gray-50 p-2 border-b-2 border-gray-200 flex flex-wrap gap-1 items-center select-none">
           <button
             type="button"
             onMouseDown={(e) => handleAction(e, "bold")}
@@ -422,8 +424,8 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
           ref={editorRef as React.RefObject<HTMLTextAreaElement>}
           value={value}
           onChange={(e) => onChange && onChange(e.target.value)}
-          className="w-full p-6 focus:outline-none font-mono text-sm leading-relaxed bg-gray-50/50 resize-y border-none text-gray-900"
-          style={{ minHeight: minHeight, cursor: "default" }}
+          className="w-full p-6 focus:outline-none font-mono text-sm leading-relaxed bg-gray-50/50 resize-y border-none text-gray-900 overflow-y-auto"
+          style={{ minHeight: minHeight, maxHeight: maxHeight, cursor: "default" }}
           placeholder={placeholder}
         />
       ) : (
@@ -436,7 +438,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({
           onKeyUp={updateActiveFormats}
           onFocus={updateActiveFormats}
           className="p-6 focus:outline-none max-w-none text-gray-700 bg-white overflow-y-auto leading-relaxed prose"
-          style={{ minHeight: minHeight, cursor: "default" }}
+          style={{ minHeight: minHeight, maxHeight: maxHeight, cursor: "default" }}
           data-placeholder={placeholder}
         ></div>
       )}

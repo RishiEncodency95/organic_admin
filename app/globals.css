@@ -289,3 +289,41 @@ div:where(.swal2-container) .swal-toast-popup {
   -webkit-backdrop-filter: blur(10px) saturate(180%);
   backdrop-filter: blur(10px) saturate(180%);
 }
+
+
+/* ---- Blog editor (components/blogs/BlogRichEditor.tsx) ---- */
+.rte-tool-strong { font-weight: 600 !important; }
+.rte-content {
+  color: #3d2c22;
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.rte-content > :first-child { margin-top: 0 !important; }
+.rte-content p, .rte-content > div { margin: 0 0 0.85em; }
+.rte-content.rte-content :is(h1, h2, h3, h4, h5, h6) { color: #2C1810; font-weight: 600 !important; line-height: 1.3 !important; letter-spacing: -0.005em; }
+.rte-content.rte-content h1 { font-size: 28px !important; margin: 1.1em 0 0.45em; }
+.rte-content.rte-content h2 { font-size: 24px !important; margin: 1.05em 0 0.4em; }
+.rte-content.rte-content h3 { font-size: 20px !important; margin: 1em 0 0.35em; }
+.rte-content.rte-content h4 { font-size: 18px !important; margin: 0.95em 0 0.3em; }
+.rte-content.rte-content h5 { font-size: 16px !important; margin: 0.9em 0 0.3em; }
+.rte-content.rte-content h6 { font-size: 15px !important; margin: 0.9em 0 0.3em; }
+.rte-content :is(strong, b) { font-weight: 700 !important; color: #2C1810; }
+.rte-content :is(h1, h2, h3, h4, h5, h6) :is(strong, b) { font-weight: 800 !important; }
+.rte-content :is(em, i) { font-style: italic; }
+.rte-content a { color: #0b6a3b; text-decoration: underline; text-underline-offset: 2px; }
+.rte-content :is(ul, ol) { margin: 0 0 0.75em; padding-left: 1.4em; }
+.rte-content ul { list-style: disc; }
+.rte-content ol { list-style: decimal; }
+.rte-content li { margin: 0 0 0.25em; }
+.rte-content li > p { margin: 0; }
+.rte-content blockquote { margin: 0.9em 0; padding: 0.5em 0 0.5em 1em; border-left: 3px solid #C99A4B; font-style: italic; }
+.rte-content blockquote > :last-child { margin-bottom: 0; }
+.rte-content hr { border: 0; border-top: 1px solid #e2d3c1; margin: 1.2em 0; }
+.rte-content img { max-width: 100%; height: auto; border-radius: 8px; }
+.rte-content table { width: 100%; border-collapse: collapse; margin: 0.9em 0 1em; font-size: 14px; }
+.rte-content :is(td, th) { border: 1px solid #e2d3c1; padding: 7px 10px; text-align: left; vertical-align: top; min-width: 80px; }
+.rte-content th { font-weight: 600 !important; color: #2C1810; }
+.rte-content :is(td, th) > :last-child { margin-bottom: 0; }
+.rte-content * { background: transparent !important; }
+.rte-preview p:empty { display: none; }
