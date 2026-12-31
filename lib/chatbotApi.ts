@@ -167,6 +167,8 @@ export interface ChatbotSiteSettings {
   generalLimit: number;
   /** the website chat window's background: "default" (the cream ghat artwork) or "white" */
   background: ChatBackground;
+  /** the chatbot on the website at all (off: the corner Avani and the chat are gone from the site) */
+  chatbotOn?: boolean;
   /** off-topic messages a typed chat may have (0 = never), then the next one pauses the chat for `minutes` (a backend
       older than this page sends none) */
   offTopicBlock?: ChatbotOffTopicBlock;
@@ -187,6 +189,7 @@ export interface ChatbotSiteSettings {
     callback: ChatbotCallbackSettings;
     generalLimit: number;
     background?: ChatBackground;
+    chatbotOn?: boolean;
     budget?: ChatbotBudget;
     fairUse?: ChatbotFairUse;
     offTopicBlock?: ChatbotOffTopicBlock;
@@ -216,7 +219,7 @@ export interface ElevenVoiceOption {
 
 export type ChatbotSettingsUpdate = Pick<
   ChatbotSiteSettings,
-  "name" | "nameHi" | "avatar" | "holdMinutes" | "endpointingMs" | "separateVoices" | "calls" | "callback" | "generalLimit" | "background"
+  "name" | "nameHi" | "avatar" | "holdMinutes" | "endpointingMs" | "separateVoices" | "calls" | "callback" | "generalLimit" | "background" | "chatbotOn"
 > & { budget?: ChatbotBudget; fairUse?: ChatbotFairUse; offTopicBlock?: ChatbotOffTopicBlock };
 
 export type InboxStatus = "New" | "In Progress" | "Follow-up" | "Assigned" | "Waiting for Visitor" | "Resolved";

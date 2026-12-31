@@ -67,6 +67,7 @@ const BUILT_IN_DEFAULTS: ChatbotSiteSettings["defaults"] = {
   callback: BUILT_IN_CALLBACK,
   generalLimit: 2,
   background: "default",
+  chatbotOn: true,
   budget: BUILT_IN_BUDGET,
   fairUse: BUILT_IN_FAIR_USE,
   offTopicBlock: BUILT_IN_OFFTOPIC_BLOCK,
@@ -87,6 +88,7 @@ const complete = (s: Partial<ChatbotSiteSettings>): ChatbotSiteSettings => {
     callback: { ...BUILT_IN_CALLBACK, ...defaults.callback, ...s.callback },
     generalLimit: s.generalLimit ?? defaults.generalLimit,
     background: s.background === "white" ? "white" : "default",
+    chatbotOn: s.chatbotOn !== false,
     budget: { ...BUILT_IN_BUDGET, ...defaults.budget, ...s.budget },
     fairUse: { ...BUILT_IN_FAIR_USE, ...defaults.fairUse, ...s.fairUse },
     offTopicBlock: { ...BUILT_IN_OFFTOPIC_BLOCK, ...defaults.offTopicBlock, ...s.offTopicBlock },
@@ -160,6 +162,7 @@ const formOf = (s: ChatbotSiteSettings): ChatbotSettingsUpdate => ({
   callback: { ...s.callback },
   generalLimit: s.generalLimit,
   background: s.background,
+  chatbotOn: s.chatbotOn !== false,
   budget: { ...BUILT_IN_BUDGET, ...s.budget, alertEmails: [...(s.budget?.alertEmails || [])] },
   fairUse: { ...BUILT_IN_FAIR_USE, ...s.fairUse },
   offTopicBlock: { ...BUILT_IN_OFFTOPIC_BLOCK, ...s.offTopicBlock },
@@ -327,6 +330,24 @@ export default function ChatbotSettingsPage() {
             <div className="space-y-[12px]">
               {/* IDENTITY */}
               <Section icon={Bot} title="Chatbot Identity" sub="How the chatbot appears to visitors">
+                {/* The chatbot on the website at all (as Moksha Voyage's: off, it is gone from the website) */}
+                <label
+                  className={`flex cursor-pointer items-start gap-[10px] rounded-[8px] border px-[10px] py-[8px] ${form.chatbotOn !== false ? "border-[#bbf7d0] bg-[#f0fdf4]" : "border-[#fecaca] bg-[#fef2f2]"}`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={form.chatbotOn !== false}
+                    onChange={(e) => set("chatbotOn", e.target.checked)}
+                    className="mt-[2px] h-[14px] w-[14px] accent-[#16a34a]"
+                  />
+                  <span>
+                    <span className={`block ${rowText}`}>{form.chatbotOn !== false ? "Chatbot is on the website" : "Chatbot is off — hidden from the website"}</span>
+                    <span className={mutedText}>
+                      Off: the corner Avani and the chat window are gone from every page of the website (phone calls are not affected). Turn it on to
+                      bring them back. Saved with &quot;Save&quot; at the top.
+                    </span>
+                  </span>
+                </label>
                 <div>
                   <span className={label}>Chatbot avatar</span>
                   <div className="flex items-center gap-[14px]">
